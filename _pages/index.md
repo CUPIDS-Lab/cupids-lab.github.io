@@ -8,7 +8,7 @@ nav: home
 # moved to the About page; it now lives in _data/moment.yml.)
 home:
   pillars_heading: "How the lab works"
-  pillars_sub: "Three pillars, one public-interest mission."
+  pillars_sub: "Three pillars, one public interest mission."
   featured:
     link_label: "See the project →"
     caption: "[ data viz — at-risk dataset map ]"

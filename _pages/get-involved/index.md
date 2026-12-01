@@ -33,7 +33,7 @@ sections:
     items:
       - { title: "Graduate Researchers", body: "Two-year appointments — open across disciplines — leading student teams, building data infrastructure, and producing original data journalism. Funding and stipend details to be confirmed.", url: "/get-involved/graduate-researchers/" }
       - { title: "Visiting Researchers", body: "One-semester or full-year appointments for mid-career journalists, lawyers, policy researchers, and civic technologists — workspace and university access. Stipend details to be confirmed.", url: "/get-involved/visiting-researchers/" }
-      - { title: "Undergraduate Researchers", body: "Competitive, mentored positions open to every major — real skills, a public-interest portfolio, and the start of the pipeline. Compensation details to be confirmed.", url: "/get-involved/undergraduate-researchers/" }
+      - { title: "Undergraduate Researchers", body: "Competitive, mentored positions open to every major — real skills, a public interest portfolio, and the start of the pipeline. Compensation details to be confirmed.", url: "/get-involved/undergraduate-researchers/" }
   - type: cards
     id: use-our-tools
     heading: "Use our tools"
@@ -50,7 +50,7 @@ sections:
     body: "Organizations and philanthropy multiply what the lab can do — through collaborations, sponsored projects, and named, endowed positions."
     items:
       - { title: "For partner organizations", body: "Colorado's media organizations, civic groups, and professional associations can collaborate through sponsored projects, in-kind contributions, and joint funding proposals.", url: "/get-involved/partners/" }
-      - { title: "For funders", body: "Named research positions and sponsored infrastructure offer tangible, visible impact. We work with CU Advancement to align philanthropic priorities with public-interest outcomes.", url: "/get-involved/funders/" }
+      - { title: "For funders", body: "Named research positions and sponsored infrastructure offer tangible, visible impact. We work with CU Advancement to align philanthropic priorities with public interest outcomes.", url: "/get-involved/funders/" }
   - { type: interest, id: inquire }
 ---
 Get pro-bono data help for your newsroom or nonprofit, join the lab as a student or researcher, build on our open-source tools, or support the mission. Let Cupid play matchmaker.

@@ -26,4 +26,4 @@ Summarize the investigation, with the data and methods linked.
 
 ## Why it matters
 
-Connect it back to the public-interest stakes.
+Connect it back to the public interest stakes.
