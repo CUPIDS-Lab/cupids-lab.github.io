@@ -100,6 +100,10 @@ body {
 
 a { color: inherit; text-decoration: none; }
 
+/* Even out ragged line breaks: balanced headings, no one-word last lines in prose. */
+h1, h2, h3, .mission, .stat__label { text-wrap: balance; }
+p, li, .card__body, .faq__a { text-wrap: pretty; }
+
 /* One focus language everywhere: a 2px CU-gold ring, keyboard-only. */
 :where(a, button, summary, select, [tabindex]):focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .form-done:focus, .form-success:focus { outline: none; }
@@ -196,6 +200,9 @@ a { color: inherit; text-decoration: none; }
   color: var(--green); text-transform: uppercase; margin: 0 0 24px;
 }
 .hero--child .eyebrow { letter-spacing: 0.14em; margin-bottom: 20px; }
+/* The hero eyebrow sits over the live folder network; a near-solid backing keeps
+   it at AA contrast whatever drifts behind it (the h1 and lead have their own). */
+.hero .eyebrow { display: table; background: rgba(14, 15, 18, 0.88); padding: 2px 0; }
 
 .hero h1 {
   font-weight: 900; line-height: 1.0; letter-spacing: -0.03em; margin: 0 0 24px;
@@ -536,6 +543,17 @@ textarea.field { resize: vertical; }
 .footer__brand { font-family: var(--mono); font-size: 19px; font-weight: 600; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
 .footer__about { font-size: 13.5px; line-height: 1.6; color: var(--ink-faint); max-width: 320px; margin: 0; }
 .footer__col { font-family: var(--mono); font-size: 13px; display: flex; flex-direction: column; gap: 10px; }
+
+/* Touch screens: give standalone text links a roomier hit area (WCAG 2.5.8 is
+   already met by spacing; this approaches the 44px comfort target). Links set
+   inside running prose are left alone. */
+@media (pointer: coarse) {
+  .footer__col { gap: 0; }
+  .footer__col a, .footer__col span { padding: 12px 0; }
+  .card__more, .feature__more, .archive-link a, .director__links a, .secure__value a,
+  .back-link a { display: inline-block; padding: 12px 0; }
+  .director__links { row-gap: 0; }
+}
 .footer__col a, .footer__col span { color: var(--ink-dim); }
 .footer__col a:hover { color: var(--ink); }
 .footer__bar {

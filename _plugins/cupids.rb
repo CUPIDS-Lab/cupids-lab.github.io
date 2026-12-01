@@ -6,25 +6,36 @@
 # the layouts/components stay declarative. They run during `jekyll build`
 # (the site deploys via GitHub Actions, which loads _plugins/).
 module CupidsFilters
-  ACCENTS = {
+  # Fallback accent palette, used only if _data/brand.yml is missing. The live
+  # values are read from brand.yml `colors:` (one source of truth, mirrored by
+  # the CSS tokens in assets/css/style.css) — edit them there, not here.
+  ACCENT_FALLBACK = {
     "gold"  => "#cfb87c",
     "red"   => "#e45a4a",
     "green" => "#6fcf97",
     "amber" => "#e0a14e",
   }.freeze
+  ACCENT_KEYS = ACCENT_FALLBACK.keys.freeze
+
+  def accents
+    site = @context && @context.registers[:site]
+    colors = site && site.data.dig("brand", "colors")
+    return ACCENT_FALLBACK unless colors.is_a?(Hash)
+    ACCENT_KEYS.each_with_object({}) { |k, h| h[k] = colors[k] || ACCENT_FALLBACK[k] }
+  end
 
   # Tag string -> accent color, matching the original design's precedence.
   def accent_color(tag)
     t = tag.to_s.upcase
-    return ACCENTS["red"]   if t.include?("INVESTIGATION")
-    return ACCENTS["amber"] if t.include?("RAPID") || t.include?("REPORT") || t.include?("ISSUE")
-    return ACCENTS["green"] if t.include?("GUIDE") || t.include?("ARCHIVE")
-    ACCENTS["gold"]
+    return accents["red"]   if t.include?("INVESTIGATION")
+    return accents["amber"] if t.include?("RAPID") || t.include?("REPORT") || t.include?("ISSUE")
+    return accents["green"] if t.include?("GUIDE") || t.include?("ARCHIVE")
+    accents["gold"]
   end
 
   # Bullet accent key (green|amber|red|gold) -> color.
   def bullet_color(key)
-    ACCENTS[key.to_s] || ACCENTS["gold"]
+    accents[key.to_s] || accents["gold"]
   end
 
   # Archive status tone (green|amber|red) -> CSS status class.
