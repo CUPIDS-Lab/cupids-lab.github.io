@@ -2,7 +2,6 @@
 layout: page
 permalink: /arrow/
 nav: arrow
-eyebrow: The Arrow
 title: "A monthly read on data, journalism & democracy."
 title_mark: true
 sections:

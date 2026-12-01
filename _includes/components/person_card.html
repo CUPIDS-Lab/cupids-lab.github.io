@@ -1,0 +1,22 @@
+{%- comment -%}
+  Person card for the People roster (faculty, students, advisors, alumni).
+  Param: include.person = a collection_cards hash for a _people doc
+  ({ title, body (role, from `summary`), blurb, photo, url }).
+  A headshot sits beside the name, role, and a one-sentence `blurb` saying what
+  the person does with the lab. With no photo, the folder-with-arrow mark
+  stands in, never a hatched placeholder.
+{%- endcomment -%}
+{%- assign p = include.person -%}
+{%- assign has_photo = p.photo | static_exists -%}
+<a class="card card--link person" href="{{ p.url | smart_url }}">
+  {%- if has_photo -%}
+  <img class="person__photo" src="{{ p.photo | relative_url }}" alt="" width="112" height="112" loading="lazy" decoding="async">
+  {%- else -%}
+  <span class="person__photo person__photo--mark" aria-hidden="true"><img src="{{ '/assets/brand/mark.svg' | relative_url }}" alt="" width="56" height="56"></span>
+  {%- endif -%}
+  <div class="person__text">
+    <h3 class="person__name">{{ p.title }}</h3>
+    {%- if p.body %}<div class="person__role">{{ p.body }}</div>{% endif -%}
+    {%- if p.blurb %}<p class="person__blurb">{{ p.blurb }}</p>{% endif -%}
+  </div>
+</a>

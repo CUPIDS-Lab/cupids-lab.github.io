@@ -1,8 +1,7 @@
 ---
 title: "Open-access CUPIDS design guide"
-order: 3
+order: 5
 category: guide
-tag: GUIDE
 summary: "Our operating model (structure, services, and curriculum) for other universities to replicate."
 ---
 The lab is also a **replicable model**. One lab in Boulder won't defend the data democracy depends on, so we publish our operating design for any university that wants to start a public interest data clinic. The guide has three parts:

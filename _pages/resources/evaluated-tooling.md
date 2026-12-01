@@ -2,7 +2,6 @@
 layout: detail
 permalink: /resources/evaluated-tooling/
 nav: resources
-eyebrow: What we build
 title: "Evaluated tooling"
 summary: "We test AI models, interactive visualizations, and GIS systems for real public interest use."
 back: /resources/

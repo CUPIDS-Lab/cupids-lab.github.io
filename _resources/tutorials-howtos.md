@@ -1,8 +1,7 @@
 ---
 title: "Tutorials & how-tos"
-order: 2
+order: 3
 category: guide
-tag: GUIDE
 summary: "Practical walkthroughs for finding, cleaning, and visualizing public data."
 ---
 Our tutorials are short, task-shaped walkthroughs for practitioners with a deadline and a dataset rather than a computer-science degree. They follow the arc of a real data story: **find it, get it, clean it, check it, show it.**

@@ -1,20 +1,24 @@
 {%- comment -%}
-  Secure-contact callout — rendered entirely from metadata. Source is
-  `include.data` (a dotted _data path, default "contact"): { eyebrow, heading,
-  lead, groups: [ { label, secure, channels: [ {label,value,note,href} ] } ] }.
-  No copy is hard-coded here.
+  Secure-contact callout, rendered entirely from metadata. Source is
+  `include.data` (a dotted _data path, default "contact"): { heading, lead,
+  groups: [ { label, secure, pending_note, channels: [ {label, value, note,
+  href, live} ] } ] }. A channel with `live: false` is not listed; if a group
+  sets `pending_note`, the names of its unlisted channels are shown once,
+  honestly, as "Not live yet". No copy is hard-coded here.
 {%- endcomment -%}
 {%- assign key = include.data | default: 'contact' -%}
 {%- assign c = key | site_data -%}
 <div class="secure">
-  {%- if c.eyebrow %}<div class="kicker kicker--gold">{{ c.eyebrow }} <img class="mark-accent spark" src="{{ '/assets/brand/mark.svg' | relative_url }}" alt="" role="button" tabindex="0" aria-label="folder with arrow"></div>{% endif -%}
   {%- if c.heading %}<h2 class="secure__h">{{ c.heading }}</h2>{% endif -%}
   {%- if c.lead %}<p class="secure__lead">{{ c.lead }}</p>{% endif -%}
 
   {%- for g in c.groups %}
+  {%- assign live = g.channels | where_exp: "ch", "ch.live != false" -%}
+  {%- assign pending = g.channels | where: "live", false | map: "label" -%}
+  {%- if live == empty %}{% continue %}{% endif -%}
   {%- if g.label %}<div class="secure__subhead">{{ g.label }}</div>{% endif %}
   <div class="secure__list">
-    {%- for ch in g.channels %}
+    {%- for ch in live %}
     <div class="secure__row{% if g.secure %} secure__row--key{% endif %}">
       <span class="secure__label{% if g.secure %} gold{% endif %}">{{ ch.label }}</span>
       <span class="secure__value">{% if ch.href %}<a href="{{ ch.href }}"{% if ch.href contains '://' %} rel="noopener"{% endif %}>{{ ch.value }}</a>{% else %}{{ ch.value }}{% endif %}</span>
@@ -22,5 +26,8 @@
     </div>
     {%- endfor %}
   </div>
+  {%- if g.pending_note and pending != empty %}
+  <p class="secure__pending">Not live yet: {{ pending | join: ", " }}. {{ g.pending_note }}</p>
+  {%- endif %}
   {%- endfor %}
 </div>

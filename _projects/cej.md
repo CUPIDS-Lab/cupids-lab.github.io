@@ -1,10 +1,9 @@
 ---
 title: "Preserving environmental accountability"
-eyebrow: "Featured · CUPIDS × CEJ"
 order: 1
 category: collaboration
 featured: true
-meta: "2026–27 · de Castro Research Award"
+meta: "CUPIDS × CEJ · 2026–27 · de Castro Research Award"
 summary: "Identifying, archiving, and documenting the public environmental data Colorado journalism depends on — and putting it back in reporters' hands when sources go dark. Supported by the 2026 de Castro Research Award."
 bullets:
   - { text: "56-source catalog — water, fire, wind, minerals, pollution, land use", accent: green }

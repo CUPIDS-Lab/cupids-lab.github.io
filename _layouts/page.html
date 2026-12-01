@@ -12,7 +12,7 @@ layout: default
 {%- assign lead = page.intro -%}
 {%- if body != blank -%}{%- assign lead = body -%}{%- endif -%}
 
-{% include components/hero.html variant="child" eyebrow=page.eyebrow title=page.title title_mark=page.title_mark lead=lead actions=page.hero_actions %}
+{% include components/hero.html variant="child" title=page.title title_mark=page.title_mark lead=lead actions=page.hero_actions %}
 
 {% for s in page.sections %}
 {%- assign alt = forloop.index0 | modulo: 2 -%}
@@ -70,8 +70,10 @@ layout: default
       {%- if g.key == "director" %}{% continue %}{% endif -%}
       {%- assign members = roster_cards | where: "category", g.key -%}
       {%- if members != empty -%}
-        <h2 class="h-section h-section--sm"{% unless forloop.first %} style="margin-top:44px;"{% endunless %}>{{ g.heading }}</h2>
-        {% include components/card_grid.html items=members cols=s.cols %}
+        <h2 class="h-section h-section--sm{% unless forloop.first %} h-section--spaced{% endunless %}">{{ g.heading }}</h2>
+        <div class="grid grid--{{ s.cols | default: 2 }}">
+          {%- for m in members %}{% include components/person_card.html person=m %}{% endfor -%}
+        </div>
       {%- endif -%}
     {%- endfor -%}
 
@@ -80,7 +82,7 @@ layout: default
     {%- if s.data %}{% assign rows = s.data | site_data %}{% endif -%}
     {%- if rows and rows != empty -%}
       <div class="table-head">
-        <h2 class="h-section h-section--sm" style="margin-bottom:0;">{{ s.heading | default: 'Public data archive' }}</h2>
+        <h2 class="h-section h-section--sm h-section--flush">{{ s.heading | default: 'Public data archive' }}</h2>
         <div class="filters">
           <span class="pill pill--on">All</span>
           <span class="pill pill--green">Preserved</span>
@@ -88,7 +90,7 @@ layout: default
           <span class="pill pill--red">Removed</span>
         </div>
       </div>
-      {% if s.body %}<p class="sub" style="margin-top:-6px;">{{ s.body }}</p>{% endif %}
+      {% if s.body %}<p class="sub sub--tight">{{ s.body }}</p>{% endif %}
       {% include components/archive_table.html rows=rows %}
       <div class="note">{{ s.note | default: 'Every archived dataset ships with a documentation guide: provenance, limitations, and journalistic applications.' }}</div>
     {%- else -%}

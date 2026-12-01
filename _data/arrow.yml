@@ -6,13 +6,16 @@
 # from here. Add a kind to this list before using it; an unknown kind still
 # renders (label = the key, upper-cased) but logs a build warning.
 #
-# The four kinds mirror what the newsletter carries, as described on the home
-# page (_data/pillars.yml) and at /arrow/: short items, stories,
-# investigations, and tutorials.
+# The first four kinds mirror what the newsletter carries, as described on the
+# home page (_data/pillars.yml) and at /arrow/: short items, stories,
+# investigations, and tutorials. `manifesto` marks the lab's position pieces.
 #
-# `accent` keys map to the palette in _plugins/cupids.rb (gold|red|amber|green).
+# `accent` names a color-folder hue from _data/brand.yml (blue, purple, pink,
+# white), the same families as the card tags in _data/tags.yml. Never a status
+# color (green/amber/red), which means preserved / at risk / removed.
 kinds:
-  short:         { label: "SHORT",         accent: amber }
-  story:         { label: "STORY",         accent: gold }
-  investigation: { label: "INVESTIGATION", accent: red }
-  tutorial:      { label: "TUTORIAL",      accent: green }
+  short:         { label: "SHORT",         accent: white }
+  story:         { label: "STORY",         accent: pink }
+  investigation: { label: "INVESTIGATION", accent: pink }
+  tutorial:      { label: "TUTORIAL",      accent: blue }
+  manifesto:     { label: "MANIFESTO",     accent: purple }

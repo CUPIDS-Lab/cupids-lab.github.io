@@ -1,7 +1,6 @@
 ---
 layout: detail
 permalink: /policies/
-eyebrow: Policies
 title: "Security, independence & source protection"
 summary: "How this site is built — and how our disclosure infrastructure is kept separate from university systems — to protect the people who trust us with data."
 ---

@@ -2,7 +2,6 @@
 layout: page
 permalink: /get-involved/
 nav: getinvolved
-eyebrow: Get involved
 title: "Four ways in."
 title_mark: true
 hero_actions:

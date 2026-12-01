@@ -2,8 +2,8 @@
 layout: default
 ---
 {%- comment -%} Detail page for a collection item (project / person / resource).
-  Front matter: title, eyebrow, summary, back, back_label. Body is Markdown. {%- endcomment -%}
-{% include components/hero.html variant="child" eyebrow=page.eyebrow title=page.title lead=page.summary %}
+  Front matter: title, summary, back, back_label. Body is Markdown. {%- endcomment -%}
+{% include components/hero.html variant="child" title=page.title lead=page.summary %}
 
 <section class="band">
   <div class="band__inner band__inner--page">
@@ -13,10 +13,10 @@ layout: default
       {{ content }}
       {%- if page.email or page.github or page.link -%}
       <div class="director__links director__links--profile">
-        {%- assign sep = "" -%}
-        {%- if page.email -%}<a class="gold" href="mailto:{{ page.email }}">{{ page.email }}</a>{%- assign sep = '<span class="cell-dim"> · </span>' -%}{%- endif -%}
-        {%- if page.github -%}{{ sep }}<a class="cell-dim" href="https://{{ page.github }}" rel="noopener">{{ page.github }}</a>{%- assign sep = '<span class="cell-dim"> · </span>' -%}{%- endif -%}
-        {%- if page.link -%}{{ sep }}<a class="cell-dim" href="{{ page.link }}" rel="noopener">{{ page.link_label | default: page.link }}</a>{%- endif -%}
+        {%- comment -%} Links are spaced by the flex gap, not "·" separators, so a wrap never strands a dot. {%- endcomment -%}
+        {%- if page.email -%}<a class="gold" href="mailto:{{ page.email }}">{{ page.email }}</a>{%- endif -%}
+        {%- if page.github -%}<a class="cell-dim" href="https://{{ page.github }}" rel="noopener">{{ page.github }}</a>{%- endif -%}
+        {%- if page.link -%}<a class="cell-dim" href="{{ page.link }}" rel="noopener">{{ page.link_label | default: page.link }}</a>{%- endif -%}
       </div>
       {%- endif -%}
     </article>

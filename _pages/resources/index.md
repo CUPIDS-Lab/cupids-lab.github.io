@@ -2,7 +2,6 @@
 layout: page
 permalink: /resources/
 nav: resources
-eyebrow: Resources
 title: "Open data, open guides, open source."
 sections:
   - { type: archive, heading: "Public data archive", body: "A documented, durable mirror of the public datasets Coloradans depend on.", data: archive.datasets }

@@ -2,7 +2,6 @@
 layout: detail
 permalink: /get-involved/help/fact-check/
 nav: getinvolved
-eyebrow: Request help
 title: "Fact-checking an analysis"
 summary: "“Fact-check an analysis.” Reproduce the numbers, stress-test the methods, and surface the caveats before you publish."
 back: /get-involved/

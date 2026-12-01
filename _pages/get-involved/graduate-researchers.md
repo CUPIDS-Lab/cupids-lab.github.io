@@ -2,7 +2,6 @@
 layout: detail
 permalink: /get-involved/graduate-researchers/
 nav: getinvolved
-eyebrow: Join the lab
 title: "Graduate Researchers"
 summary: "Two-year appointments for early-career researchers ready to lead teams, build infrastructure, and do data work that matters in public."
 back: /get-involved/

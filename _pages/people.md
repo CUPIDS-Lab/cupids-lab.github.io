@@ -2,10 +2,9 @@
 layout: page
 permalink: /people/
 nav: people
-eyebrow: People
 title: "Cross-functional teams, one mission."
 sections:
-  - { type: roster, cols: 3 }
+  - { type: roster, cols: 2 }
   - { type: collection, name: partners, heading: "Partner organizations", cols: 3 }
   - type: cta
     title: "The inaugural cohort is forming."

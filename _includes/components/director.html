@@ -14,13 +14,11 @@
   <div class="placeholder placeholder--1x1"><span>[ headshot ]</span></div>
   {%- endif -%}
   <div>
-    <div class="kicker kicker--gold kicker--director">Director</div>
     <h2>{% if p.url %}<a href="{{ p.url | relative_url }}">{{ p_name }}</a>{% else %}{{ p_name }}{% endif %}</h2>
     <div class="director__role">{{ p_role }}{% if p.pronouns %} · {{ p.pronouns }}{% endif %}</div>
     <p class="director__bio">{{ p_bio }}</p>
     <div class="director__links">
       {%- if p.email -%}<a class="gold" href="mailto:{{ p.email }}">{{ p.email }}</a>{%- endif -%}
-      {%- if p.email and p.github %}<span class="cell-dim"> · </span>{% endif -%}
       {%- if p.github -%}<a class="cell-dim" href="https://{{ p.github }}" rel="noopener">{{ p.github }}</a>{%- endif -%}
     </div>
   </div>

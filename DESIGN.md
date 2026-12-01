@@ -196,17 +196,17 @@ It must never look like a hacker or cyberpunk aesthetic, corporate SaaS, the sto
 A night-terminal neutral ramp carrying one institutional gold, a magenta-pink mark, a nine-hue color-folder palette for variety, and three status colors that mean something.
 
 ### Primary
-- **CU Gold** (`cu-gold`): the university color and the site's voice of emphasis. Primary buttons and the nav call to action, the active nav item, links and "more" arrows, the hero-lead highlighter, kickers on key sections, step numbers, active filter pills, the left rule on key rows and bullets, focus borders, and text selection. Use it generously for anything that marks importance or action, including larger fills such as the hero lead and filled controls.
+- **CU Gold** (`cu-gold`): the university color and the site's voice of emphasis. Primary buttons and the nav call to action, the active nav item, links and "more" arrows, the hero-lead highlighter, help-desk step numbers, active filter pills, the left rule on key rows and bullets, focus borders, and text selection. Use it generously for anything that marks importance or action, including larger fills such as the hero lead and filled controls.
 - **On-Gold** (`on-gold`): the near-black ink for text set on gold (about 9.4:1). Text on a gold fill is always this or `night`, never a grey.
 
 ### Secondary
 - **Mark Magenta** (`mark-magenta`): the open file folder in the mark (a gradient to a lighter pink lives in the seed art). It belongs to the mark and the folder art; it is not a UI color.
 
 ### Tertiary
-- **The Color Folders** (`folder-red` through `folder-pink`, nine hues): the decorative palette, each rendered as a recolored file folder in `assets/brand/folders/` and in the hero network. They may also tint UI for variety (tags, chips, section accents, list bullets), as long as text set in them meets contrast and they never stand in for a status meaning.
+- **The Color Folders** (`folder-red` through `folder-pink`, nine hues): the decorative palette, each rendered as a recolored file folder in `assets/brand/folders/` and in the hero network. They also color card tags by family, from the fixed list in `_data/tags.yml` (blue for something to read, purple for something to use, pink for reporting, white for a service or partnership), as long as text set in them meets contrast and they never stand in for a status meaning. Red, green, and brown folders are not used for tags.
 
 ### Neutral
-- **Night** (`night`): the page canvas and the inner background of fields and stat tiles.
+- **Night** (`night`): the page canvas and the inner background of fields.
 - **Night Alt** (`night-alt`): alternating bands, one step up from the canvas.
 - **Panel** (`panel`) and **Panel Raised** (`panel-raised`): cards, form cards, the secure-contact panel, table headers; Panel Raised is the second stripe in placeholder hatching.
 - **Footer Night** (`footer-night`): the footer, one step below the canvas.
@@ -217,7 +217,7 @@ A night-terminal neutral ramp carrying one institutional gold, a magenta-pink ma
 - **Field Edge** (`field-edge`): the border of every form control, at least 3:1 against the canvas and panels so a field is findable without its placeholder.
 
 ### Status
-- **Preserved** (`status-preserved`), **At Risk** (`status-at-risk`), **Removed** (`status-removed`): archive and ledger status, tag accents (guides and archives are green; reports and issues amber; investigations red), and form success and error text. The eyebrow above page heroes also uses the green.
+- **Preserved** (`status-preserved`), **At Risk** (`status-at-risk`), **Removed** (`status-removed`): archive and ledger status, and form success and error text. Nothing else uses them: tags and section labels never do.
 
 ### Named Rules
 **The Gold Speaks Rule.** Gold means "this matters" or "act here". It is used freely for that, and only for that: never as a neutral background, a border colour on everything, or decoration without a meaning.
@@ -242,7 +242,7 @@ A night-terminal neutral ramp carrying one institutional gold, a magenta-pink ma
 - **Body** (400, 17px, line-height 1.75, max 36em, about 70–75 characters): Arrow articles and long reading; 15.5–16px for bios and feature copy.
 - **Lead** (Mono 400, 15px, line-height 1.85, max 680px): the hero lead, set in the gold highlighter.
 - **Body Mono** (Mono 400, 13–14px, line-height 1.6–1.7): card bodies, page prose, CTA and form copy, table rows, nav links, buttons.
-- **Label** (Mono 400, 12px, tracking 0.14–0.16em, uppercase): eyebrows, kickers, form labels, and secure-contact subheads. Card tags and meta drop to 12px without tracking; nothing on the site is set below 12px. Form labels sit above their field in sentence case (12.5px, ink-muted), with "(optional)" in ink-dim.
+- **Label** (Mono 400, 12px, tracking 0.1–0.14em, uppercase): card tags, the help-desk form title, and secure-contact group subheads. Card meta is 12px without tracking; nothing on the site is set below 12px. Form labels sit above their field in sentence case (12.5px, ink-muted), with "(optional)" in ink-dim.
 - **Wordmark** (Mono 600, 21px, tracking 0.01em): `cupids-lab`, lowercase with a hyphen, beside the mark.
 
 ### Named Rules
@@ -254,7 +254,7 @@ A night-terminal neutral ramp carrying one institutional gold, a magenta-pink ma
 
 A single centered column, max 1180px wide, with 32px side gutters (20px under 640px). Pages are stacks of full-width bands separated by 1px hairlines; bands alternate between the canvas and `night-alt` or `panel` to separate topics without boxes. Band padding is 56px vertical (46px tight, 52px on child pages). Within a band, content uses 1-, 2-, 3-, or 4-column card grids with an 18px gap, or asymmetric two-column splits (1.4:1 feature, 0.8:1.6 director, 0.9:1.1 help desk) with a 44–48px gap. Reading measure is capped: 720px for articles and prose, 680px for the hero lead, 1000px for the mission line.
 
-Responsive behavior has two breakpoints. At 900px, 3- and 4-column grids drop to 2 and every split stacks. At 640px, everything goes to one column, gutters shrink to 20px, stats stack, and the nav collapses behind a mono "menu" toggle into a full-width dropdown. The sticky nav reserves 80px of scroll margin for anchor jumps.
+Responsive behavior has two breakpoints. At 900px, 3- and 4-column grids drop to 2 and every split stacks. At 640px, everything goes to one column, gutters shrink to 20px, person cards shrink their photo to 80px, and the nav collapses behind a mono "menu" toggle into a full-width dropdown. The sticky nav reserves 80px of scroll margin for anchor jumps.
 
 ## Elevation & Depth
 
@@ -286,7 +286,7 @@ Utilitarian and nearly invisible: the controls are flat, ruled, and quiet so the
 - **Background:** Panel on the canvas.
 - **Shadow Strategy:** none (see Elevation & Depth).
 - **Border:** 1px hairline; linked cards shift to `hairline-3` and lift 2px on hover.
-- **Internal Padding:** 28px (30px for padded cards). Contents: optional mono tag (11px, accent-colored by tag) or gold number, a Public Sans title, a mono body in ink-muted, and mono meta in ink-faint.
+- **Internal Padding:** 28px (30px for padded cards). Contents: optional mono tag (12px, colored by its family in `_data/tags.yml`), a Public Sans title, a mono body in ink-muted, and mono meta in ink-faint.
 
 ### Inputs / Fields
 - **Style:** night background inside panels (panel background on the canvas), `field-edge` border, 7px radius, bone mono text at 13px (16px on phones, so iOS doesn't zoom), ink-faint placeholder.
@@ -308,8 +308,11 @@ The hero lead is mono text on a CU Gold background that hugs each line (`box-dec
 ### Folder Network (signature)
 The hero canvas draws a fixed number of color folders linked by thin edges; every half second, one gold arrow "infection" may spread to a neighbor, opening that folder into the mark, and the network resets once most folders are open. Folder size and edge width scale with the hero width, never the count. A ForceAtlas2-style anti-collision keeps folders from overlapping. The canvas is hidden entirely under reduced motion.
 
-### Redaction Ledger & Stats
-The "moment" ledger sets dataset names in 18px mono with redacted spans (transparent text on a redaction box) and status words in the status colors. Stats sit in a hairline-ruled strip of night tiles (10px radius) with 42px weight-900 numbers and mono labels.
+### Redaction Ledger
+The "What's disappearing" ledger on About sets dataset names in 18px mono with redacted spans (transparent text on a redaction box) and status words in the status colors. Figures belong in the prose with their source, not in big-number tiles.
+
+### Person Card
+Roster members other than the director: a half-width card with a 112px square headshot (12px radius, hairline border; 80px under 640px) beside the Public Sans name, a mono role line in ink-dim, and a one-sentence mono `blurb` about what the person does with the lab. Without a photo, the folder-with-arrow mark sits in the same square, never a hatched placeholder.
 
 ### Secure Contact Panel
 A 14px panel holding ruled lists of channel rows (label, value, note) in mono; rows for key channels carry a 2px gold left rule. It always sits visually apart from the web forms.
@@ -331,6 +334,8 @@ A 14px panel holding ruled lists of channel rows (label, value, note) in mono; r
 - **Don't** borrow corporate SaaS styling: no gradient blobs, glassmorphism cards, stock illustration, or decorative 3D.
 - **Don't** fall back on the stock university web template; the identity is the lab's own while staying CU through the gold.
 - **Don't** style urgency as alarm: no red banners, flashing, or siren treatments. Let sourced numbers and plain statements carry it.
+- **Don't** put a small label above a heading (an eyebrow over the page title, or a kicker such as "OUR MISSION" or "DIRECTOR"): the heading carries itself, and the gold `/path` in the nav already says where you are. Fold any real information (a role, an issue number) into the meta line.
+- **Don't** number cards (01, 02, 03) unless the order is a real sequence the reader needs, and don't present figures as big-number/small-label tiles.
 - **Don't** add box-shadows to cards, buttons, or bands at rest.
 - **Don't** use green, amber, or red decoratively next to status information, or use a grey for text on a gold fill.
 - **Don't** load fonts, icons, or scripts from a third party; every asset is self-hosted.

@@ -1,8 +1,7 @@
 ---
 title: "Data documentation guides"
-order: 1
+order: 2
 category: guide
-tag: GUIDE
 summary: "Provenance, limitations, and journalistic applications for every dataset in the archive."
 ---
 Every dataset we archive ships with a documentation guide, so the next person can trust it without retracing its history. Each guide answers four questions: **what** the data measures, **where and when** it came from, **how** it was collected and transformed, and **what it cannot tell you**.

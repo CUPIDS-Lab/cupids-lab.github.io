@@ -1,6 +1,5 @@
 ---
 title: Brian C. Keegan
-eyebrow: Director
 order: 1
 category: director
 featured: true
