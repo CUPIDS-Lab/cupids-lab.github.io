@@ -47,14 +47,14 @@ vendor/impeccable/     Impeccable design skill (git submodule; dev tooling only)
 .claude/skills/        Agent skills — `impeccable` is a symlink into the submodule
 ```
 
-Loose files in the repo root are intentionally minimal: `README.md`, `LICENSE`, `AGENTS.md`, `robots.txt`, plus Jekyll infra (`_config.yml`, `Gemfile`, `Gemfile.lock`) which **must** stay at the root.
+Loose files in the repo root are intentionally minimal: `README.md`, `LICENSE`, `AGENTS.md`, `PRODUCT.md` (Impeccable's product record; excluded from the build), `robots.txt`, plus Jekyll infra (`_config.yml`, `Gemfile`, `Gemfile.lock`) which **must** stay at the root.
 
 ## Design tooling: Impeccable
 
 [Impeccable](https://impeccable.style) (design critique, audit, polish) is vendored as a git submodule at `vendor/impeccable`, and its Claude Code skill is linked into `.claude/skills/impeccable` with a relative symlink — the same layout `npx impeccable link --source=vendor/impeccable --providers=claude` produces. Only the skill is linked; Impeccable's design hooks are not installed. It is development tooling, never part of the site: `vendor` is excluded from the Jekyll build and the CI checkout doesn't fetch submodules.
 
 - **Clone/setup:** run `git submodule update --init --recursive`, or the symlink dangles and `/impeccable` won't load. Start a new agent session after initializing — skills are read at session start.
-- **Use:** `/impeccable init` writes the project context to `PRODUCT.md`; `/impeccable document` records the design system in `DESIGN.md`. Then `/impeccable critique|audit|polish <page>`. Whatever it proposes must still obey the golden rules above (no external requests, content as data, existing tokens and components).
+- **Use:** `PRODUCT.md` is the product record (users, purpose, constraints, evidence, principles) written by `/impeccable init` — read it before design work and update it when product facts change; `/impeccable document` records the design system in `DESIGN.md`. Then `/impeccable critique|audit|polish <page>`. Whatever it proposes must still obey the golden rules above (no external requests, content as data, existing tokens and components).
 - **Update:** `git submodule update --remote vendor/impeccable`, check that `.claude/skills/impeccable` still resolves, and commit the new submodule pointer.
 
 ## Brand identity
