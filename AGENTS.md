@@ -47,7 +47,7 @@ vendor/impeccable/     Impeccable design skill (git submodule; dev tooling only)
 .claude/skills/        Agent skills — `impeccable` is a symlink into the submodule
 ```
 
-Loose files in the repo root are intentionally minimal: `README.md`, `LICENSE`, `AGENTS.md`, `PRODUCT.md` (Impeccable's product record; excluded from the build), `robots.txt`, plus Jekyll infra (`_config.yml`, `Gemfile`, `Gemfile.lock`) which **must** stay at the root.
+Loose files in the repo root are intentionally minimal: `README.md`, `LICENSE`, `AGENTS.md`, `PRODUCT.md` and `DESIGN.md` (Impeccable's product record and visual-system record; excluded from the build), `robots.txt`, plus Jekyll infra (`_config.yml`, `Gemfile`, `Gemfile.lock`) which **must** stay at the root.
 
 ## Design tooling: Impeccable
 
@@ -55,6 +55,7 @@ Loose files in the repo root are intentionally minimal: `README.md`, `LICENSE`, 
 
 - **Clone/setup:** run `git submodule update --init --recursive`, or the symlink dangles and `/impeccable` won't load. Start a new agent session after initializing — skills are read at session start.
 - **Use:** `PRODUCT.md` is the product record (users, purpose, constraints, evidence, principles) written by `/impeccable init` — read it before design work and update it when product facts change; `/impeccable document` records the design system in `DESIGN.md`. Then `/impeccable critique|audit|polish <page>`. Whatever it proposes must still obey the golden rules above (no external requests, content as data, existing tokens and components).
+- **Design record:** `DESIGN.md` (plus its sidecar `.impeccable/design.json`) documents the visual system for agents — North Star "The Declassified Terminal", token roles, components, and do's and don'ts. Its tokens *mirror* `assets/css/style.css` and `_data/brand.yml`, which stay the source of truth: change a value there first, then re-run `/impeccable document` to refresh the record. Never edit a token only in `DESIGN.md`.
 - **Update:** `git submodule update --remote vendor/impeccable`, check that `.claude/skills/impeccable` still resolves, and commit the new submodule pointer.
 
 ## Brand identity
