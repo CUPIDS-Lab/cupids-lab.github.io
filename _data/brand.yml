@@ -29,7 +29,9 @@ motif:
     - { name: white,  color: "#e8e6e0" }
     - { name: pink,   color: "#f06fa0" }
 
-# Core colors (mirror of the CSS tokens in assets/css/style.css).
+# Core colors (mirror of the CSS tokens in assets/css/style.css). The tag and
+# status accents (gold, red, green, amber) are read from here at build time by
+# _plugins/cupids.rb, so changing one updates every accent the filters render.
 colors:
   bg: "#0e0f12"
   panel: "#16181d"

@@ -132,7 +132,7 @@ Items in `_projects`, `_people`, `_resources` (and `_dispatch`) are individual M
 
 ## Custom Liquid filters (`_plugins/cupids.rb`)
 
-`accent_color` · `bullet_color` · `tone_class` · `site_data` (dotted-path data lookup) · `smart_url` · `static_exists` (true when a referenced static asset is present) · `dispatch_cards` · `collection_cards` · `people_links` (slug list → linked names) · the `{% person %}` tag.
+`accent_color` · `bullet_color` (both read the accent hexes from `colors:` in `_data/brand.yml`) · `tone_class` · `site_data` (dotted-path data lookup) · `smart_url` · `static_exists` (true when a referenced static asset is present) · `dispatch_cards` · `collection_cards` · `people_links` (slug list → linked names) · the `{% person %}` tag.
 
 **Linking people.** Reference a person by their `_people` **slug** (the filename), never by display name — slugs are unique (no ambiguity) and the link text is read from the person's `title` (so a rename can't drift it). Inline in prose: `{% person brian-keegan %}` → a link to their profile. In front matter (`authors:`, `team:`, …): use slug lists, rendered via `people_links` or the byline. **It's enforced:** an unknown slug *fails the build* — a `post_read` hook validates every reference, and the `{% person %}` tag raises at render — while an off-vocabulary `_people` `category` logs a warning.
 
