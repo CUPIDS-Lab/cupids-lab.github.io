@@ -1,9 +1,7 @@
 ---
 title: "Data liberation toolkit"
-order: 5
+order: 1
 category: tool
-tag: GUIDE
-eyebrow: Practitioner guide
 summary: "Two open-source agent skills any AI assistant can run: one frees stranded public data, and the other builds an accountable project around it."
 ---
 **Data liberation** means getting public interest data out of wherever it's stuck, whether a removed page, a stack of PDFs, or an undocumented portal, and into clean, documented, durable form. The lab ships it as two MIT-licensed agent skills that run inside an AI coding assistant such as Claude Code, Copilot, or Gemini:

@@ -2,7 +2,6 @@
 layout: detail
 permalink: /get-involved/visiting-researchers/
 nav: getinvolved
-eyebrow: Join the lab
 title: "Visiting Researchers"
 summary: "One-semester or full-year appointments for mid-career professionals who want time, tools, and collaborators for a data-intensive project."
 back: /get-involved/

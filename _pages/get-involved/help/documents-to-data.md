@@ -2,7 +2,6 @@
 layout: detail
 permalink: /get-involved/help/documents-to-data/
 nav: getinvolved
-eyebrow: Request help
 title: "From documents to data"
 summary: "“I have a bunch of PDFs.” Pull the tables and text out of documents and scans into data you can actually analyze."
 back: /get-involved/

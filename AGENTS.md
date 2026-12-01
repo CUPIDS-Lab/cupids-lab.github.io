@@ -11,7 +11,7 @@ The website for **CUPIDS Lab** (University of Colorado Public Interest Data Scie
 1. **No external requests.** Everything is same-origin: fonts are self-hosted in `assets/fonts/` (`@font-face`), and JS is hand-written in `assets/js/cupids.js`. Do **not** add Google Fonts, CDNs, analytics, or third-party scripts/libraries.
 2. **Content is data, not markup.** Author content in Markdown + YAML; keep presentation in `_layouts`, `_includes/components`, and the Liquid filters in `_plugins/`. Don't hand-write page HTML.
 3. **Reuse the components and filters** rather than duplicating markup/inline styles. Match the existing dark theme tokens (CSS vars in `assets/css/style.css`).
-4. **Don't repeat content.** Shared values have one home: site identity (title, tagline, description, mission, hero eyebrow, location) in `_config.yml`; per-item content in `_data/*.yml` or the collections. Pages and layouts *retrieve* these — never hard-code a copy that can drift. **People are single-source in `_people`** (one file per person — name, role, photo, links, bio); the director block, cards, and bylines are all projections of it, and other content references a person by **slug** (see `{% person %}` below), never by re-typing their name.
+4. **Don't repeat content.** Shared values have one home: site identity (title, tagline, description, mission, location) in `_config.yml`; per-item content in `_data/*.yml` or the collections. Pages and layouts *retrieve* these — never hard-code a copy that can drift. **People are single-source in `_people`** (one file per person — name, role, photo, links, bio); the director block, cards, and bylines are all projections of it, and other content references a person by **slug** (see `{% person %}` below), never by re-typing their name.
 5. **One line per paragraph.** Write each paragraph on a single line (no hard wraps); blank lines separate paragraphs. Only break a line where HTML rendering needs it — e.g. an explicit `<br>`, or a `white-space: pre-line` block like the director bio.
 6. **Keep CI green.** Build + link-check before pushing (see below).
 7. **House style is linted.** Write "public interest" as two words, never hyphenated, even as a modifier ("public interest data science", "a public interest lab"). Rules live in `_data/style.yml` and `ruby script/lint-style.rb` enforces them on the sources and on the built site; CI and the deploy both fail on a violation. To add a rule, add an entry there; fix the text, never the rule.
@@ -115,7 +115,7 @@ LANG=C.UTF-8 bundle exec htmlproofer ./_site \
 
 A page declares `sections:` in front matter; each is dispatched to a component. Section `type`s: `cards`, `collection`, `chips`, `archive`, `director`, `cta`, `arrow_list`, `subscribe`, `helpdesk`, `interest`. A list is inline (`items:`) or pulled from `_data` via a dotted `data:` path, or from a collection via `name:` (add `only_featured: true` to render just the flagship item, e.g. the projects featured card). The page's Markdown body becomes the hero lead.
 
-The **home** page (`home` layout) is special: its hero comes from `_config.yml` (`hero_eyebrow` + `tagline` headline + `hero_lead`) and `mission`, and its featured block is inherited from the `_projects` doc marked `featured: true` — none of that is duplicated in `index.md`, which holds only the home-specific showcase (the "moment" ledger/stats, pillar headings, featured caption). (`description` is the separate SEO/meta description.)
+The **home** page (`home` layout) is special: its hero comes from `_config.yml` (`tagline` headline + `hero_lead`) and `mission`, and its featured block is inherited from the `_projects` doc marked `featured: true` — none of that is duplicated in `index.md`, which holds only the home-specific showcase (pillar headings, featured caption). (`description` is the separate SEO/meta description.)
 
 ## Collections & ranking metadata
 
@@ -127,7 +127,8 @@ Items in `_projects`, `_people`, `_resources` (and `_arrow`) are individual Mark
 - `sort_name` — alphabetical sort key when unpinned (e.g. a surname, `Keegan`); defaults to `title`
 - `category` — **machine-friendly group tag**; for `_people` it must be a group key in `_data/people.yml` (`director`, `faculty`, `student`, `advisor`, `alumni`). Drives grouping/filtering.
 - `status` — people lifecycle (`active`, `alumni`, `emeritus`); a transition (student → alumni) is a one-field edit, not a moved file
-- `tag` — optional display label (drives accent color via `accent_color`)
+- tags are never typed by hand: a project or resource card's tag (label + folder-hue color) is derived from its `category` via the fixed list in `_data/tags.yml`; Arrow issues use `kind` from `_data/arrow.yml`. Pages have no eyebrow or kicker labels above headings (see DESIGN.md).
+- `blurb` — people only: one sentence on what the person does with the lab, shown on their roster card beside their `photo`
 - `featured: true` — flagship item; rendered by the parent's bespoke block (featured card / director) and **omitted** from the grid
 - `published: false` — keep as an unpublished draft/template
 
@@ -144,7 +145,7 @@ Items in `_projects`, `_people`, `_resources` (and `_arrow`) are individual Mark
 ## Adding content (no template changes needed)
 
 - **Arrow issue:** add `_arrow/<date>-<slug>.md` (set `published: true`). Set `kind:` to a key from the controlled vocabulary in `_data/arrow.yml` (+ optional `issue:` number) — the tag (`ISSUE 01 · ANNOUNCEMENT`) and its accent are composed from there, not hand-written. List `authors:` as `_people` **slugs** so the byline links them (an unknown slug fails the build); mention people in the body with `{% person <slug> %}`. Reading time is estimated from the body length automatically (no field).
-- **Project / person / resource:** add a file to the matching collection with `title`, `summary`, `category` (+ optional `tag`, and for people `sort_name`/`status`). It gets a child page and a linked card on the parent automatically. For `_people`, `category` must be a group in `_data/people.yml`; a person's contact (`email`, `github`, `link`/`link_label`) renders from front matter on their profile page.
+- **Project / person / resource:** add a file to the matching collection with `title`, `summary`, `category` (+ for people `sort_name`, `status`, `photo`, and a one-sentence `blurb`). It gets a child page and a linked card on the parent automatically. For `_people`, `category` must be a group in `_data/people.yml`; a person's contact (`email`, `github`, `link`/`link_label`) renders from front matter on their profile page.
 - **Partner (organization):** add `_partners/<slug>.md` with `title`, `summary`, and optional `link`/`link_label`. It gets a `/partners/<slug>/` page and a card on the People page; link that URL from a project to cross-reference it.
 - **Datasets (archive table):** add rows under `datasets:` in `_data/archive.yml` — the placeholder panel becomes a table.
 - **Forms:** set `form_endpoint` in `_config.yml` (Formspree) to make the forms POST; otherwise they show a client-side confirmation.

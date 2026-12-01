@@ -6,12 +6,11 @@ layout: default
   from `home.*` front matter and _data (pillars, archive). {%- endcomment -%}
 {%- assign h = page.home -%}
 
-{% include components/hero.html variant="home" eyebrow=site.hero_eyebrow title=site.tagline lead=site.hero_lead %}
+{% include components/hero.html variant="home" title=site.tagline lead=site.hero_lead %}
 
 <!-- mission -->
 <section class="band band--card">
   <div class="band__inner">
-    <div class="kicker kicker--gold">Our mission <img class="mark-accent spark" src="{{ '/assets/brand/mark.svg' | relative_url }}" alt="" role="button" tabindex="0" aria-label="folder with arrow"></div>
     <p class="mission">{{ site.mission }}</p>
   </div>
 </section>
@@ -24,7 +23,6 @@ layout: default
     <div class="grid grid--3">
       {%- for p in site.data.pillars %}
       <a class="card card--pad card--link" href="{{ p.url | relative_url }}">
-        <div class="card__num">{{ p.num }}</div>
         <h3>{{ p.title }}</h3>
         <p class="card__body">{{ p.body }}</p>
         <span class="card__more">{{ p.more }}</span>
@@ -38,7 +36,7 @@ layout: default
 <section class="band band--alt">
   <div class="band__inner">
     <div class="archive-link">
-      <div class="kicker kicker--flush">Public data archive</div>
+      <h2 class="h-section h-section--sm h-section--flush">Public data archive</h2>
       <a href="{{ '/resources/' | relative_url }}">view all &rarr;</a>
     </div>
     {%- assign rows = site.data.archive.datasets -%}
@@ -56,7 +54,6 @@ layout: default
 <section class="band">
   <div class="band__inner split split--feature feature">
     <div>
-      <div class="kicker kicker--gold kicker--feature">{{ feat.eyebrow }}</div>
       <h2>{{ feat.title }}</h2>
       <p>{{ feat.summary }}</p>
       <a class="feature__more" href="{{ feat.url | relative_url }}">{{ h.featured.link_label }}</a>

@@ -2,7 +2,6 @@
 title: "Tooling & code"
 order: 4
 category: tool
-tag: ARCHIVE
 summary: "Open-source pipelines and notebooks, free to fork and adapt."
 ---
 Everything the lab builds is open source and MIT-licensed on **[GitHub](https://github.com/CUPIDS-Lab)**: pipelines, notebooks, and small utilities you can fork, audit, and adapt, so the next newsroom or clinic doesn't start from scratch. The flagship is the **[data liberation toolkit](/resources/data-liberation/)**, agent skills that scaffold a pipeline from acquisition to documentation.

@@ -2,7 +2,6 @@
 layout: detail
 permalink: /resources/durable-archives/
 nav: resources
-eyebrow: What we build
 title: "Durable archives"
 summary: "At-risk public datasets captured in open, persistent repositories that outlive their original sources."
 back: /resources/

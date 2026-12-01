@@ -2,7 +2,6 @@
 layout: detail
 permalink: /get-involved/help/visualize/
 nav: getinvolved
-eyebrow: Request help
 title: "Charts people can read"
 summary: "“Make a chart people can read.” Turn findings into clear charts and maps a general audience understands at a glance."
 back: /get-involved/

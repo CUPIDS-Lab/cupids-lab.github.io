@@ -20,17 +20,32 @@ module CupidsFilters
   def accents
     site = @context && @context.registers[:site]
     colors = site && site.data.dig("brand", "colors")
-    return ACCENT_FALLBACK unless colors.is_a?(Hash)
-    ACCENT_KEYS.each_with_object({}) { |k, h| h[k] = colors[k] || ACCENT_FALLBACK[k] }
+    base = if colors.is_a?(Hash)
+             ACCENT_KEYS.each_with_object({}) { |k, h| h[k] = colors[k] || ACCENT_FALLBACK[k] }
+           else
+             ACCENT_FALLBACK.dup
+           end
+    # Color-folder hues (blue, purple, pink, white, …) for tags. The status
+    # names (red, green) keep their status meaning and are not overridden.
+    palette = site && site.data.dig("brand", "motif", "palette")
+    Array(palette).each { |c| base[c["name"]] ||= c["color"] }
+    base
   end
 
-  # Tag string -> accent color, matching the original design's precedence.
+  # Tag vocabulary entry ({label, hue}) for a category key, from _data/tags.yml.
+  def tag_entry(category)
+    return nil if category.to_s.empty?
+    vocab = site_data("tags.tags") || {}
+    vocab[category.to_s]
+  end
+
+  # Tag string (a label or key from _data/tags.yml) -> its folder-hue color;
+  # unknown tags fall back to gold.
   def accent_color(tag)
-    t = tag.to_s.upcase
-    return accents["red"]   if t.include?("INVESTIGATION")
-    return accents["amber"] if t.include?("RAPID") || t.include?("REPORT") || t.include?("ISSUE")
-    return accents["green"] if t.include?("GUIDE") || t.include?("ARCHIVE")
-    accents["gold"]
+    t = tag.to_s.strip.downcase
+    vocab = site_data("tags.tags") || {}
+    entry = vocab[t.tr(" ", "-")] || vocab.values.find { |e| e["label"].to_s.downcase == t }
+    entry ? bullet_color(entry["hue"]) : accents["gold"]
   end
 
   # Bullet accent key (green|amber|red|gold) -> color.
@@ -136,7 +151,10 @@ module CupidsFilters
         .sort_by { |d| [(d.data["order"] || 9999), (d.data["sort_name"] || d.data["title"]).to_s] }
         .map do |d|
           {
-            "tag"       => d.data["tag"],
+            "tag"       => (tag_entry(d.data["category"]) || {})["label"],
+            "accent"    => (e = tag_entry(d.data["category"])) ? bullet_color(e["hue"]) : nil,
+            "photo"     => d.data["photo"],
+            "blurb"     => d.data["blurb"],
             "title"     => d.data["title"],
             "body"      => (d.data["summary"] || d.data["description"]).to_s,
             "url"       => d.url,

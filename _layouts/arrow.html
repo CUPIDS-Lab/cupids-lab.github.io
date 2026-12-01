@@ -6,10 +6,10 @@ layout: default
 {%- assign authors = page.authors | default: page.author -%}
 {%- assign issue_tag = page | arrow_tag -%}
 {%- capture byline -%}
-{%- if authors %}By {{ authors | author_byline }}{% endif %}{% if page.date %} · {{ page.date | date: "%b %Y" }}{% endif %} · {{ content | reading_time }}
+{{ issue_tag }}{% if authors %} · By {{ authors | author_byline }}{% endif %}{% if page.date %} · {{ page.date | date: "%b %Y" }}{% endif %} · {{ content | reading_time }}
 {%- endcapture -%}
 
-{% include components/hero.html variant="child" eyebrow=issue_tag title=page.title lead=byline %}
+{% include components/hero.html variant="child" title=page.title lead=byline %}
 
 <section class="band">
   <div class="band__inner band__inner--page">

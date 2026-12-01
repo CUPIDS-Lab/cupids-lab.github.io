@@ -2,7 +2,6 @@
 layout: detail
 permalink: /get-involved/partners/
 nav: getinvolved
-eyebrow: For partner organizations
 title: "Partner with the lab."
 summary: "Colorado newsrooms, civic groups, and professional associations — let's put data science to work in the public interest, together."
 back: /get-involved/

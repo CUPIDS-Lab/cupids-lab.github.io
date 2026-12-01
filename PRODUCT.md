@@ -52,7 +52,7 @@ A named, accountable university lab that gives watchdogs technical help for free
 
 - **Recognition and partnership:** the 2026 de Castro Research and Creative Work Award (CMDI) seeding the CUPIDS–Center for Environmental Journalism collaboration (`_arrow/2026-06-16-de-castro-award.md`, `_partners/center-environmental-journalism.md`).
 - **People:** director Brian C. Keegan (Associate Professor, Information Science, CU Boulder) and Hong Tien Vu (Director, CEJ) in `_people/`; the COLUMN Lab lineage and its named researchers and alumni on the About page.
-- **The moment:** sourced decline figures in `_data/moment.yml` (half of Colorado's newspaper journalists lost since 2005; Denver Post newsroom 300 → 70; hundreds of federal datasets removed or restricted since 2025) and the removed / at-risk dataset ledger.
+- **The moment:** sourced decline figures in the About and help-desk prose (half of Colorado's newspaper journalists lost since 2005; hundreds of federal datasets removed or restricted since 2025) and the removed / at-risk dataset ledger in `_data/moment.yml`.
 - **Open-source work:** the CUPIDS-Lab GitHub organization, including the two MIT-licensed agent skills; the Arrow manifesto "What is public interest data science?".
 - **Absent, and not to be fabricated:** testimonials or quotes from served watchdogs, help-desk case outcomes, request or usage counts, archived-dataset counts, named funders, researcher stipend amounts, and advisor names. Two Arrow pieces (ozone, reservoir data) are unpublished drafts and are not evidence yet.
 

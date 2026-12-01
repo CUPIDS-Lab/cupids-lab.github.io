@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-01T16:03:04+00:00",
+  "generatedAt": "2026-12-01T16:46:09+00:00",
   "title": "Design System: CUPIDS Lab",
   "extensions": {
     "colorMeta": {
@@ -676,6 +676,8 @@
       "**Don't** borrow corporate SaaS styling: no gradient blobs, glassmorphism cards, stock illustration, or decorative 3D.",
       "**Don't** fall back on the stock university web template; the identity is the lab's own while staying CU through the gold.",
       "**Don't** style urgency as alarm: no red banners, flashing, or siren treatments. Let sourced numbers and plain statements carry it.",
+      "**Don't** put a small label above a heading (an eyebrow over the page title, or a kicker such as \"OUR MISSION\" or \"DIRECTOR\"): the heading carries itself, and the gold `/path` in the nav already says where you are. Fold any real information (a role, an issue number) into the meta line.",
+      "**Don't** number cards (01, 02, 03) unless the order is a real sequence the reader needs, and don't present figures as big-number/small-label tiles.",
       "**Don't** add box-shadows to cards, buttons, or bands at rest.",
       "**Don't** use green, amber, or red decoratively next to status information, or use a grey for text on a gold fill.",
       "**Don't** load fonts, icons, or scripts from a third party; every asset is self-hosted."

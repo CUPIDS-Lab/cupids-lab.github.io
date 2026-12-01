@@ -9,7 +9,6 @@ description: "The University of Colorado Public Interest Data Science Laboratory
 
 # Home hero + mission — single source of truth (the home page and SEO read these).
 # `tagline` is the hero headline, `hero_lead` the hero lead, `description` the SEO/meta description.
-hero_eyebrow: "University of Colorado Public Interest Data Science Lab"
 hero_lead: "Rescuing datasets. Building data infrastructure. Connecting experts. Supporting the public interest."
 mission: "CUPIDS supports data science in the public interest: infrastructure that keeps public data open, a help desk for Colorado's watchdogs, and a regular newsletter."
 location: "Boulder, Colorado"
@@ -112,7 +111,6 @@ defaults:
       type: projects
     values:
       layout: detail
-      eyebrow: Project
       back: /projects/
       back_label: Projects
   - scope:
@@ -120,7 +118,6 @@ defaults:
       type: people
     values:
       layout: detail
-      eyebrow: People
       back: /people/
       back_label: People
   - scope:
@@ -128,7 +125,6 @@ defaults:
       type: partners
     values:
       layout: detail
-      eyebrow: Partner
       back: /people/
       back_label: People
   - scope:
@@ -136,6 +132,5 @@ defaults:
       type: resources
     values:
       layout: detail
-      eyebrow: Resource
       back: /resources/
       back_label: Resources

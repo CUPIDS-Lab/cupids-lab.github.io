@@ -2,7 +2,6 @@
 layout: detail
 permalink: /get-involved/help/data-disappeared/
 nav: getinvolved
-eyebrow: Request help
 title: "When public data disappears"
 summary: "“A website's data disappeared.” Recover removed or quietly altered public data — and preserve it before it's gone for good."
 back: /get-involved/

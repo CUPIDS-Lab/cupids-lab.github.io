@@ -2,7 +2,6 @@
 layout: detail
 permalink: /get-involved/help/combine-data/
 nav: getinvolved
-eyebrow: Request help
 title: "Combining data sources"
 summary: "“Combine data from different sources.” Merge, reconcile, and de-duplicate messy files into one clean, analysis-ready dataset."
 back: /get-involved/

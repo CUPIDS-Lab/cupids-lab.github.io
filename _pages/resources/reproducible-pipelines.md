@@ -2,7 +2,6 @@
 layout: detail
 permalink: /resources/reproducible-pipelines/
 nav: resources
-eyebrow: What we build
 title: "Reproducible pipelines"
 summary: "Acquisition, cleaning, and validation workflows documented end to end so anyone can rerun them."
 back: /resources/

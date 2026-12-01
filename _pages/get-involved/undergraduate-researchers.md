@@ -2,7 +2,6 @@
 layout: detail
 permalink: /get-involved/undergraduate-researchers/
 nav: getinvolved
-eyebrow: Join the lab
 title: "Undergraduate Researchers"
 summary: "Competitive, mentored positions for undergraduates who want real data skills, a portfolio, and work that helps the public."
 back: /get-involved/

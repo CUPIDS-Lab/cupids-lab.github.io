@@ -1,0 +1,17 @@
+# Controlled vocabulary for card tags on projects and resources. A card's tag
+# is derived from the item's `category:` (never typed by hand), so the label
+# always matches what the item is. Colors come from the color-folder palette
+# in _data/brand.yml (`hue:` names a folder color), never from the status
+# colors (green/amber/red), which mean preserved / at risk / removed.
+#
+# Hue families: blue = something to read, purple = something to use,
+# pink = reporting, white = a service or partnership.
+tags:
+  guide:          { label: "GUIDE",          hue: blue }
+  report:         { label: "REPORT",         hue: blue }
+  tool:           { label: "TOOL",           hue: purple }
+  infrastructure: { label: "INFRASTRUCTURE", hue: purple }
+  archive:        { label: "ARCHIVE",        hue: purple }
+  investigation:  { label: "INVESTIGATION",  hue: pink }
+  collaboration:  { label: "COLLABORATION",  hue: white }
+  help-desk:      { label: "HELP DESK",      hue: white }

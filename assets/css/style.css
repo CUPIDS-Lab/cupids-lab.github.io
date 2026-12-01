@@ -101,7 +101,7 @@ body {
 a { color: inherit; text-decoration: none; }
 
 /* Even out ragged line breaks: balanced headings, no one-word last lines in prose. */
-h1, h2, h3, .mission, .stat__label { text-wrap: balance; }
+h1, h2, h3, .mission { text-wrap: balance; }
 p, li, .card__body, .faq__a { text-wrap: pretty; }
 
 /* One focus language everywhere: a 2px CU-gold ring, keyboard-only. */
@@ -195,14 +195,6 @@ p, li, .card__body, .faq__a { text-wrap: pretty; }
 .hero--home .hero__inner { padding: 92px 32px 78px; }
 .hero--child .hero__inner { padding: 72px 32px 52px; }
 
-.eyebrow {
-  font-family: var(--mono); font-size: 12px; letter-spacing: 0.16em;
-  color: var(--green); text-transform: uppercase; margin: 0 0 24px;
-}
-.hero--child .eyebrow { letter-spacing: 0.14em; margin-bottom: 20px; }
-/* The hero eyebrow sits over the live folder network; a near-solid backing keeps
-   it at AA contrast whatever drifts behind it (the h1 and lead have their own). */
-.hero .eyebrow { display: table; background: rgba(14, 15, 18, 0.88); padding: 2px 0; }
 
 .hero h1 {
   font-weight: 900; line-height: 1.0; letter-spacing: -0.03em; margin: 0 0 24px;
@@ -254,15 +246,6 @@ p, li, .card__body, .faq__a { text-wrap: pretty; }
 .band__inner--tight { padding: 46px 32px; }
 .band__inner--page  { padding: 52px 32px; }
 
-.kicker {
-  font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em;
-  text-transform: uppercase; margin: 0 0 20px; color: var(--ink-dim);
-}
-.kicker--gold { color: var(--gold); }
-.kicker--green { color: var(--green); }
-.kicker--flush { margin-bottom: 0; }
-.kicker--feature { font-weight: 600; letter-spacing: 0.12em; }
-.kicker--director { letter-spacing: 0.08em; }
 .back-link { margin: 36px 0 0; }
 
 /* ---------- Mission statement ---------- */
@@ -281,19 +264,13 @@ p, li, .card__body, .faq__a { text-wrap: pretty; }
 }
 .tag-strong { font-weight: 600; }
 
-.stats {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
-  margin-top: 40px; background: var(--line); border: 1px solid var(--line);
-  border-radius: 10px; overflow: hidden;
-}
-.stat { background: var(--bg); padding: 28px; }
-.stat__num { font-weight: 900; font-size: 42px; line-height: 1; color: var(--ink); }
-.stat__label { font-family: var(--mono); font-size: 13px; line-height: 1.5; color: var(--ink-dim); margin-top: 10px; }
 
 /* ---------- Section headings ---------- */
 .h-section { font-weight: 800; font-size: 30px; letter-spacing: -0.01em; margin: 0 0 6px; }
 .h-section--sm { font-size: 28px; margin-bottom: 12px; }
 .h-section--spaced { margin-top: 44px; }
+.h-section--flush { margin: 0; }
+.sub--tight { margin-top: -6px; }
 .sub { font-family: var(--mono); font-size: 13px; color: var(--ink-dim); margin: 0 0 32px; }
 .prose {
   font-family: var(--mono); font-size: 14px; line-height: 1.7; color: var(--ink-muted);
@@ -313,11 +290,11 @@ p, li, .card__body, .faq__a { text-wrap: pretty; }
   background: var(--bg-card); border: 1px solid var(--line);
   border-radius: 12px; padding: 28px;
 }
-.card--pad { padding: 30px; }
+.card--pad { padding: 30px; display: flex; flex-direction: column; }
+.card--pad .card__more { margin-top: auto; } /* links line up across a row */
 a.card, .card--link { cursor: pointer; transition: border-color 0.15s ease, transform 0.1s ease; }
 a.card:hover, .card--link:hover { border-color: var(--line-3); transform: translateY(-2px); }
 
-.card__num { font-family: var(--mono); font-size: 22px; font-weight: 600; color: var(--gold); margin-bottom: 14px; }
 .card__tag { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; margin-bottom: 12px; }
 .card h3 { font-weight: 700; font-size: 20px; line-height: 1.22; margin: 0 0 10px; }
 .card--pad h3 { font-size: 21px; }
@@ -399,6 +376,14 @@ a.card:hover, .card--link:hover { border-color: var(--line-3); transform: transl
 .headshot { display: block; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-card); object-fit: cover; }
 .headshot--1x1 { width: 100%; max-width: 360px; aspect-ratio: 1 / 1; }
 .headshot--profile { float: right; width: 200px; height: 200px; margin: 4px 0 22px 28px; }
+
+/* ---------- Person card (People roster) ---------- */
+.person { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 22px; align-items: start; padding: 24px; }
+.person__photo { width: 112px; height: 112px; border-radius: 12px; border: 1px solid var(--line); object-fit: cover; background: var(--bg); display: block; }
+.person__photo--mark { display: flex; align-items: center; justify-content: center; }
+.person__name { margin: 2px 0 6px; }
+.person__role { font-family: var(--mono); font-size: 12.5px; line-height: 1.5; color: var(--ink-dim); }
+.person__blurb { font-family: var(--mono); font-size: 13px; line-height: 1.65; color: var(--ink-muted); margin: 12px 0 0; }
 
 /* ---------- Director ---------- */
 .director__role { font-family: var(--mono); font-size: 13px; color: var(--ink-dim); margin-bottom: 20px; }
@@ -529,6 +514,8 @@ textarea.field { resize: vertical; }
 .secure__value a { color: var(--gold); }
 .secure__value a:hover { text-decoration: underline; }
 .secure__note { color: var(--ink-dim); }
+.secure__pending { font-family: var(--mono); font-size: 12.5px; line-height: 1.6; color: var(--ink-dim); margin: -12px 0 24px; }
+.secure__pending:last-child { margin-bottom: 0; }
 
 @media (max-width: 640px) {
   .secure { padding: 22px 20px; }
@@ -582,7 +569,6 @@ textarea.field { resize: vertical; }
   .hero--home h1 { font-size: 38px; }
   .hero--child h1 { font-size: 33px; }
   .mission { font-size: 26px; }
-  .stats { grid-template-columns: 1fr; }
   .grid--2, .grid--3, .grid--4 { grid-template-columns: 1fr; }
   .bullets { grid-template-columns: 1fr; }
   .ledger { font-size: 15px; line-height: 1.9; }
@@ -590,6 +576,8 @@ textarea.field { resize: vertical; }
   .subscribe-form { flex-direction: column; align-items: stretch; }
   .field { font-size: 16px; } /* iOS Safari zooms into inputs under 16px */
   .headshot--profile { float: none; width: 160px; height: 160px; margin: 0 0 20px; }
+  .person { grid-template-columns: 80px minmax(0, 1fr); gap: 16px; padding: 20px; }
+  .person__photo { width: 80px; height: 80px; }
 
   /* collapsible nav */
   .nav__toggle { display: inline-block; }

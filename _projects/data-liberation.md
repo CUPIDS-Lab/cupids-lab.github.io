@@ -1,6 +1,5 @@
 ---
 title: "Agent skills"
-eyebrow: "Open-source agent skills"
 order: 3
 category: infrastructure
 meta: "Open source · MIT-licensed"
