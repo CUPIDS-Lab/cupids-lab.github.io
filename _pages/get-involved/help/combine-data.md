@@ -2,8 +2,8 @@
 layout: detail
 permalink: /get-involved/help/combine-data/
 nav: getinvolved
-title: "Combining data sources"
-summary: "“Combine data from different sources.” Merge, reconcile, and de-duplicate messy files into one clean, analysis-ready dataset."
+title: "“Combine data from different sources”"
+summary: "We merge, reconcile, and de-duplicate messy files into one clean, analysis-ready dataset."
 back: /get-involved/
 back_label: "Get involved"
 ---

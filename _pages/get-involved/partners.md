@@ -2,8 +2,8 @@
 layout: detail
 permalink: /get-involved/partners/
 nav: getinvolved
-title: "Partner with the lab."
-summary: "Colorado newsrooms, civic groups, and professional associations — let's put data science to work in the public interest, together."
+title: "Partner with us"
+summary: "Colorado newsrooms, civic groups, and professional associations can put data science to work in the public interest with us."
 back: /get-involved/
 back_label: "Get involved"
 ---

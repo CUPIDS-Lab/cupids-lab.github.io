@@ -2,7 +2,7 @@
 layout: page
 permalink: /people/
 nav: people
-title: "Cross-functional teams, one mission."
+title: "People"
 sections:
   - { type: roster, cols: 2 }
   - { type: collection, name: partners, heading: "Partner organizations", cols: 3 }
@@ -12,4 +12,4 @@ sections:
     label: "Join the lab →"
     to: "/get-involved/"
 ---
-CUPIDS draws students and faculty from information science, journalism, computer science, communication, law, and public policy.
+Our team and collaborators come from many disciplines and professions, united by one mission: preserving data for the public interest.
