@@ -282,8 +282,28 @@
       document.fonts.ready.then(function () { sync(); }).catch(function () {});
     }
 
-    draw();
-    timer = setInterval(spreadTick, SPREAD_MS);
+    // Run only while the hero is on screen and the tab is visible: no frames
+    // and no spread ticks for a network nobody can see.
+    var onScreen = true;
+    function start() {
+      if (!onScreen || document.hidden) return;
+      if (raf == null) raf = requestAnimationFrame(draw);
+      if (!timer) timer = setInterval(spreadTick, SPREAD_MS);
+    }
+    function stop() {
+      if (raf != null) { cancelAnimationFrame(raf); raf = null; }
+      if (timer) { clearInterval(timer); timer = null; }
+    }
+    if (typeof IntersectionObserver !== 'undefined') {
+      new IntersectionObserver(function (entries) {
+        onScreen = entries[entries.length - 1].isIntersecting;
+        if (onScreen) start(); else stop();
+      }).observe(c);
+    }
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) stop(); else start();
+    });
+    start();
     return { el: c, sync: sync };
   }
 
@@ -298,7 +318,8 @@
     var label = btn ? btn.innerHTML : '';
     var endpoint = form.getAttribute('data-endpoint');
 
-    function reveal() { if (success) { form.style.display = 'none'; success.hidden = false; } }
+    // Move focus to the confirmation so keyboard and screen-reader users hear it.
+    function reveal() { if (success) { form.style.display = 'none'; success.hidden = false; success.setAttribute('tabindex', '-1'); success.focus(); } }
     function resetBtn() { if (btn) { btn.disabled = false; btn.innerHTML = label; } }
     function showError(msg) {
       var el = card.querySelector('.js-form-error');

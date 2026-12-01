@@ -15,13 +15,14 @@ colors:
   ink-soft: "#cdd2d8"
   ink-muted: "#b6bcc4"
   ink-dim: "#8a8f98"
-  ink-faint: "#6f7681"
+  ink-faint: "#80868f"
   hairline: "#23262d"
   hairline-2: "#2c3038"
   hairline-3: "#3a3e46"
+  field-edge: "#60666f"
   status-preserved: "#6fcf97"
   status-at-risk: "#e0a14e"
-  status-removed: "#b23a2e"
+  status-removed: "#e45a4a"
   folder-red: "#ed4e5b"
   folder-orange: "#f0883e"
   folder-yellow: "#f7c948"
@@ -212,7 +213,8 @@ A night-terminal neutral ramp carrying one institutional gold, a magenta-pink ma
 - **Redaction** (`redaction`): a warm near-black used only for redaction boxes, behind hero headline words and the ledger's blacked-out text.
 - **Bone** (`bone`): primary text and headings; also the white folder.
 - **Ink Soft / Muted / Dim / Faint** (`ink-soft`, `ink-muted`, `ink-dim`, `ink-faint`): a four-step text ramp for, in order, list and table text, body copy on panels, secondary labels and inactive nav, and meta, placeholders, and footnotes.
-- **Hairlines** (`hairline`, `hairline-2`, `hairline-3`): band dividers and card borders; field and chip borders; hover borders and ghost-button outlines.
+- **Hairlines** (`hairline`, `hairline-2`, `hairline-3`): band dividers and card borders; chip borders; hover borders and ghost-button outlines. Hairlines are decorative and may sit below 3:1.
+- **Field Edge** (`field-edge`): the border of every form control, at least 3:1 against the canvas and panels so a field is findable without its placeholder.
 
 ### Status
 - **Preserved** (`status-preserved`), **At Risk** (`status-at-risk`), **Removed** (`status-removed`): archive and ledger status, tag accents (guides and archives are green; reports and issues amber; investigations red), and form success and error text. The eyebrow above page heroes also uses the green.
@@ -237,10 +239,10 @@ A night-terminal neutral ramp carrying one institutional gold, a magenta-pink ma
 - **Statement** (700, 34px, line-height 1.25, tracking -0.02em, balanced): the mission line. 26px on phones.
 - **Headline** (800, 24–38px, tracking -0.01em to -0.02em): section headings (30px), feature heading (38px), CTA, form, and step headings (22–28px).
 - **Title** (700, 20–21px, line-height 1.22): card titles; 16px for help-desk step titles.
-- **Body** (400, 17px, line-height 1.75, max 720px): Dispatch articles and long reading; 15.5–16px for bios and feature copy.
+- **Body** (400, 17px, line-height 1.75, max 36em, about 70–75 characters): Dispatch articles and long reading; 15.5–16px for bios and feature copy.
 - **Lead** (Mono 400, 15px, line-height 1.85, max 680px): the hero lead, set in the gold highlighter.
 - **Body Mono** (Mono 400, 13–14px, line-height 1.6–1.7): card bodies, page prose, CTA and form copy, table rows, nav links, buttons.
-- **Label** (Mono 400, 12px, tracking 0.14–0.16em, uppercase): eyebrows, kickers, form labels, and secure-contact subheads. Card tags and meta drop to 11px.
+- **Label** (Mono 400, 12px, tracking 0.14–0.16em, uppercase): eyebrows, kickers, form labels, and secure-contact subheads. Card tags and meta drop to 12px without tracking; nothing on the site is set below 12px. Form labels sit above their field in sentence case (12.5px, ink-muted), with "(optional)" in ink-dim.
 - **Wordmark** (Mono 600, 21px, tracking 0.01em): `cupids-lab`, lowercase with a hyphen, beside the mark.
 
 ### Named Rules
@@ -272,7 +274,7 @@ Utilitarian and nearly invisible: the controls are flat, ruled, and quiet so the
 ### Buttons
 - **Shape:** slightly rounded (6px), no border on filled buttons.
 - **Primary:** CU Gold fill with on-gold mono text, weight 600, 13px, 12px × 20px (hero), 13px × 20px (form submit), 8px × 15px (nav).
-- **Hover / Focus:** hover brightens the fill by 8%; active presses down 1px. Focus must show a visible gold outline (see Do's and Don'ts).
+- **Hover / Focus:** hover brightens the fill by 8%; active presses down 1px. Keyboard focus shows a 2px CU Gold outline with a 2px offset, the same ring used on every link, button, card, and summary; disabled buttons drop to 70% opacity with a progress cursor.
 - **Ghost:** transparent with a `hairline-3` border and bone text, same sizes; used for secondary hero actions.
 
 ### Chips
@@ -287,9 +289,10 @@ Utilitarian and nearly invisible: the controls are flat, ruled, and quiet so the
 - **Internal Padding:** 28px (30px for padded cards). Contents: optional mono tag (11px, accent-colored by tag) or gold number, a Public Sans title, a mono body in ink-muted, and mono meta in ink-faint.
 
 ### Inputs / Fields
-- **Style:** night background inside panels (panel background on the canvas), `hairline-2` border, 7px radius, bone mono text at 13px, ink-faint placeholder.
-- **Focus:** border turns gold.
-- **Error / Success:** messages in mono below the form, red for errors and green for success; the success state replaces the form with the mark and a short confirmation.
+- **Style:** night background inside panels (panel background on the canvas), `field-edge` border, 7px radius, bone mono text at 13px (16px on phones, so iOS doesn't zoom), ink-faint placeholder.
+- **Labels:** every field has a visible label above it; the placeholder is only an example, never the label. A form note states "All fields are required unless marked optional."
+- **Focus:** border turns gold, plus the 2px gold focus ring for keyboard users.
+- **Error / Success:** a field turns its border red only after the visitor has interacted with it (`:user-invalid`); submission errors appear in mono below the form as an alert, in red. The success state replaces the form with the mark and a short confirmation and takes focus so it is announced.
 
 ### Navigation
 - **Style:** sticky, translucent night bar with a hairline bottom border; mark plus `cupids-lab` wordmark on the left; lowercase path links in 13px mono on the right, then the gold "Get Involved" button.
@@ -319,7 +322,8 @@ A 14px panel holding ruled lists of channel rows (label, value, note) in mono; r
 - **Do** set headings and claims in Public Sans 700–900 and labels, paths, data, and controls in IBM Plex Mono.
 - **Do** separate topics with full-width bands and 1px hairlines inside the 1180px column.
 - **Do** keep the folder-with-arrow mark and its artwork generated from `_data/brand.yml` and the seed SVG.
-- **Do** give every interactive element a visible gold focus indicator (2px outline, 2px offset), as the FAQ does, and meet WCAG 2.2 AA contrast, including 3:1 for field borders and other UI boundaries.
+- **Do** keep the single gold focus ring (2px outline, 2px offset) on every interactive element, and meet WCAG 2.2 AA contrast, including 3:1 for field borders and other UI boundaries.
+- **Do** cap reading measure near 70–75 characters (`36em` for sans body, `70ch` for mono prose).
 - **Do** ship a static, reduced-motion-safe resting state for any animation, as the redaction headline and the hidden hero canvas do.
 
 ### Don't:

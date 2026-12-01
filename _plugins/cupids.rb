@@ -8,7 +8,7 @@
 module CupidsFilters
   ACCENTS = {
     "gold"  => "#cfb87c",
-    "red"   => "#b23a2e",
+    "red"   => "#e45a4a",
     "green" => "#6fcf97",
     "amber" => "#e0a14e",
   }.freeze

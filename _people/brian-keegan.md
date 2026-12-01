@@ -7,7 +7,7 @@ featured: true
 tag: Director
 status: active
 sort_name: Keegan
-photo: /assets/img/headshots/brian-keegan.png
+photo: /assets/img/headshots/brian-keegan.jpg
 summary: "Associate Professor, Department of Information Science · CU Boulder"
 pronouns: "he/him"
 email: brian.keegan@colorado.edu
