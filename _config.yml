@@ -85,6 +85,8 @@ exclude:
   - README.md
   - LICENSE
   - AGENTS.md
+  - PRODUCT.md
+  - DESIGN.md
   - vendor
   - .github
   - script

@@ -1,0 +1,668 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T15:29:39+00:00",
+  "title": "Design System: CUPIDS Lab",
+  "extensions": {
+    "colorMeta": {
+      "cu-gold": {
+        "role": "primary",
+        "displayName": "CU Gold",
+        "canonical": "#cfb87c",
+        "tonalRamp": [
+          "#100a00",
+          "#2d2307",
+          "#4c3e19",
+          "#6d5c2c",
+          "#907b41",
+          "#b09d6a",
+          "#d3c399",
+          "#faeece"
+        ]
+      },
+      "on-gold": {
+        "role": "primary",
+        "displayName": "On-Gold",
+        "canonical": "#1a1407",
+        "tonalRamp": [
+          "#0d0b07",
+          "#27241c",
+          "#443f35",
+          "#635d50",
+          "#847c6d",
+          "#a59e8f",
+          "#c9c4b7",
+          "#f3eee4"
+        ]
+      },
+      "mark-magenta": {
+        "role": "secondary",
+        "displayName": "Mark Magenta",
+        "canonical": "#d63384",
+        "tonalRamp": [
+          "#1d000c",
+          "#460226",
+          "#740843",
+          "#a21e62",
+          "#d33382",
+          "#f166a3",
+          "#fca6c7",
+          "#ffe7ef"
+        ]
+      },
+      "night": {
+        "role": "neutral",
+        "displayName": "Night",
+        "canonical": "#0e0f12",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#232426",
+          "#3f4042",
+          "#5c5d61",
+          "#7c7d81",
+          "#9d9ea2",
+          "#c3c4c7",
+          "#edeef1"
+        ]
+      },
+      "night-alt": {
+        "role": "neutral",
+        "displayName": "Night Alt",
+        "canonical": "#121317",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#232426",
+          "#3f4043",
+          "#5c5d62",
+          "#7c7d82",
+          "#9d9ea3",
+          "#c3c4c8",
+          "#edeef1"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Panel",
+        "canonical": "#16181d",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#232427",
+          "#3e4044",
+          "#5b5d63",
+          "#7b7d84",
+          "#9c9ea4",
+          "#c2c4c9",
+          "#edeef2"
+        ]
+      },
+      "panel-raised": {
+        "role": "neutral",
+        "displayName": "Panel Raised",
+        "canonical": "#1b1e24",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#222427",
+          "#3d4044",
+          "#5b5e64",
+          "#7a7d85",
+          "#9b9ea5",
+          "#c1c4ca",
+          "#eceef3"
+        ]
+      },
+      "footer-night": {
+        "role": "neutral",
+        "displayName": "Footer Night",
+        "canonical": "#0a0b0d",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#232425",
+          "#3f4041",
+          "#5c5e60",
+          "#7c7d80",
+          "#9d9ea1",
+          "#c3c4c6",
+          "#edeef0"
+        ]
+      },
+      "redaction": {
+        "role": "neutral",
+        "displayName": "Redaction",
+        "canonical": "#16140f",
+        "tonalRamp": [
+          "#0c0b09",
+          "#252421",
+          "#41403c",
+          "#5f5d58",
+          "#807d77",
+          "#a09e98",
+          "#c6c4bf",
+          "#f0eeea"
+        ]
+      },
+      "bone": {
+        "role": "neutral",
+        "displayName": "Bone",
+        "canonical": "#e8e6e0",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#252422",
+          "#41403c",
+          "#5f5d59",
+          "#7f7d78",
+          "#a09e99",
+          "#c5c4c0",
+          "#efeeeb"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Ink Soft",
+        "canonical": "#cdd2d8",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#222427",
+          "#3d4043",
+          "#5a5e62",
+          "#797e83",
+          "#9b9fa4",
+          "#c1c4c9",
+          "#eceff2"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Ink Muted",
+        "canonical": "#b6bcc4",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#222428",
+          "#3d4045",
+          "#5a5e64",
+          "#787e85",
+          "#9a9fa6",
+          "#c0c4ca",
+          "#ebeff3"
+        ]
+      },
+      "ink-dim": {
+        "role": "neutral",
+        "displayName": "Ink Dim",
+        "canonical": "#8a8f98",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#222428",
+          "#3d4045",
+          "#5a5e65",
+          "#797d86",
+          "#9a9fa7",
+          "#c0c4cb",
+          "#eceff4"
+        ]
+      },
+      "ink-faint": {
+        "role": "neutral",
+        "displayName": "Ink Faint",
+        "canonical": "#6f7681",
+        "tonalRamp": [
+          "#090b0e",
+          "#212429",
+          "#3c4047",
+          "#585e67",
+          "#777e89",
+          "#989fa9",
+          "#bfc4cd",
+          "#eaeff5"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#23262d",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#222428",
+          "#3d4045",
+          "#5b5e64",
+          "#7a7d86",
+          "#9b9ea6",
+          "#c1c4cb",
+          "#eceef4"
+        ]
+      },
+      "hairline-2": {
+        "role": "neutral",
+        "displayName": "Hairline 2",
+        "canonical": "#2c3038",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#222428",
+          "#3d4046",
+          "#5a5e65",
+          "#797d87",
+          "#9a9ea7",
+          "#c0c4cb",
+          "#eceef4"
+        ]
+      },
+      "hairline-3": {
+        "role": "neutral",
+        "displayName": "Hairline 3",
+        "canonical": "#3a3e46",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#222428",
+          "#3d4045",
+          "#5a5e65",
+          "#797d86",
+          "#9a9ea7",
+          "#c1c4cb",
+          "#eceef4"
+        ]
+      },
+      "status-preserved": {
+        "role": "status",
+        "displayName": "Preserved",
+        "canonical": "#6fcf97",
+        "tonalRamp": [
+          "#000f05",
+          "#022c17",
+          "#074d2c",
+          "#1c6e45",
+          "#2f925f",
+          "#62b283",
+          "#95d5ad",
+          "#ccfcdd"
+        ]
+      },
+      "status-at-risk": {
+        "role": "status",
+        "displayName": "At Risk",
+        "canonical": "#e0a14e",
+        "tonalRamp": [
+          "#140800",
+          "#341f00",
+          "#593803",
+          "#80530a",
+          "#aa6f0f",
+          "#c8934e",
+          "#e8bb85",
+          "#feebd5"
+        ]
+      },
+      "status-removed": {
+        "role": "status",
+        "displayName": "Removed",
+        "canonical": "#b23a2e",
+        "tonalRamp": [
+          "#1e0000",
+          "#450d08",
+          "#6e221a",
+          "#9a392e",
+          "#c95143",
+          "#e77b6b",
+          "#ffab9e",
+          "#ffe9e5"
+        ]
+      },
+      "folder-red": {
+        "role": "tertiary",
+        "displayName": "Folder Red",
+        "canonical": "#ed4e5b",
+        "tonalRamp": [
+          "#1e0003",
+          "#49020e",
+          "#771020",
+          "#a62635",
+          "#d73b4b",
+          "#f56c72",
+          "#ffaaa9",
+          "#ffe8e8"
+        ]
+      },
+      "folder-orange": {
+        "role": "tertiary",
+        "displayName": "Folder Orange",
+        "canonical": "#f0883e",
+        "tonalRamp": [
+          "#170600",
+          "#3b1901",
+          "#642f04",
+          "#8f470c",
+          "#bd6012",
+          "#de8549",
+          "#fcb081",
+          "#ffeade"
+        ]
+      },
+      "folder-yellow": {
+        "role": "tertiary",
+        "displayName": "Folder Yellow",
+        "canonical": "#f7c948",
+        "tonalRamp": [
+          "#100a00",
+          "#2e2201",
+          "#4f3d05",
+          "#745a01",
+          "#9a7800",
+          "#bf9929",
+          "#e0c170",
+          "#ffedc2"
+        ]
+      },
+      "folder-green": {
+        "role": "tertiary",
+        "displayName": "Folder Green",
+        "canonical": "#6fcf97",
+        "tonalRamp": [
+          "#000f05",
+          "#022c17",
+          "#074d2c",
+          "#1c6e45",
+          "#2f925f",
+          "#62b283",
+          "#95d5ad",
+          "#ccfcdd"
+        ]
+      },
+      "folder-blue": {
+        "role": "tertiary",
+        "displayName": "Folder Blue",
+        "canonical": "#4a9fe6",
+        "tonalRamp": [
+          "#000c1b",
+          "#012642",
+          "#06436d",
+          "#196299",
+          "#2c82c6",
+          "#5ea5e2",
+          "#91cafe",
+          "#e2f1fe"
+        ]
+      },
+      "folder-purple": {
+        "role": "tertiary",
+        "displayName": "Folder Purple",
+        "canonical": "#9b6dd6",
+        "tonalRamp": [
+          "#110320",
+          "#2c1646",
+          "#4b2e6f",
+          "#6d479b",
+          "#9062c9",
+          "#af88e4",
+          "#d1b4fd",
+          "#f2ebfe"
+        ]
+      },
+      "folder-brown": {
+        "role": "tertiary",
+        "displayName": "Folder Brown",
+        "canonical": "#9c6b4a",
+        "tonalRamp": [
+          "#150701",
+          "#341e0f",
+          "#563823",
+          "#7b5339",
+          "#a17150",
+          "#c09476",
+          "#e2bba3",
+          "#ffeadd"
+        ]
+      },
+      "folder-white": {
+        "role": "tertiary",
+        "displayName": "Folder White",
+        "canonical": "#e8e6e0",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#252422",
+          "#41403c",
+          "#5f5d59",
+          "#7f7d78",
+          "#a09e99",
+          "#c5c4c0",
+          "#efeeeb"
+        ]
+      },
+      "folder-pink": {
+        "role": "tertiary",
+        "displayName": "Folder Pink",
+        "canonical": "#f06fa0",
+        "tonalRamp": [
+          "#1d000b",
+          "#430924",
+          "#6c1e3f",
+          "#98345d",
+          "#c64a7c",
+          "#e4759d",
+          "#fca7c3",
+          "#ffe7ee"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Home hero headline only, in redaction boxes."
+      },
+      "display-child": {
+        "displayName": "Display (child)",
+        "purpose": "Child-page hero headline."
+      },
+      "statement": {
+        "displayName": "Statement",
+        "purpose": "The mission line."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section, feature, CTA, and form headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Dispatch articles and long reading."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Hero lead in the gold highlighter."
+      },
+      "body-mono": {
+        "displayName": "Body Mono",
+        "purpose": "Card bodies, UI prose, tables, nav, buttons."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase eyebrows, kickers, form labels."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "cupids-lab beside the mark."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "redaction-reveal",
+        "value": "1000ms cubic-bezier(0.62, 0.04, 0.34, 1) 150ms",
+        "purpose": "Hero headline redaction wipe, right to left."
+      },
+      {
+        "name": "state-fast",
+        "value": "0.15s ease",
+        "purpose": "Color, border, and filter changes on hover."
+      },
+      {
+        "name": "lift",
+        "value": "transform 0.1s ease, translateY(-2px)",
+        "purpose": "Linked-card hover lift."
+      },
+      {
+        "name": "press",
+        "value": "transform 0.05s ease, translateY(1px)",
+        "purpose": "Button active state."
+      },
+      {
+        "name": "spread-tick",
+        "value": "500ms",
+        "purpose": "Hero network: one gold-arrow propagation chance per tick."
+      },
+      {
+        "name": "cupid-rise",
+        "value": "translate -90px, scale 0.8 to 1.7, fade out",
+        "purpose": "Folder-burst easter egg from the mark."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tablet",
+        "value": "900px"
+      },
+      {
+        "name": "mobile",
+        "value": "640px"
+      }
+    ],
+    "surfaces": [
+      {
+        "name": "nav-glass",
+        "value": "rgba(14, 15, 18, 0.86) + backdrop-filter: blur(10px)",
+        "purpose": "Sticky nav; 0.97 opacity in the open mobile menu."
+      },
+      {
+        "name": "placeholder-hatch",
+        "value": "repeating-linear-gradient(135deg, panel 0 12px, panel-raised 12px 24px)",
+        "purpose": "Placeholder media and panels."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Gold, mono, flat: every primary action and the nav call to action.",
+      "html": "<button class=\"ds-btn-primary\">Request help</button>",
+      "css": ".ds-btn-primary { font-family: var(--mono, 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace); font-weight: 600; font-size: 13px; padding: 12px 20px; border: none; border-radius: 6px; background: var(--gold, #cfb87c); color: var(--on-gold, #1a1407); cursor: pointer; transition: filter 0.15s ease, transform 0.05s ease; } .ds-btn-primary:hover { filter: brightness(1.08); } .ds-btn-primary:active { transform: translateY(1px); } .ds-btn-primary:focus-visible { outline: 2px solid var(--gold, #cfb87c); outline-offset: 2px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary hero actions: transparent with a hairline outline.",
+      "html": "<button class=\"ds-btn-ghost\">Join the lab</button>",
+      "css": ".ds-btn-ghost { font-family: var(--mono, 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace); font-weight: 600; font-size: 13px; padding: 12px 20px; border: 1px solid var(--line-3, #3a3e46); border-radius: 6px; background: transparent; color: var(--ink, #e8e6e0); cursor: pointer; transition: border-color 0.15s ease; } .ds-btn-ghost:hover { border-color: var(--gold, #cfb87c); } .ds-btn-ghost:active { transform: translateY(1px); } .ds-btn-ghost:focus-visible { outline: 2px solid var(--gold, #cfb87c); outline-offset: 2px; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Mono field on night inside a panel; the border turns gold on focus.",
+      "html": "<div class=\"ds-field-wrap\"><label class=\"ds-field-label\" for=\"ds-email\">Email</label><input id=\"ds-email\" class=\"ds-field\" type=\"email\" placeholder=\"you@newsroom.org\"></div>",
+      "css": ".ds-field-wrap { display: grid; gap: 8px; padding: 24px; background: var(--bg-card, #16181d); border-radius: 14px; } .ds-field-label { font-family: var(--mono, 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-dim, #8a8f98); } .ds-field { background: var(--bg, #0e0f12); border: 1px solid var(--line-2, #2c3038); color: var(--ink, #e8e6e0); padding: 12px 14px; font-family: var(--mono, 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace); font-size: 13px; border-radius: 7px; } .ds-field::placeholder { color: var(--ink-faint, #6f7681); } .ds-field:focus { outline: none; border-color: var(--gold, #cfb87c); } .ds-field:focus-visible { outline: 2px solid var(--gold, #cfb87c); outline-offset: 2px; }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Sticky translucent bar: mark + wordmark, lowercase path links, gold call to action.",
+      "html": "<nav class=\"ds-nav\"><span class=\"ds-nav-brand\">cupids<span class=\"ds-nav-dash\">-</span>lab</span><span class=\"ds-nav-links\"><a href=\"#\" class=\"is-active\">/home</a><a href=\"#\">/about</a><a href=\"#\">/projects</a><a href=\"#\">/dispatch</a><a href=\"#\" class=\"ds-nav-cta\">Get Involved</a></span></nav>",
+      "css": ".ds-nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 24px; background: rgba(14,15,18,0.86); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line, #23262d); } .ds-nav-brand { font-family: var(--mono, 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace); font-size: 21px; font-weight: 600; letter-spacing: 0.01em; color: var(--ink, #e8e6e0); } .ds-nav-dash { color: var(--green, #6fcf97); } .ds-nav-links { display: flex; align-items: center; gap: 22px; font-family: var(--mono, 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace); font-size: 13px; } .ds-nav-links a { color: var(--ink-dim, #8a8f98); text-decoration: none; transition: color 0.15s ease; } .ds-nav-links a:hover { color: var(--ink, #e8e6e0); } .ds-nav-links a.is-active { color: var(--gold, #cfb87c); } .ds-nav-links a:focus-visible { outline: 2px solid var(--gold, #cfb87c); outline-offset: 2px; } .ds-nav-links a.ds-nav-cta { background: var(--gold, #cfb87c); color: var(--on-gold, #1a1407); font-weight: 600; padding: 8px 15px; border-radius: 6px; }"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Hairline-bordered mono tag for focus areas; non-interactive.",
+      "html": "<div class=\"ds-chips\"><span class=\"ds-chip\">environmental data</span><span class=\"ds-chip\">FOIA &amp; CORA</span><span class=\"ds-chip\">responsible AI</span></div>",
+      "css": ".ds-chips { display: flex; flex-wrap: wrap; gap: 10px; } .ds-chip { border: 1px solid var(--line-2, #2c3038); color: var(--ink-soft, #cdd2d8); padding: 9px 16px; border-radius: 8px; font-family: var(--mono, 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace); font-size: 13px; }"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Flat panel, hairline border; linked cards lift 2px and brighten the border on hover.",
+      "html": "<a href=\"#\" class=\"ds-card\"><div class=\"ds-card-tag\">INVESTIGATION</div><h3 class=\"ds-card-title\">Mapping Colorado's news deserts</h3><p class=\"ds-card-body\">Where local coverage vanished, and which beats went with it.</p><div class=\"ds-card-more\">See the project →</div></a>",
+      "css": ".ds-card { display: block; max-width: 340px; background: var(--bg-card, #16181d); border: 1px solid var(--line, #23262d); border-radius: 12px; padding: 28px; color: var(--ink, #e8e6e0); text-decoration: none; transition: border-color 0.15s ease, transform 0.1s ease; } .ds-card:hover { border-color: var(--line-3, #3a3e46); transform: translateY(-2px); } .ds-card:focus-visible { outline: 2px solid var(--gold, #cfb87c); outline-offset: 2px; } .ds-card-tag { font-family: var(--mono, 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace); font-size: 11px; letter-spacing: 0.06em; color: #ed4e5b; margin-bottom: 12px; } .ds-card-title { font-family: var(--sans, 'Public Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif); font-weight: 700; font-size: 20px; line-height: 1.22; margin: 0 0 10px; } .ds-card-body { font-family: var(--mono, 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace); font-size: 13px; line-height: 1.65; color: var(--ink-muted, #b6bcc4); margin: 0 0 14px; } .ds-card-more { font-family: var(--mono, 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace); font-size: 12px; color: var(--gold, #cfb87c); }"
+    },
+    {
+      "name": "Redaction Headline + Highlighter Lead",
+      "kind": "custom",
+      "refersTo": "redaction-word",
+      "description": "Signature hero type: words in redaction boxes that wipe open, then the lead run through gold.",
+      "html": "<div class=\"ds-hero\"><h1 class=\"ds-h1\"><span class=\"ds-rw\">Defending</span> <span class=\"ds-rw\">the</span> <span class=\"ds-rw\">data</span></h1><p class=\"ds-lead\"><span>Rescuing datasets. Building data infrastructure.</span></p></div>",
+      "css": ".ds-hero { background: var(--bg, #0e0f12); padding: 32px; } .ds-h1 { font-family: var(--sans, 'Public Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif); font-weight: 900; font-size: 48px; line-height: 1; letter-spacing: -0.03em; word-spacing: -0.2em; margin: 0 0 20px; color: var(--ink, #e8e6e0); } .ds-rw { position: relative; display: inline-block; background: var(--redaction, #16140f); padding: 0.04em 0.18em 0.1em; border-radius: 2px; } .ds-rw::after { content: ''; position: absolute; inset: 0; background: var(--redaction, #16140f); border-radius: 2px; transform-origin: left center; transform: scaleX(0); animation: ds-rw 1000ms cubic-bezier(0.62, 0.04, 0.34, 1) 150ms both; } @keyframes ds-rw { from { transform: scaleX(1); } to { transform: scaleX(0); } } @media (prefers-reduced-motion: reduce) { .ds-rw::after { animation: none; } } .ds-lead { font-family: var(--mono, 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace); font-size: 15px; line-height: 1.85; margin: 0; } .ds-lead span { -webkit-box-decoration-break: clone; box-decoration-break: clone; background: var(--gold, #cfb87c); color: var(--bg, #0e0f12); padding: 0.12em 0.3em; border-radius: 1px; }"
+    },
+    {
+      "name": "Secure Contact Row",
+      "kind": "custom",
+      "refersTo": "panel",
+      "description": "Ruled mono rows for direct channels; key channels carry a gold left rule.",
+      "html": "<div class=\"ds-secure\"><div class=\"ds-secure-row ds-key\"><span class=\"ds-secure-label\">Signal</span><span class=\"ds-secure-value\">username on request</span><span class=\"ds-secure-note\">End-to-end encrypted.</span></div><div class=\"ds-secure-row\"><span class=\"ds-secure-label\">GitHub</span><span class=\"ds-secure-value\"><a href=\"#\">github.com/CUPIDS-Lab</a></span><span class=\"ds-secure-note\">Public collaboration.</span></div></div>",
+      "css": ".ds-secure { border: 1px solid var(--line, #23262d); border-radius: 10px; overflow: hidden; } .ds-secure-row { display: grid; grid-template-columns: 0.7fr 1fr 1.7fr; gap: 18px; padding: 13px 18px; background: var(--bg, #0e0f12); border-top: 1px solid var(--line, #23262d); font-family: var(--mono, 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace); font-size: 13px; align-items: baseline; } .ds-secure-row:first-child { border-top: none; } .ds-key { border-left: 2px solid var(--gold, #cfb87c); } .ds-secure-label { font-weight: 600; color: var(--ink, #e8e6e0); } .ds-secure-value { color: var(--ink-soft, #cdd2d8); } .ds-secure-value a { color: var(--gold, #cfb87c); } .ds-secure-value a:hover { text-decoration: underline; } .ds-secure-value a:focus-visible { outline: 2px solid var(--gold, #cfb87c); outline-offset: 2px; } .ds-secure-note { color: var(--ink-dim, #8a8f98); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Declassified Terminal",
+    "overview": "The site reads like a public record being declassified on a terminal screen. A near-black canvas, IBM Plex Mono for every label, path, and line of UI copy, and heavy Public Sans for the claims that need to land. Headlines arrive inside redaction boxes that wipe open as the page loads; the lead is run through CU gold like a highlighter on a released document. Behind the hero, a network of color file folders links up and is opened, one by one, by the gold arrow of the mark. The terminal is the setting, not the subject: it signals evidence, method, and plain record-keeping, and every element on it stays civic and readable.\n\nDensity is moderate and editorial: generous bands, one idea per band, hairline rules between them, and a fixed 1180px column. Components are utilitarian and nearly invisible, flat panels and ruled lists, so type, data, and the folder-with-arrow motif carry the identity. Gold is the institution's color and is used generously wherever the page needs to say \"this matters\" or \"act here\". The matchmaker playfulness lives in the motif (the arrow, the folder burst, the spreading network), never in the layout or the controls.\n\nIt must never look like a hacker or cyberpunk aesthetic, corporate SaaS, the stock university web template, or an alarm siren. Urgency comes from sourced facts set plainly, not from styling.",
+    "keyCharacteristics": [
+      "Near-black stepped surfaces, 1px hairlines, no decorative gradients.",
+      "Two-family type system: Public Sans 700–900 for claims, IBM Plex Mono for everything operational.",
+      "CU gold as the voice of emphasis and action; the color folders as the voice of variety.",
+      "Redaction and highlighter treatments as the signature typographic gestures.",
+      "The folder-with-arrow mark, from `_data/brand.yml`, as the single motif."
+    ],
+    "rules": [
+      {
+        "name": "The Gold Speaks Rule",
+        "body": "Gold means \"this matters\" or \"act here\". It is used freely for that, and only for that: never as a neutral background, a border colour on everything, or decoration without a meaning.",
+        "section": "colors"
+      },
+      {
+        "name": "The Status Means Status Rule",
+        "body": "When green, amber, or red appear on the same view as archive or ledger status, they mean preserved, at risk, or removed. Folder hues may decorate; they never impersonate a status.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink Rule",
+        "body": "Text on gold is `on-gold` or `night`. Text on the dark canvas is drawn from the bone-to-faint ramp, and anything a visitor must read meets WCAG 2.2 AA (4.5:1 for small text).",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Voices Rule",
+        "body": "Public Sans makes claims; IBM Plex Mono keeps the record. Headings, the mission, and long reading are sans; labels, paths, data, controls, and UI copy are mono. Don't set a headline in mono or a label in sans.",
+        "section": "typography"
+      },
+      {
+        "name": "The Path Rule",
+        "body": "Navigation reads as file paths (`/about`, `/projects`) in lowercase mono, and the wordmark is `cupids-lab`. Keep that convention for new navigation.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-At-Rest Rule",
+        "body": "Surfaces at rest are flat and separated by tone and hairlines. Elevation, if it ever appears, belongs to transient overlays only.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** take every color, radius, and font from the tokens in `assets/css/style.css` and `_data/brand.yml`; add a token there before using a new value.",
+      "**Do** use CU Gold for every primary action, active state, link, and highlight, and set any text on gold in `on-gold` or `night`.",
+      "**Do** set headings and claims in Public Sans 700–900 and labels, paths, data, and controls in IBM Plex Mono.",
+      "**Do** separate topics with full-width bands and 1px hairlines inside the 1180px column.",
+      "**Do** keep the folder-with-arrow mark and its artwork generated from `_data/brand.yml` and the seed SVG.",
+      "**Do** give every interactive element a visible gold focus indicator (2px outline, 2px offset), as the FAQ does, and meet WCAG 2.2 AA contrast, including 3:1 for field borders and other UI boundaries.",
+      "**Do** ship a static, reduced-motion-safe resting state for any animation, as the redaction headline and the hidden hero canvas do."
+    ],
+    "donts": [
+      "**Don't** drift toward a hacker or cyberpunk look: no green-on-black terminal text, glitch effects, scanlines, neon glows, or \"Matrix\" rain.",
+      "**Don't** borrow corporate SaaS styling: no gradient blobs, glassmorphism cards, stock illustration, or decorative 3D.",
+      "**Don't** fall back on the stock university web template; the identity is the lab's own while staying CU through the gold.",
+      "**Don't** style urgency as alarm: no red banners, flashing, or siren treatments. Let sourced numbers and plain statements carry it.",
+      "**Don't** add box-shadows to cards, buttons, or bands at rest.",
+      "**Don't** use green, amber, or red decoratively next to status information, or use a grey for text on a gold fill.",
+      "**Don't** load fonts, icons, or scripts from a third party; every asset is self-hosted."
+    ]
+  }
+}
