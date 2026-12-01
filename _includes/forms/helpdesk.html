@@ -4,18 +4,24 @@
     <input type="hidden" name="_subject" value="CUPIDS help-desk request">
     <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
     <div class="form-label">Request help</div>
+    <p class="form-note">All fields are required unless marked optional.</p>
     <div class="form-stack">
-      <input class="field" type="text" name="name" placeholder="Your name" required aria-label="Your name">
-      <input class="field" type="text" name="organization" placeholder="Organization" aria-label="Organization">
-      <input class="field" type="email" name="email" placeholder="Email" required aria-label="Email">
-      <select class="field" name="role" required aria-label="I'm a…">
-        <option value="">I'm a…</option>
+      <label class="field-group"><span class="field-label">Your name</span>
+        <input class="field" type="text" name="name" autocomplete="name" required></label>
+      <label class="field-group"><span class="field-label">Organization <span class="field-label__opt">(optional)</span></span>
+        <input class="field" type="text" name="organization" autocomplete="organization" placeholder="Newsroom or nonprofit"></label>
+      <label class="field-group"><span class="field-label">Email</span>
+        <input class="field" type="email" name="email" autocomplete="email" placeholder="you@newsroom.org" required></label>
+      <label class="field-group"><span class="field-label">I'm a…</span>
+      <select class="field" name="role" required>
+        <option value="">Choose one</option>
         <option>Journalist / newsroom</option>
         <option>Lawyer / legal aid</option>
         <option>Nonprofit / civic group</option>
         <option>Independent researcher</option>
-      </select>
-      <textarea class="field" name="message" placeholder="What are you working on, and what do you need?" rows="4" aria-label="What you need"></textarea>
+      </select></label>
+      <label class="field-group"><span class="field-label">What are you working on, and what do you need? <span class="field-label__opt">(optional)</span></span>
+        <textarea class="field" name="message" rows="4"></textarea></label>
       <button class="btn btn--gold btn--submit" type="submit">Send request &rarr;</button>
     </div>
   </form>

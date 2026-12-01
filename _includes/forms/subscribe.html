@@ -3,7 +3,8 @@
     <input type="hidden" name="_form" value="Newsletter signup">
     <input type="hidden" name="_subject" value="New CUPIDS Dispatch subscriber">
     <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
-    <input class="field" type="email" name="email" placeholder="you@email.com" required aria-label="Email address">
+    <label class="field-group subscribe-form__field"><span class="field-label">Email address</span>
+      <input class="field" type="email" name="email" autocomplete="email" placeholder="you@email.com" required></label>
     <button class="btn btn--gold btn--submit" type="submit">Subscribe</button>
   </form>
   <div class="js-form-success form-success" hidden>&#10003; You're subscribed. Filed with care.</div>

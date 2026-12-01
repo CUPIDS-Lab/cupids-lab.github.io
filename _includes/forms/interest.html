@@ -6,17 +6,22 @@
       <input type="hidden" name="_form" value="Join the lab interest">
       <input type="hidden" name="_subject" value="CUPIDS join-the-lab interest">
       <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
-      <input class="field" type="text" name="name" placeholder="Your name" required aria-label="Your name">
-      <input class="field" type="email" name="email" placeholder="Email" required aria-label="Email">
-      <select class="field" name="interest" required aria-label="I'm interested as a…">
-        <option value="">I'm interested as a…</option>
+      <p class="form-note">All fields are required unless marked optional.</p>
+      <label class="field-group"><span class="field-label">Your name</span>
+        <input class="field" type="text" name="name" autocomplete="name" required></label>
+      <label class="field-group"><span class="field-label">Email</span>
+        <input class="field" type="email" name="email" autocomplete="email" required></label>
+      <label class="field-group"><span class="field-label">I'm interested as a…</span>
+      <select class="field" name="interest" required>
+        <option value="">Choose one</option>
         <option>Undergraduate student</option>
         <option>Master's / graduate student</option>
         <option>Prospective visiting researcher</option>
         <option>Partner organization</option>
         <option>Funder / supporter</option>
-      </select>
-      <textarea class="field" name="message" placeholder="A line or two about your background and interest" rows="3" aria-label="Background and interest"></textarea>
+      </select></label>
+      <label class="field-group"><span class="field-label">A line or two about your background and interest <span class="field-label__opt">(optional)</span></span>
+        <textarea class="field" name="message" rows="3"></textarea></label>
       <button class="btn btn--gold btn--submit" type="submit">Submit &rarr;</button>
     </form>
     <div class="js-form-success form-done" hidden>

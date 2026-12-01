@@ -9,10 +9,10 @@
         <span class="brand__word">cupids<span class="green">-</span>lab</span>
       </a>
     </div>
-    <button class="nav__toggle" aria-expanded="false" aria-label="Toggle navigation">menu</button>
-    <nav class="nav__links" aria-label="Primary">
+    <button class="nav__toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">menu</button>
+    <nav class="nav__links" id="primary-nav" aria-label="Primary">
       {%- for item in n.primary %}
-      <a href="{{ item.url | relative_url }}" class="{% if page.nav == item.key %}is-active{% endif %}">{{ item.label }}</a>
+      <a href="{{ item.url | relative_url }}"{% if page.nav == item.key %} class="is-active" aria-current="page"{% endif %}>{{ item.label }}</a>
       {%- endfor %}
       <a href="{{ n.cta.url | relative_url }}" class="btn btn--gold btn--nav">{{ n.cta.label }}</a>
     </nav>

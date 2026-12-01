@@ -2,18 +2,19 @@
   title/summary/lede/email/github/pronouns/photo) or an inline hash (the older
   name/role/bio keys still work as fallbacks). {%- endcomment -%}
 {%- assign p = include.person -%}
-{%- assign p_name = p.name | default: p.title -%}
+{%- comment -%} A _people doc's `name` is its filename (e.g. brian-keegan.md), so prefer `title`; inline hashes still use `name`. {%- endcomment -%}
+{%- assign p_name = p.title | default: p.name -%}
 {%- assign p_role = p.role | default: p.summary -%}
 {%- assign p_bio  = p.bio  | default: p.lede -%}
 {%- assign has_photo = p.photo | static_exists -%}
 <div class="split split--director director">
   {%- if has_photo -%}
-  <img class="headshot headshot--1x1" src="{{ p.photo | relative_url }}" alt="{{ p_name }}">
+  <img class="headshot headshot--1x1" src="{{ p.photo | relative_url }}" alt="{{ p_name }}" width="360" height="360" decoding="async">
   {%- else -%}
   <div class="placeholder placeholder--1x1"><span>[ headshot ]</span></div>
   {%- endif -%}
   <div>
-    <div class="kicker kicker--gold" style="letter-spacing:0.08em;">Director</div>
+    <div class="kicker kicker--gold kicker--director">Director</div>
     <h2>{% if p.url %}<a href="{{ p.url | relative_url }}">{{ p_name }}</a>{% else %}{{ p_name }}{% endif %}</h2>
     <div class="director__role">{{ p_role }}{% if p.pronouns %} · {{ p.pronouns }}{% endif %}</div>
     <p class="director__bio">{{ p_bio }}</p>
