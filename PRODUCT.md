@@ -16,7 +16,7 @@ web
 
 ## Product Purpose
 
-CUPIDS Lab (the University of Colorado Public Interest Data Science Laboratory, Boulder) exists because two things are failing at once: the public datasets democratic oversight runs on are being removed, altered, and restricted, and the newsrooms and watchdogs who turned that data into accountability are being hollowed out. The lab answers both with three kinds of work running together: rescuing at-risk public data into durable, documented, open archives; building technical capacity for watchdogs through a pro-bono help desk; and training cross-disciplinary student teams who do that work for real stakes. The website is the lab's front door for all of it, and publishes the Dispatch newsletter.
+CUPIDS Lab (the University of Colorado Public Interest Data Science Laboratory, Boulder) exists because two things are failing at once: the public datasets democratic oversight runs on are being removed, altered, and restricted, and the newsrooms and watchdogs who turned that data into accountability are being hollowed out. The lab answers both with three kinds of work running together: rescuing at-risk public data into durable, documented, open archives; building technical capacity for watchdogs through a pro-bono help desk; and training cross-disciplinary student teams who do that work for real stakes. The website is the lab's front door for all of it, and publishes the Arrow newsletter.
 
 Success over the next year, all four counted: watchdogs find the help desk and submit requests (web form or secure channels); people find, use, and cite the archive, guides, and agent skills; students and researchers apply to join; and partner organizations and funders reach out.
 
@@ -29,16 +29,16 @@ A named, accountable university lab that gives watchdogs technical help for free
 - **Requesting help:** a watchdog recognizes their problem among six plain-language help scenarios on Get Involved, reads the scenario page, then submits the help-desk form, or uses the secure channels for anything sensitive. The forms POST to Formspree; secure contact (email with PGP, secure file drop, Signal) is listed separately with an explicit warning not to use web forms for sensitive material, and some channels are still marked "on request / to be configured."
 - **Evaluating trust:** a source reads Policies (security by design, disclosure infrastructure off CU IT, source protection, honest limits, responsible disclosure) before making contact.
 - **Using outputs:** visitors browse Resources (archive, data documentation guides, tooling and code, tutorials), cite datasets, and clone the lab's MIT-licensed agent skills (data-liberation-skill, data-project-skill) into their own AI coding tools.
-- **Following the work:** the Dispatch newsletter (issues with a kind and number, linked author bylines, RSS feed) and a subscribe form.
+- **Following the work:** the Arrow newsletter (issues with a kind and number, linked author bylines, RSS feed) and a subscribe form.
 - **Joining or funding:** Get Involved lists graduate, visiting, and undergraduate researcher roles, plus partner and funder pathways (funders work through CU Advancement).
 - **Maintaining the site:** a small academic team edits Markdown and YAML; people are referenced by slug; changes ship through pull requests with CI (build and link check) to GitHub Pages.
 
 ## Capabilities and Constraints
 
-- **Static Jekyll 4 site** on GitHub Pages, built by GitHub Actions with custom Liquid plugins. Content is data (Markdown + YAML, collections for projects, people, partners, resources, and Dispatch issues); presentation lives in layouts, components, and filters. Shared values have exactly one home, and people are single-sourced in `_people`. See `AGENTS.md`.
+- **Static Jekyll 4 site** on GitHub Pages, built by GitHub Actions with custom Liquid plugins. Content is data (Markdown + YAML, collections for projects, people, partners, resources, and Arrow issues); presentation lives in layouts, components, and filters. Shared values have exactly one home, and people are single-sourced in `_people`. See `AGENTS.md`.
 - **No third-party requests from the site** apart from the Formspree form endpoint: no CDNs, analytics, external fonts, or third-party scripts. This is a privacy and source-protection commitment, not a performance preference.
 - **Forms** degrade to a client-side confirmation when no endpoint is set; a honeypot and source labels are attached. Web forms are never the channel for sensitive material.
-- **Terminology:** "the help desk" or "the desk"; "watchdogs" for journalists, lawyers, and nonprofits; "the Dispatch" for the newsletter; "agent skills" for the open-source AI tooling; "at-risk public data"; "public interest data science."
+- **Terminology:** "the help desk" or "the desk"; "watchdogs" for journalists, lawyers, and nonprofits; "the Arrow" for the newsletter; "agent skills" for the open-source AI tooling; "at-risk public data"; "public interest data science."
 - **Undecided or still being built:** researcher funding, stipend, and compensation details ("to be confirmed"); the three advisor seats ("to be announced"); several secure channels ("on request / to be configured"); the dataset archive (no datasets listed yet); placeholder project cards and featured-project visual.
 
 ## Brand Commitments
@@ -50,11 +50,11 @@ A named, accountable university lab that gives watchdogs technical help for free
 
 ## Evidence on Hand
 
-- **Recognition and partnership:** the 2026 de Castro Research and Creative Work Award (CMDI) seeding the CUPIDS–Center for Environmental Journalism collaboration (`_dispatch/2026-06-16-de-castro-award.md`, `_partners/center-environmental-journalism.md`).
+- **Recognition and partnership:** the 2026 de Castro Research and Creative Work Award (CMDI) seeding the CUPIDS–Center for Environmental Journalism collaboration (`_arrow/2026-06-16-de-castro-award.md`, `_partners/center-environmental-journalism.md`).
 - **People:** director Brian C. Keegan (Associate Professor, Information Science, CU Boulder) and Hong Tien Vu (Director, CEJ) in `_people/`; the COLUMN Lab lineage and its named researchers and alumni on the About page.
 - **The moment:** sourced decline figures in `_data/moment.yml` (half of Colorado's newspaper journalists lost since 2005; Denver Post newsroom 300 → 70; hundreds of federal datasets removed or restricted since 2025) and the removed / at-risk dataset ledger.
-- **Open-source work:** the CUPIDS-Lab GitHub organization, including the two MIT-licensed agent skills; the Dispatch manifesto "What is public interest data science?".
-- **Absent, and not to be fabricated:** testimonials or quotes from served watchdogs, help-desk case outcomes, request or usage counts, archived-dataset counts, named funders, researcher stipend amounts, and advisor names. Two Dispatch pieces (ozone, reservoir data) are unpublished drafts and are not evidence yet.
+- **Open-source work:** the CUPIDS-Lab GitHub organization, including the two MIT-licensed agent skills; the Arrow manifesto "What is public interest data science?".
+- **Absent, and not to be fabricated:** testimonials or quotes from served watchdogs, help-desk case outcomes, request or usage counts, archived-dataset counts, named funders, researcher stipend amounts, and advisor names. Two Arrow pieces (ozone, reservoir data) are unpublished drafts and are not evidence yet.
 
 ## Product Principles
 

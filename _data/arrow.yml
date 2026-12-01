@@ -1,13 +1,13 @@
-# Controlled vocabulary for Dispatch issue tags.
+# Controlled vocabulary for Arrow issue tags.
 #
-# A dispatch file sets `kind:` to one of the keys below (plus an optional
-# integer `issue:`); the layout and the dispatch_cards filter compose the
+# An Arrow issue sets `kind:` to one of the keys below (plus an optional
+# integer `issue:`); the layout and the arrow_cards filter compose the
 # displayed tag — e.g. `ISSUE 01 · INVESTIGATION` — and pick its accent color
 # from here. Add a kind to this list before using it; an unknown kind still
 # renders (label = the key, upper-cased) but logs a build warning.
 #
 # The four kinds mirror what the newsletter carries, as described on the home
-# page (_data/pillars.yml) and at /dispatch/: short items, stories,
+# page (_data/pillars.yml) and at /arrow/: short items, stories,
 # investigations, and tutorials.
 #
 # `accent` keys map to the palette in _plugins/cupids.rb (gold|red|amber|green).

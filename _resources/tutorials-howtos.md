@@ -5,14 +5,12 @@ category: guide
 tag: GUIDE
 summary: "Practical walkthroughs for finding, cleaning, and visualizing public data."
 ---
-Our tutorials are short, task-shaped walkthroughs — the kind you reach for mid-deadline, not a semester course. They follow the arc of a real data story: **find it, get it, clean it, check it, show it.**
+Our tutorials are short, task-shaped walkthroughs for practitioners with a deadline and a dataset rather than a computer-science degree. They follow the arc of a real data story: **find it, get it, clean it, check it, show it.**
 
-**Finding & getting data.** Where public data hides — agency portals, FOIA and Colorado CORA requests, the [Wayback Machine](https://web.archive.org/), and bulk downloads — and how to capture it before it moves. For public-records strategy we point to the [Reporters Committee's open-government guide](https://www.rcfp.org/open-government-guide/).
+**Finding and getting data.** Where public data hides, from agency portals and bulk downloads to FOIA and Colorado CORA requests and the [Wayback Machine](https://web.archive.org/), and how to capture it before it moves. For records strategy, we point to the [Reporters Committee's open-government guide](https://www.rcfp.org/open-government-guide/).
 
-**Cleaning & validating.** Hands-on guides for [OpenRefine](https://openrefine.org/) (clustering messy categories), [pandas](https://pandas.pydata.org/docs/), and the [R tidyverse](https://www.tidyverse.org/) — plus how to validate *as you go* so errors surface early, not in print.
+**Cleaning and validating.** Hands-on guides to [OpenRefine](https://openrefine.org/), [pandas](https://pandas.pydata.org/docs/), and the [R tidyverse](https://www.tidyverse.org/), and to validating *as you go* so errors surface before they reach print.
 
-**Exploring & publishing.** Turning a clean table into a finding with [Datasette](https://datasette.io/), then into a chart a general audience can read (see [evaluated tooling](/resources/evaluated-tooling/) for the accessibility checks we apply).
+**Exploring and publishing.** Turning a clean table into a finding with [Datasette](https://datasette.io/), then into a chart a general audience can read, using the checks in [evaluated tooling](/resources/evaluated-tooling/).
 
-We lean on the field's best open references rather than reinventing them — **[The Turing Way](https://the-turing-way.netlify.app/)** for reproducible, ethical data science, and the data-journalism community around **[NICAR](https://www.ire.org/training/conferences/)**.
-
-Every walkthrough is written for the practitioner who has a deadline and a dataset, not a computer-science degree. Pair them with our [data documentation guides](/resources/data-documentation-guides/) and [tooling & code](/resources/tooling-code/), read the [Dispatch](/dispatch/) for worked examples, or [bring your dataset to the help desk](/get-involved/#desk).
+We lean on the field's best open references instead of reinventing them, especially [The Turing Way](https://the-turing-way.netlify.app/) and the data-journalism community around [NICAR](https://www.ire.org/training/conferences/). Pair the tutorials with our [data documentation guides](/resources/data-documentation-guides/) and [tooling & code](/resources/tooling-code/), read [the Arrow](/arrow/) for worked examples, or [bring your dataset to the help desk](/get-involved/#desk).

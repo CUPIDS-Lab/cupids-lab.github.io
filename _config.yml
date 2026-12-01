@@ -51,9 +51,9 @@ collections:
   # own `permalink` so URLs are unchanged.
   pages:
     output: true
-  dispatch:
+  arrow:
     output: true
-    permalink: /dispatch/:name/
+    permalink: /arrow/:name/
   projects:
     output: true
     permalink: /projects/:name/
@@ -70,11 +70,11 @@ collections:
     output: true
     permalink: /resources/:name/
 
-# jekyll-feed: generate the Dispatch feed from the collection
+# jekyll-feed: generate the Arrow feed from the collection
 feed:
   collections:
-    dispatch:
-      path: dispatch/feed.xml
+    arrow:
+      path: arrow/feed.xml
 
 sass:
   style: compressed
@@ -104,9 +104,9 @@ defaults:
       image: /assets/brand/og.png   # default social-share image (jekyll-seo-tag)
   - scope:
       path: ""
-      type: dispatch
+      type: arrow
     values:
-      layout: dispatch
+      layout: arrow
   - scope:
       path: ""
       type: projects

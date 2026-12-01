@@ -97,15 +97,15 @@ layout: default
       {% include components/placeholder_panel.html label="public data archive" %}
     {%- endif -%}
 
-  {%- when 'dispatch_list' -%}
-    {%- assign posts = site.dispatch | where_exp: "d", "d.published != false" | sort: "date" | reverse -%}
+  {%- when 'arrow_list' -%}
+    {%- assign posts = site.arrow | where_exp: "d", "d.published != false" | sort: "date" | reverse -%}
     {%- if posts and posts.size > 0 -%}
       {% if s.heading %}<h2 class="h-section h-section--sm">{{ s.heading }}</h2>{% endif %}
-      {%- assign latest = posts | slice: 0, 1 | dispatch_cards -%}
+      {%- assign latest = posts | slice: 0, 1 | arrow_cards -%}
       {% include components/card_grid.html items=latest cols=1 %}
       {%- if posts.size > 1 -%}
-        {%- assign recent = posts | slice: 1, 50 | dispatch_cards -%}
-        <h2 class="h-section h-section--sm" style="margin-top:44px;">Recent dispatches</h2>
+        {%- assign recent = posts | slice: 1, 50 | arrow_cards -%}
+        <h2 class="h-section h-section--sm h-section--spaced">Recent issues</h2>
         {% include components/card_grid.html items=recent cols=3 %}
       {%- endif -%}
     {%- else -%}
@@ -116,7 +116,7 @@ layout: default
   {%- when 'subscribe' -%}
     <div class="split split--even">
       <div class="subscribe-copy">
-        <h2>Get the Dispatch in your inbox</h2>
+        <h2>Get the Arrow in your inbox</h2>
         <p>One issue a month. No spam — just the work.</p>
       </div>
       <div>{% include forms/subscribe.html %}</div>

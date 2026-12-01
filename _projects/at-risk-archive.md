@@ -8,4 +8,4 @@ summary: "A growing, documented mirror of the datasets Coloradans depend on."
 
 *Placeholder — a full write-up is on the way.*
 
-In the meantime, [reach the help desk](/get-involved/) or [read the Dispatch](/dispatch/).
+In the meantime, [reach the help desk](/get-involved/) or [read the Arrow](/arrow/).

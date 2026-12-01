@@ -6,7 +6,7 @@ primary:
   - { label: "/about",     url: "/about/",     key: about }
   - { label: "/projects",  url: "/projects/",  key: projects }
   - { label: "/people",    url: "/people/",    key: people }
-  - { label: "/dispatch",  url: "/dispatch/",  key: dispatch }
+  - { label: "/arrow",     url: "/arrow/",     key: arrow }
   - { label: "/resources", url: "/resources/", key: resources }
 
 cta: { label: "Get Involved", url: "/get-involved/", key: getinvolved }
