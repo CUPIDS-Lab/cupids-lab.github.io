@@ -10,7 +10,7 @@ description: "The University of Colorado Public Interest Data Science Laboratory
 # Home hero + mission — single source of truth (the home page and SEO read these).
 # `tagline` is the hero headline, `hero_lead` the hero lead, `description` the SEO/meta description.
 hero_lead: "Rescuing datasets. Building data infrastructure. Connecting experts. Supporting the public interest."
-mission: "CUPIDS supports data science in the public interest: infrastructure that keeps public data open, a help desk for Colorado's watchdogs, and a regular newsletter."
+mission: "The University of Colorado Public Interest Data Science (CUPIDS) Lab builds infrastructure that keeps public data open, runs a help desk for Colorado's watchdogs, and publishes a regular newsletter with resources and reporting."
 location: "Boulder, Colorado"
 
 # Canonical address (GitHub Pages custom domain; cupids-lab.github.io redirects here).

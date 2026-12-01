@@ -2,7 +2,7 @@
 layout: page
 permalink: /resources/
 nav: resources
-title: "Open data, open guides, open source."
+title: "Resources"
 sections:
   - { type: archive, heading: "Public data archive", body: "A documented, durable mirror of the public datasets Coloradans depend on.", data: archive.datasets }
   - { type: collection, name: resources, heading: "Guides & tools", cols: 2 }
@@ -16,4 +16,4 @@ sections:
       - { title: "Evaluated tooling", body: "We test AI models, interactive visualizations, and GIS systems for real public interest use.", url: "/resources/evaluated-tooling/" }
   - { type: chips, heading: "Focus areas", body: "The full spectrum of public interest data work.", data: focus_areas }
 ---
-Everything the lab archives or learns, shared back with the people who need it, free to use, adapt, and build on.
+The data, tools, pipelines, and other resources we use in our work.

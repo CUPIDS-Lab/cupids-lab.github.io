@@ -2,8 +2,8 @@
 layout: detail
 permalink: /about/
 nav: about
-title: "Why CUPIDS exists."
-summary: "A public interest data science lab built on a hard observation: the public data democracy depends on is being deleted and restricted, while the watchdogs who rely on it are hollowed out at the same time."
+title: "About us"
+summary: "The public data democracy depends on is being deleted and restricted, while the watchdogs who use it in the public interest are being hollowed out."
 description: "About CUPIDS Lab, the University of Colorado Public Interest Data Science Laboratory: our mission, values, and motivation, and the COLUMN Lab that came before."
 ---
 Two things are failing at once. The public datasets that let citizens see what their government is doing are being removed, quietly altered, and left to rot. The local newsrooms, nonprofits, and watchdogs who once turned that data into accountability are disappearing along with them. CUPIDS exists to hold the line on both.

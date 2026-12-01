@@ -2,7 +2,7 @@
 layout: detail
 permalink: /get-involved/undergraduate-researchers/
 nav: getinvolved
-title: "Undergraduate Researchers"
+title: "Undergraduate researchers"
 summary: "Competitive, mentored positions for undergraduates who want real data skills, a portfolio, and work that helps the public."
 back: /get-involved/
 back_label: "Get involved"

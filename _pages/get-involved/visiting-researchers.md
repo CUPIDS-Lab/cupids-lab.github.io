@@ -2,7 +2,7 @@
 layout: detail
 permalink: /get-involved/visiting-researchers/
 nav: getinvolved
-title: "Visiting Researchers"
+title: "Visiting researchers"
 summary: "One-semester or full-year appointments for mid-career professionals who want time, tools, and collaborators for a data-intensive project."
 back: /get-involved/
 back_label: "Get involved"

@@ -2,8 +2,8 @@
 layout: detail
 permalink: /get-involved/help/data-disappeared/
 nav: getinvolved
-title: "When public data disappears"
-summary: "“A website's data disappeared.” Recover removed or quietly altered public data — and preserve it before it's gone for good."
+title: "“A website's data disappeared”"
+summary: "We recover removed or quietly altered public data and preserve it before it's gone for good."
 back: /get-involved/
 back_label: "Get involved"
 ---

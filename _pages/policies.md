@@ -1,8 +1,8 @@
 ---
 layout: detail
 permalink: /policies/
-title: "Security, independence & source protection"
-summary: "How this site is built — and how our disclosure infrastructure is kept separate from university systems — to protect the people who trust us with data."
+title: "Policies"
+summary: "How this site is built, and how our disclosure infrastructure stays separate from university systems, to protect the people who trust us with data."
 ---
 
 ## Why you don't have to take our word for it

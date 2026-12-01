@@ -2,8 +2,8 @@
 layout: detail
 permalink: /get-involved/help/fact-check/
 nav: getinvolved
-title: "Fact-checking an analysis"
-summary: "“Fact-check an analysis.” Reproduce the numbers, stress-test the methods, and surface the caveats before you publish."
+title: "“Fact-check an analysis”"
+summary: "We reproduce the numbers, stress-test the methods, and surface the caveats before you publish."
 back: /get-involved/
 back_label: "Get involved"
 ---

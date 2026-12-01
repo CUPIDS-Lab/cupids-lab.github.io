@@ -2,7 +2,7 @@
 layout: page
 permalink: /get-involved/
 nav: getinvolved
-title: "Four ways in."
+title: "Get involved"
 title_mark: true
 hero_actions:
   - { label: "Request help", to: "#request-help", style: "btn--gold" }
@@ -52,4 +52,4 @@ sections:
       - { title: "For funders", body: "Named research positions and sponsored infrastructure offer tangible, visible impact. We work with CU Advancement to align philanthropic priorities with public interest outcomes.", url: "/get-involved/funders/" }
   - { type: interest, id: inquire }
 ---
-Get pro-bono data help for your newsroom or nonprofit, join the lab as a student or researcher, build on our open-source tools, or support the mission. Let Cupid play matchmaker.
+Request pro-bono data help, join the lab, use our tools, or support the work.

@@ -2,7 +2,7 @@
 layout: detail
 permalink: /get-involved/graduate-researchers/
 nav: getinvolved
-title: "Graduate Researchers"
+title: "Graduate researchers"
 summary: "Two-year appointments for early-career researchers ready to lead teams, build infrastructure, and do data work that matters in public."
 back: /get-involved/
 back_label: "Get involved"

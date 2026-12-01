@@ -2,8 +2,8 @@
 layout: detail
 permalink: /get-involved/help/visualize/
 nav: getinvolved
-title: "Charts people can read"
-summary: "“Make a chart people can read.” Turn findings into clear charts and maps a general audience understands at a glance."
+title: "“Make a chart people can read”"
+summary: "We turn findings into clear charts and maps a general audience understands at a glance."
 back: /get-involved/
 back_label: "Get involved"
 ---

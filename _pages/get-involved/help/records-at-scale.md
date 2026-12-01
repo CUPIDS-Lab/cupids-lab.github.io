@@ -2,8 +2,8 @@
 layout: detail
 permalink: /get-involved/help/records-at-scale/
 nav: getinvolved
-title: "Records at scale"
-summary: "“Make sense of thousands of records.” Classify, summarize, and search documents at scale — with responsible-AI caveats up front."
+title: "“Make sense of thousands of records”"
+summary: "We classify, summarize, and search documents at scale, with responsible-AI caveats up front."
 back: /get-involved/
 back_label: "Get involved"
 ---

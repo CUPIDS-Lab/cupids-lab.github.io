@@ -2,8 +2,8 @@
 layout: detail
 permalink: /get-involved/funders/
 nav: getinvolved
-title: "Fund durable impact."
-summary: "Turn philanthropy into visible, lasting public interest impact — named positions, sponsored infrastructure, and seed-funded collaborations."
+title: "Support us"
+summary: "Philanthropy can fund named positions, sponsored infrastructure, and seed collaborations with visible, lasting public interest impact."
 back: /get-involved/
 back_label: "Get involved"
 ---
