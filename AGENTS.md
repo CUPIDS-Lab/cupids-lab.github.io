@@ -23,9 +23,9 @@ _pages/                Site pages (Markdown), each with an explicit `permalink`
                        subdirectories that mirror the URL tree — `get-involved/`
                        (+ `help/`) and `resources/`, each with an `index.md`
                        landing; standalone pages (home, about, projects, people,
-                       dispatch, policies) sit at the top level. Rendered via
+                       arrow, policies) sit at the top level. Rendered via
                        `home`, `page`, or `detail` layouts.
-_dispatch/             Dispatch collection — one Markdown file per issue.
+_arrow/                Arrow collection — one Markdown file per issue.
 _projects/ _people/ _resources/ _partners/
                        Collections — one file per item; each gets a child page
                        and is listed (as a card) on its parent page. `_people`
@@ -33,7 +33,7 @@ _projects/ _people/ _resources/ _partners/
                        by `category`); `_partners` holds organizations,
                        cross-referenced by slug from projects and the People page.
 _data/*.yml            Reference data & controlled vocabularies: people group
-                       taxonomy (`people.yml`), dispatch kinds (`dispatch.yml`),
+                       taxonomy (`people.yml`), Arrow issue kinds (`arrow.yml`),
                        datasets (archive), pillars, focus areas, nav, contact,
                        brand, steps.
 _layouts/              default · home · page (section dispatcher) · dispatch ·
@@ -110,13 +110,13 @@ LANG=C.UTF-8 bundle exec htmlproofer ./_site \
 
 ## Pages (the `page` layout)
 
-A page declares `sections:` in front matter; each is dispatched to a component. Section `type`s: `cards`, `collection`, `chips`, `archive`, `director`, `cta`, `dispatch_list`, `subscribe`, `helpdesk`, `interest`. A list is inline (`items:`) or pulled from `_data` via a dotted `data:` path, or from a collection via `name:` (add `only_featured: true` to render just the flagship item, e.g. the projects featured card). The page's Markdown body becomes the hero lead.
+A page declares `sections:` in front matter; each is dispatched to a component. Section `type`s: `cards`, `collection`, `chips`, `archive`, `director`, `cta`, `arrow_list`, `subscribe`, `helpdesk`, `interest`. A list is inline (`items:`) or pulled from `_data` via a dotted `data:` path, or from a collection via `name:` (add `only_featured: true` to render just the flagship item, e.g. the projects featured card). The page's Markdown body becomes the hero lead.
 
 The **home** page (`home` layout) is special: its hero comes from `_config.yml` (`hero_eyebrow` + `tagline` headline + `hero_lead`) and `mission`, and its featured block is inherited from the `_projects` doc marked `featured: true` — none of that is duplicated in `index.md`, which holds only the home-specific showcase (the "moment" ledger/stats, pillar headings, featured caption). (`description` is the separate SEO/meta description.)
 
 ## Collections & ranking metadata
 
-Items in `_projects`, `_people`, `_resources` (and `_dispatch`) are individual Markdown files. Front matter conventions:
+Items in `_projects`, `_people`, `_resources` (and `_arrow`) are individual Markdown files. Front matter conventions:
 
 - `title` — display title
 - `summary` — one-line description (used as the card body + hero lead)
@@ -132,7 +132,7 @@ Items in `_projects`, `_people`, `_resources` (and `_dispatch`) are individual M
 
 ## Custom Liquid filters (`_plugins/cupids.rb`)
 
-`accent_color` · `bullet_color` (both read the accent hexes from `colors:` in `_data/brand.yml`) · `tone_class` · `site_data` (dotted-path data lookup) · `smart_url` · `static_exists` (true when a referenced static asset is present) · `dispatch_cards` · `collection_cards` · `people_links` (slug list → linked names) · the `{% person %}` tag.
+`accent_color` · `bullet_color` (both read the accent hexes from `colors:` in `_data/brand.yml`) · `tone_class` · `site_data` (dotted-path data lookup) · `smart_url` · `static_exists` (true when a referenced static asset is present) · `arrow_cards` · `collection_cards` · `people_links` (slug list → linked names) · the `{% person %}` tag.
 
 **Linking people.** Reference a person by their `_people` **slug** (the filename), never by display name — slugs are unique (no ambiguity) and the link text is read from the person's `title` (so a rename can't drift it). Inline in prose: `{% person brian-keegan %}` → a link to their profile. In front matter (`authors:`, `team:`, …): use slug lists, rendered via `people_links` or the byline. **It's enforced:** an unknown slug *fails the build* — a `post_read` hook validates every reference, and the `{% person %}` tag raises at render — while an off-vocabulary `_people` `category` logs a warning.
 
@@ -140,7 +140,7 @@ Items in `_projects`, `_people`, `_resources` (and `_dispatch`) are individual M
 
 ## Adding content (no template changes needed)
 
-- **Dispatch issue:** add `_dispatch/<date>-<slug>.md` (set `published: true`). Set `kind:` to a key from the controlled vocabulary in `_data/dispatch.yml` (+ optional `issue:` number) — the tag (`ISSUE 01 · ANNOUNCEMENT`) and its accent are composed from there, not hand-written. List `authors:` as `_people` **slugs** so the byline links them (an unknown slug fails the build); mention people in the body with `{% person <slug> %}`. Reading time is estimated from the body length automatically (no field).
+- **Arrow issue:** add `_arrow/<date>-<slug>.md` (set `published: true`). Set `kind:` to a key from the controlled vocabulary in `_data/arrow.yml` (+ optional `issue:` number) — the tag (`ISSUE 01 · ANNOUNCEMENT`) and its accent are composed from there, not hand-written. List `authors:` as `_people` **slugs** so the byline links them (an unknown slug fails the build); mention people in the body with `{% person <slug> %}`. Reading time is estimated from the body length automatically (no field).
 - **Project / person / resource:** add a file to the matching collection with `title`, `summary`, `category` (+ optional `tag`, and for people `sort_name`/`status`). It gets a child page and a linked card on the parent automatically. For `_people`, `category` must be a group in `_data/people.yml`; a person's contact (`email`, `github`, `link`/`link_label`) renders from front matter on their profile page.
 - **Partner (organization):** add `_partners/<slug>.md` with `title`, `summary`, and optional `link`/`link_label`. It gets a `/partners/<slug>/` page and a card on the People page; link that URL from a project to cross-reference it.
 - **Datasets (archive table):** add rows under `datasets:` in `_data/archive.yml` — the placeholder panel becomes a table.

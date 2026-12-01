@@ -293,6 +293,7 @@ p, li, .card__body, .faq__a { text-wrap: pretty; }
 /* ---------- Section headings ---------- */
 .h-section { font-weight: 800; font-size: 30px; letter-spacing: -0.01em; margin: 0 0 6px; }
 .h-section--sm { font-size: 28px; margin-bottom: 12px; }
+.h-section--spaced { margin-top: 44px; }
 .sub { font-family: var(--mono); font-size: 13px; color: var(--ink-dim); margin: 0 0 32px; }
 .prose {
   font-family: var(--mono); font-size: 14px; line-height: 1.7; color: var(--ink-muted);
@@ -476,7 +477,7 @@ textarea.field { resize: vertical; }
 .interest__sub { font-family: var(--mono); font-size: 13px; color: var(--ink-dim); margin: 0 0 28px; text-align: center; }
 
 /* ============================================================
-   ARTICLE (Dispatch issue body)
+   ARTICLE (Arrow issue body)
    ============================================================ */
 .article { max-width: 36em; font-size: 17px; line-height: 1.75; color: var(--ink-soft); } /* 36em ≈ 70–75 characters per line */
 .article h2 { font-weight: 800; font-size: 26px; letter-spacing: -0.01em; margin: 36px 0 12px; color: var(--ink); }

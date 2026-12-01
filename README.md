@@ -16,7 +16,7 @@ _config.yml            Site identity: title, tagline (hero headline),
 _pages/                site pages (each sets its own permalink); grouped into
                        subdirs by section — get-involved/ (+ help/), resources/ —
                        with standalone pages at the top level
-_dispatch/*.md         the Dispatch — one Markdown file per issue
+_arrow/*.md            the Arrow — one Markdown file per issue
 _projects/ _people/ _resources/*.md
                        collections — one file per item; each gets a child page,
                        linked from its parent
@@ -34,13 +34,13 @@ assets/                self-hosted fonts, CSS, JS, generated brand assets
 
 Every page selects a layout and declares its content in front matter; its Markdown body becomes the hero lead, and `sections:` compose the rest from components. A section's data is inline (`items:`), pulled from `_data` via a dotted `data:` path (resolved by `site_data`), or pulled from a collection via `name:`.
 
-Section `type`s: `cards`, `collection`, `chips`, `archive`, `director`, `cta`, `dispatch_list`, `subscribe`, `helpdesk`, `interest`, `secure`.
+Section `type`s: `cards`, `collection`, `chips`, `archive`, `director`, `cta`, `arrow_list`, `subscribe`, `helpdesk`, `interest`, `secure`.
 
 The **home** page is special: its hero (`hero_eyebrow` + `tagline` + `hero_lead`) and `mission` come from `_config.yml` (with `description` as the separate SEO description), and its featured block is inherited from the `_projects` doc marked `featured: true` — so none of that is duplicated in `index.md`.
 
 ### Liquid filters ("converters") — `_plugins/cupids.rb`
 
-Computed design rules are abstracted into filters so templates stay declarative: `accent_color` (tag → accent), `bullet_color`, `tone_class`, `site_data` (dotted path into `_data`), `smart_url`, `static_exists` (true when a referenced static asset is present), `dispatch_cards`, `collection_cards`.
+Computed design rules are abstracted into filters so templates stay declarative: `accent_color` (tag → accent), `bullet_color`, `tone_class`, `site_data` (dotted path into `_data`), `smart_url`, `static_exists` (true when a referenced static asset is present), `arrow_cards`, `collection_cards`.
 
 > Custom plugins run because the site builds via GitHub Actions (not the legacy `github-pages` gem). Keep deploying through the included workflow.
 
@@ -58,13 +58,13 @@ Computed design rules are abstracted into filters so templates stay declarative:
 | Research focus areas · home pillars · navigation | `_data/focus_areas.yml` · `_data/pillars.yml` · `_data/navigation.yml` |
 | Secure-contact channels | `_data/contact.yml` |
 | Brand metadata | `_data/brand.yml` (then regenerate — see below) |
-| A Dispatch issue | add a file to `_dispatch/` |
+| An Arrow issue | add a file to `_arrow/` |
 
 Collection items each render a **child page** (`/projects/<name>/`, etc.) and appear as linked cards on the parent. An item flagged `featured: true` is shown via the parent's bespoke block and omitted from the grid.
 
 ### Placeholders are data-driven
 
-The **projects grid**, **Dispatch list**, and **public data archive** render on-brand placeholder tiles while their source has no entries, and fill in automatically when you add content — no template changes. Add a `_projects/*.md` file, publish a `_dispatch/*.md` issue (`published: true`), or add rows under `datasets:` in `_data/archive.yml`. (`_dispatch/2026-05-15-example-ozone.md` is an unpublished template to copy.)
+The **projects grid**, **Arrow list**, and **public data archive** render on-brand placeholder tiles while their source has no entries, and fill in automatically when you add content — no template changes. Add a `_projects/*.md` file, publish a `_arrow/*.md` issue (`published: true`), or add rows under `datasets:` in `_data/archive.yml`. (`_arrow/2026-05-15-example-ozone.md` is an unpublished template to copy.)
 
 ---
 

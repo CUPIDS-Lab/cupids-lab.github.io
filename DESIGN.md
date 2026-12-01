@@ -229,7 +229,7 @@ A night-terminal neutral ramp carrying one institutional gold, a magenta-pink ma
 ## Typography
 
 **Display Font:** Public Sans (with system-ui, -apple-system, Segoe UI, Roboto, sans-serif)
-**Body Font:** Public Sans for long-form reading (Dispatch issues, director bio, feature copy)
+**Body Font:** Public Sans for long-form reading (Arrow issues, director bio, feature copy)
 **Label/Mono Font:** IBM Plex Mono (with ui-monospace, SFMono-Regular, Menlo, monospace)
 
 **Character:** A US-government-born grotesque, at heavy weights, for the claims, paired with IBM's monospace for the record: labels, paths, UI copy, and data. The pairing says "public document, technically literate". Both families are self-hosted woff2 in `assets/fonts/`.
@@ -239,7 +239,7 @@ A night-terminal neutral ramp carrying one institutional gold, a magenta-pink ma
 - **Statement** (700, 34px, line-height 1.25, tracking -0.02em, balanced): the mission line. 26px on phones.
 - **Headline** (800, 24–38px, tracking -0.01em to -0.02em): section headings (30px), feature heading (38px), CTA, form, and step headings (22–28px).
 - **Title** (700, 20–21px, line-height 1.22): card titles; 16px for help-desk step titles.
-- **Body** (400, 17px, line-height 1.75, max 36em, about 70–75 characters): Dispatch articles and long reading; 15.5–16px for bios and feature copy.
+- **Body** (400, 17px, line-height 1.75, max 36em, about 70–75 characters): Arrow articles and long reading; 15.5–16px for bios and feature copy.
 - **Lead** (Mono 400, 15px, line-height 1.85, max 680px): the hero lead, set in the gold highlighter.
 - **Body Mono** (Mono 400, 13–14px, line-height 1.6–1.7): card bodies, page prose, CTA and form copy, table rows, nav links, buttons.
 - **Label** (Mono 400, 12px, tracking 0.14–0.16em, uppercase): eyebrows, kickers, form labels, and secure-contact subheads. Card tags and meta drop to 12px without tracking; nothing on the site is set below 12px. Form labels sit above their field in sentence case (12.5px, ink-muted), with "(optional)" in ink-dim.

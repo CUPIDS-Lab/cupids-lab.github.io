@@ -1,9 +1,9 @@
 ---
-# EXAMPLE dispatch / template. Copy this file, fill it in, and set
-# `published: true` to publish. While unpublished, the Dispatch page shows
+# EXAMPLE Arrow issue / template. Copy this file, fill it in, and set
+# `published: true` to publish. While unpublished, the Arrow page shows
 # placeholder tiles. Each file here is one issue.
 title: "What the ozone data still shows — before it's gone"
-# `kind` must be one of the controlled vocabulary keys in _data/dispatch.yml;
+# `kind` must be one of the controlled vocabulary keys in _data/arrow.yml;
 # `issue` is the optional issue number. Together they render the tag, e.g.
 # "ISSUE 03 · INVESTIGATION" — don't hand-write a `tag:` string.
 kind: investigation
@@ -18,7 +18,7 @@ summary: "We reconstructed a decade of Front Range air quality from archived EPA
 published: false
 ---
 
-This is a template for a CUPIDS Dispatch issue. Write the body in Markdown — it renders on the issue's own page at `/dispatch/<this-file>/`.
+This is a template for a CUPIDS Arrow issue. Write the body in Markdown — it renders on the issue's own page at `/arrow/<this-file>/`.
 
 ## What we found
 

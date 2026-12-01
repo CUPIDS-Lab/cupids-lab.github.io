@@ -55,9 +55,9 @@ module CupidsFilters
     path.to_s.split(".").reduce(site.data) { |acc, k| acc.is_a?(Hash) ? acc[k] : nil }
   end
 
-  # Map dispatch collection docs -> card hashes (tag/title/body/meta/url) for
+  # Map Arrow collection docs -> card hashes (tag/title/body/meta/url) for
   # the card component. Accepts a list (or single doc); always returns a list.
-  def dispatch_cards(list)
+  def arrow_cards(list)
     Array(list).map do |d|
       meta = []
       author = author_names(d["authors"] || d["author"])
@@ -67,8 +67,8 @@ module CupidsFilters
       rt = reading_time(d.content)
       meta << rt unless rt.empty?
       {
-        "tag"    => dispatch_tag(d),
-        "accent" => dispatch_accent(d),
+        "tag"    => arrow_tag(d),
+        "accent" => arrow_accent(d),
         "title"  => d["title"],
         "body"   => (d["summary"] || d["description"]).to_s,
         "meta"   => meta.join(" · "),
@@ -86,23 +86,23 @@ module CupidsFilters
     "#{minutes} min read"
   end
 
-  # Composed display tag for a dispatch doc, from the controlled vocabulary in
-  # _data/dispatch.yml: "ISSUE 01 · ANNOUNCEMENT" (or just the label when no
+  # Composed display tag for an Arrow doc, from the controlled vocabulary in
+  # _data/arrow.yml: "ISSUE 01 · ANNOUNCEMENT" (or just the label when no
   # `issue:` is set). An explicit `tag:` in front matter overrides composition.
-  def dispatch_tag(doc)
+  def arrow_tag(doc)
     explicit = doc["tag"].to_s
     return explicit unless explicit.empty?
-    label = dispatch_kind(doc["kind"]).fetch("label") { doc["kind"].to_s.upcase }
+    label = arrow_kind(doc["kind"]).fetch("label") { doc["kind"].to_s.upcase }
     issue = doc["issue"].to_s.strip
     issue.empty? ? label : format("ISSUE %02d · %s", issue.to_i, label)
   end
 
-  # Accent color for a dispatch doc's tag, from the vocabulary kind (falls back
+  # Accent color for an Arrow doc's tag, from the vocabulary kind (falls back
   # to the substring rules in accent_color when only an explicit tag is given).
-  def dispatch_accent(doc)
+  def arrow_accent(doc)
     explicit = doc["tag"].to_s
     return accent_color(explicit) unless explicit.empty?
-    bullet_color(dispatch_kind(doc["kind"])["accent"])
+    bullet_color(arrow_kind(doc["kind"])["accent"])
   end
 
   # Byline that links each author to their _people page (resolved by slug);
@@ -183,16 +183,16 @@ module CupidsFilters
 
   private
 
-  # A vocabulary entry ({label, accent}) for a kind key, from _data/dispatch.yml.
+  # A vocabulary entry ({label, accent}) for a kind key, from _data/arrow.yml.
   # Returns {} for a blank kind; warns once for an unknown (off-vocabulary) one.
-  def dispatch_kind(key)
+  def arrow_kind(key)
     key = key.to_s
     return {} if key.empty?
-    vocab = site_data("dispatch.kinds") || {}
+    vocab = site_data("arrow.kinds") || {}
     return vocab[key] if vocab.key?(key)
     @warned_kinds ||= {}
     unless @warned_kinds[key]
-      Jekyll.logger.warn "Dispatch:", "unknown kind '#{key}' (not in _data/dispatch.yml)"
+      Jekyll.logger.warn "Arrow:", "unknown kind '#{key}' (not in _data/arrow.yml)"
       @warned_kinds[key] = true
     end
     {}
@@ -298,7 +298,7 @@ Liquid::Template.register_tag("person", PersonTag)
 #      {% person %} references are enforced at render time, the same way.)
 #   2. Every _people `category` should be a group declared in _data/people.yml;
 #      an off-vocabulary category still renders but logs a warning (mirrors the
-#      Dispatch `kinds:` vocabulary).
+#      Arrow `kinds:` vocabulary).
 Jekyll::Hooks.register :site, :post_read do |site|
   %w[author authors team advisors contributors].each do |field|
     site.collections.each_value do |coll|
