@@ -8,7 +8,7 @@ summary: "Two-year appointments for early-career researchers ready to lead teams
 back: /get-involved/
 back_label: "Get involved"
 ---
-Graduate Researchers are the backbone of the lab — two-year appointments for master's and doctoral students who want to **lead**: directing student teams, standing up data-archiving infrastructure, and producing original data journalism and public-interest analysis with real-world stakes.
+Graduate Researchers are the backbone of the lab — two-year appointments for master's and doctoral students who want to **lead**: directing student teams, standing up data-archiving infrastructure, and producing original data journalism and public interest analysis with real-world stakes.
 
 We welcome graduate students from **every discipline and method** — information science, journalism, computer science, statistics, environmental studies, law, public policy, the social sciences, and beyond. If you work with data and care about democratic accountability, your background fits.
 

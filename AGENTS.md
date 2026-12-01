@@ -14,6 +14,7 @@ The website for **CUPIDS Lab** (University of Colorado Public Interest Data Scie
 4. **Don't repeat content.** Shared values have one home: site identity (title, tagline, description, mission, hero eyebrow, location) in `_config.yml`; per-item content in `_data/*.yml` or the collections. Pages and layouts *retrieve* these — never hard-code a copy that can drift. **People are single-source in `_people`** (one file per person — name, role, photo, links, bio); the director block, cards, and bylines are all projections of it, and other content references a person by **slug** (see `{% person %}` below), never by re-typing their name.
 5. **One line per paragraph.** Write each paragraph on a single line (no hard wraps); blank lines separate paragraphs. Only break a line where HTML rendering needs it — e.g. an explicit `<br>`, or a `white-space: pre-line` block like the director bio.
 6. **Keep CI green.** Build + link-check before pushing (see below).
+7. **House style is linted.** Write "public interest" as two words, never hyphenated, even as a modifier ("public interest data science", "a public interest lab"). Rules live in `_data/style.yml` and `ruby script/lint-style.rb` enforces them on the sources and on the built site; CI and the deploy both fail on a violation. To add a rule, add an entry there; fix the text, never the rule.
 
 ## Layout of the repo
 
@@ -62,7 +63,7 @@ Loose files in the repo root are intentionally minimal: `README.md`, `LICENSE`, 
 
 The brand is a dark, data-forward identity built on the **"folder with arrow"** conceit: the data the public interest depends on, stored in file folders and pierced open by CUPID's golden arrow. The canonical metadata (prompt, palette, colors, fonts, mark, asset specs) lives in **`_data/brand.yml`**; edit there, then regenerate.
 
-**Brand prompt:** *A dark, data-forward identity for a public-interest data lab: a near-black canvas, CU gold accents, an IBM Plex Mono `cupids-lab` wordmark, and a central conceit — a magenta-pink open file folder pierced by CUPID's golden arrow (matchmaking data and democracy). A palette of color folders colors the decorative art. Restrained and civic, with a little matchmaker playfulness.*
+**Brand prompt:** *A dark, data-forward identity for a public interest data lab: a near-black canvas, CU gold accents, an IBM Plex Mono `cupids-lab` wordmark, and a central conceit — a magenta-pink open file folder pierced by CUPID's golden arrow (matchmaking data and democracy). A palette of color folders colors the decorative art. Restrained and civic, with a little matchmaker playfulness.*
 
 **Color-folder palette** — each hue renders as a recolored file folder (the per-color `folders/` collection + the decorative art):
 
@@ -101,7 +102,9 @@ Two of those are shaped by where they get used, not by the page:
 
 ```bash
 bundle install
+ruby script/lint-style.rb            # house style (sources)
 bundle exec jekyll build
+ruby script/lint-style.rb _site      # house style (built site)
 LANG=C.UTF-8 bundle exec htmlproofer ./_site \
   --disable-external --allow-hash-href --ignore-empty-alt --no-enforce-https
 ```

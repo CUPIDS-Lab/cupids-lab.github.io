@@ -1,0 +1,8 @@
+# Site-wide style rules, enforced by `ruby script/lint-style.rb` (run in CI on
+# the sources and again on the built site). Each `banned` entry is a
+# case-insensitive regular expression plus the required replacement.
+# Matching text fails the lint; fix the text, never the rule.
+banned:
+  - pattern: 'public\s*[-‐‑‒–—]\s*interest'
+    use: "public interest"
+    why: "House style: \"public interest\" is never hyphenated, including as a modifier (\"public interest data science\")."

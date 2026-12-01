@@ -10,7 +10,7 @@ summary: "How this site is built — and how our disclosure infrastructure is ke
 
 A leak shouldn't require blind faith. So everything on this page is concrete and verifiable — how the site is built, what we will and won't do, and exactly where the limits are — checkable against [our open source](https://github.com/CUPIDS-Lab) rather than simply asserted.
 
-And you aren't handing material to an anonymous form. CUPIDS is a *named*, accountable lab at CU Boulder with a public-interest mission: training students to preserve at-risk public data and to back the journalists, lawyers, and nonprofits who hold power to account. That work collapses if the people who come to us aren't safe — so protecting them is a design requirement here, not a footnote. Our incentives are to protect you, our methods are open to inspection, and where we can't promise something, we say so plainly below.
+And you aren't handing material to an anonymous form. CUPIDS is a *named*, accountable lab at CU Boulder with a public interest mission: training students to preserve at-risk public data and to back the journalists, lawyers, and nonprofits who hold power to account. That work collapses if the people who come to us aren't safe — so protecting them is a design requirement here, not a footnote. Our incentives are to protect you, our methods are open to inspection, and where we can't promise something, we say so plainly below.
 
 ## Security by design
 
@@ -50,7 +50,7 @@ The goal is simple: people who help us hold power to account should not have the
 
 ## What we can — and can't — promise
 
-We're a public-interest research lab, not a law firm, and this infrastructure is actively being built out. We'd rather be honest about the limits:
+We're a public interest research lab, not a law firm, and this infrastructure is actively being built out. We'd rather be honest about the limits:
 
 - No system is perfectly secure and no promise of anonymity is absolute — your own operational security matters.
 - We cannot offer legal privilege, and we can't guarantee protection against every legal or technical adversary.
@@ -58,7 +58,7 @@ We're a public-interest research lab, not a law firm, and this infrastructure is
 
 ## Responsible AI in the tools we build
 
-Preserving and analyzing public records increasingly means using AI — to read documents at scale, classify and cluster records, and search large corpora. We hold the tools we build, evaluate, and recommend to the same public-interest standard as the rest of our work, and we put the limits up front rather than burying them.
+Preserving and analyzing public records increasingly means using AI — to read documents at scale, classify and cluster records, and search large corpora. We hold the tools we build, evaluate, and recommend to the same public interest standard as the rest of our work, and we put the limits up front rather than burying them.
 
 - **Models are instruments that need calibration.** We sample for accuracy, measure and report error rates, and document intended use and limits with [Model Cards](https://arxiv.org/abs/1810.03993), guided by the [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework). See our [evaluated tooling](/resources/evaluated-tooling/) for how we test a tool before we rely on — or recommend — it.
 - **Humans stay in the loop.** AI output is a lead, not a finding. People verify before anything is published or relied on — especially in journalism, where a confident, wrong machine answer is a liability.

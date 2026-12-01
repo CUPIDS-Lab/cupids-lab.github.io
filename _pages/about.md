@@ -4,7 +4,7 @@ permalink: /about/
 nav: about
 eyebrow: About
 title: "Why CUPIDS exists."
-summary: "A public-interest data science lab built on a hard observation: the public data democracy depends on is being deleted and restricted, while the watchdogs who rely on it are hollowed out at the same time."
+summary: "A public interest data science lab built on a hard observation: the public data democracy depends on is being deleted and restricted, while the watchdogs who rely on it are hollowed out at the same time."
 description: "About CUPIDS Lab, the University of Colorado Public Interest Data Science Laboratory: our mission, values, and motivation, and the COLUMN Lab that came before."
 ---
 Two things are failing at once. The public datasets that let citizens see what their government is doing are being removed, quietly altered, and left to rot. The local newsrooms, nonprofits, and watchdogs who once turned that data into accountability are disappearing along with them. CUPIDS exists to hold the line on both.
@@ -33,7 +33,7 @@ CUPIDS grew out of a problem its director, {% person brian-keegan %}, met firsth
 
 All of that research depended on open data, and over the last decade platforms enclosed it, shutting off APIs and locking data away to sell it and to train AI models. The same enclosure is now reaching *public* data: the environmental monitoring, health statistics, labor records, and scientific datasets that democratic oversight runs on.
 
-But the methods built to study an information commons can also defend one. That is the bet CUPIDS makes: public-interest data science, taught to students and given away to watchdogs, is one of the few durable answers to data that disappears. This is civic infrastructure, not neutral tooling, and its purpose is to keep the evidence that lets the public hold power to account.
+But the methods built to study an information commons can also defend one. That is the bet CUPIDS makes: public interest data science, taught to students and given away to watchdogs, is one of the few durable answers to data that disappears. This is civic infrastructure, not neutral tooling, and its purpose is to keep the evidence that lets the public hold power to account.
 
 Many of COLUMN's researchers and alumni have gone on to careers in research, data science, and journalism, and the full roster lives at [columnlab.github.io](https://columnlab.github.io/).
 
