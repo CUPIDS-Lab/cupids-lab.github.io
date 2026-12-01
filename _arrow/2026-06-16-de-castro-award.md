@@ -16,4 +16,4 @@ Since January 2025, federal agencies have removed, restricted, or quietly altere
 
 Over the funded year, the team will build a documented archive of at-risk federal datasets from the EPA, USGS, NOAA, and BLM records, run data skills workshops for journalists and civic groups, pilot a CUPIDS help desk within CEJ's Water Desk, and interview 25–35 Colorado practitioners on the impact of federal data loss.
 
-The de Castro Award recognizes scholarship of central societal significance paired with a strong public-facing dimension. For more information on how to get involved, please visit the [CUPIDS Lab](https://cupids-lab.github.io/get-involved/).
+The de Castro Award recognizes scholarship of central societal significance paired with a strong public-facing dimension. For more information on how to get involved, please visit the [CUPIDS Lab](/get-involved/).
