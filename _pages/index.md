@@ -1,11 +1,11 @@
 ---
 layout: home
+title: "CUPIDS Lab"   # browser tab / SEO title; the visible headline is `tagline` in _config.yml
 permalink: /
 nav: home
 # Hero, mission, and description live in _config.yml; the featured project is
 # inherited from _projects/ (featured: true). This file holds only the
-# home-specific showcase content below. ("The moment — what's disappearing"
-# moved to the About page; it now lives in _data/moment.yml.)
+# home-specific showcase content below.
 home:
   pillars_heading: "How the lab works"
   pillars_sub: "Three pillars, one public interest mission."
