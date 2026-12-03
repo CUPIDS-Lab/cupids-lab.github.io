@@ -148,7 +148,7 @@ Items in `_projects`, `_people`, `_resources` (and `_arrow`) are individual Mark
 - **Project / person / resource:** add a file to the matching collection with `title`, `summary`, `category` (+ for people `sort_name`, `status`, `photo`, and a one-sentence `blurb`). It gets a child page and a linked card on the parent automatically. For `_people`, `category` must be a group in `_data/people.yml`; a person's contact (`email`, `github`, `link`/`link_label`) renders from front matter on their profile page.
 - **Partner (organization):** add `_partners/<slug>.md` with `title`, `summary`, and optional `link`/`link_label`. It gets a `/partners/<slug>/` page and a card on the People page; link that URL from a project to cross-reference it.
 - **Datasets (archive table):** add rows under `datasets:` in `_data/archive.yml` — the placeholder panel becomes a table.
-- **Forms:** set `form_endpoint` in `_config.yml` (Formspree) to make the forms POST; otherwise they show a client-side confirmation.
+- **Forms:** there is no form service. The help-desk, join, and subscribe forms are an email handoff: `wireForm` in `cupids.js` writes the fields into an email to `form_email` in `_config.yml` and opens the visitor's own email app (plain `action="mailto:"` without JS). Change the inbox there; give each form a `data-subject`.
 
 ## CI / deployment
 

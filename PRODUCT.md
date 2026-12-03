@@ -26,7 +26,7 @@ A named, accountable university lab that gives watchdogs technical help for free
 
 ## Operating Context
 
-- **Requesting help:** a watchdog recognizes their problem among six plain-language help scenarios on Get Involved, reads the scenario page, then submits the help-desk form, or uses the secure channels for anything sensitive. The forms POST to Formspree; secure contact (email with PGP, secure file drop, Signal) is listed separately with an explicit warning not to use web forms for sensitive material, and some channels are still marked "on request / to be configured."
+- **Requesting help:** a watchdog recognizes their problem among six plain-language help scenarios on Get Involved, reads the scenario page, then submits the help-desk form, or uses the secure channels for anything sensitive. The forms hand off to the visitor's own email app, addressed to the lab (no form service); secure contact (email with PGP, secure file drop, Signal) is listed separately with an explicit warning not to use web forms for sensitive material, and some channels are still marked "on request / to be configured."
 - **Evaluating trust:** a source reads Policies (security by design, disclosure infrastructure off CU IT, source protection, honest limits, responsible disclosure) before making contact.
 - **Using outputs:** visitors browse Resources (archive, data documentation guides, tooling and code, tutorials), cite datasets, and clone the lab's MIT-licensed agent skills (data-liberation-skill, data-project-skill) into their own AI coding tools.
 - **Following the work:** the Arrow newsletter (issues with a kind and number, linked author bylines, RSS feed) and a subscribe form.
@@ -36,8 +36,8 @@ A named, accountable university lab that gives watchdogs technical help for free
 ## Capabilities and Constraints
 
 - **Static Jekyll 4 site** on GitHub Pages, built by GitHub Actions with custom Liquid plugins. Content is data (Markdown + YAML, collections for projects, people, partners, resources, and Arrow issues); presentation lives in layouts, components, and filters. Shared values have exactly one home, and people are single-sourced in `_people`. See `AGENTS.md`.
-- **No third-party requests from the site** apart from the Formspree form endpoint: no CDNs, analytics, external fonts, or third-party scripts. This is a privacy and source-protection commitment, not a performance preference.
-- **Forms** degrade to a client-side confirmation when no endpoint is set; a honeypot and source labels are attached. Web forms are never the channel for sensitive material.
+- **No third-party requests from the site**, forms included: no form service, CDNs, analytics, external fonts, or third-party scripts. This is a privacy and source-protection commitment, not a performance preference.
+- **Forms** are an email handoff: submitting opens the visitor's own email app with the message filled in and addressed to `form_email` in `_config.yml`, so nothing is sent until they press Send (and the confirmation says so). Web forms are never the channel for sensitive material.
 - **Terminology:** "public interest" is always two words, never hyphenated, even as a modifier (linted site-wide; rules in `_data/style.yml`); "the help desk" or "the desk"; "watchdogs" for journalists, lawyers, and nonprofits; "the Arrow" for the newsletter; "agent skills" for the open-source AI tooling; "at-risk public data"; "public interest data science."
 - **Undecided or still being built:** researcher funding, stipend, and compensation details ("to be confirmed"); the three advisor seats ("to be announced"); several secure channels ("on request / to be configured"); the dataset archive (no datasets listed yet); placeholder project cards and featured-project visual.
 
