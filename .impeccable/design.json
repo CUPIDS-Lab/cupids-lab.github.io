@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-03T18:42:25+00:00",
+  "generatedAt": "2026-12-03T19:03:11+00:00",
   "title": "Design System: CUPIDS Lab",
   "extensions": {
     "colorMeta": {
@@ -523,11 +523,6 @@
         "name": "spread-tick",
         "value": "500ms",
         "purpose": "Hero network: one gold-arrow propagation chance per tick."
-      },
-      {
-        "name": "cupid-rise",
-        "value": "translate -90px, scale 0.8 to 1.7, fade out",
-        "purpose": "Folder-burst easter egg from the mark."
       }
     ],
     "breakpoints": [
@@ -621,7 +616,7 @@
   ],
   "narrative": {
     "northStar": "The Declassified Terminal",
-    "overview": "The site reads like a public record being declassified on a terminal screen. A near-black canvas, IBM Plex Mono for every label, path, and line of UI copy, and heavy Public Sans for the claims that need to land. Headlines arrive inside redaction boxes that wipe open as the page loads; the lead is run through CU gold like a highlighter on a released document. Behind the hero, a network of color file folders links up and is opened, one by one, by the gold arrow of the mark. The terminal is the setting, not the subject: it signals evidence, method, and plain record-keeping, and every element on it stays civic and readable.\n\nDensity is moderate and editorial: generous bands, one idea per band, hairline rules between them, and a fixed 1180px column. Components are utilitarian and nearly invisible, flat panels and ruled lists, so type, data, and the folder-with-arrow motif carry the identity. Gold is the institution's color and is used generously wherever the page needs to say \"this matters\" or \"act here\". The matchmaker playfulness lives in the motif (the arrow, the folder burst, the spreading network), never in the layout or the controls.\n\nIt must never look like a hacker or cyberpunk aesthetic, corporate SaaS, the stock university web template, or an alarm siren. Urgency comes from sourced facts set plainly, not from styling.",
+    "overview": "The site reads like a public record being declassified on a terminal screen. A near-black canvas, IBM Plex Mono for every label, path, and line of UI copy, and heavy Public Sans for the claims that need to land. Headlines arrive inside redaction boxes that wipe open as the page loads; the lead is run through CU gold like a highlighter on a released document. Behind the hero, a network of color file folders links up and is opened, one by one, by the gold arrow of the mark. The terminal is the setting, not the subject: it signals evidence, method, and plain record-keeping, and every element on it stays civic and readable.\n\nDensity is moderate and editorial: generous bands, one idea per band, hairline rules between them, and a fixed 1180px column. Components are utilitarian and nearly invisible, flat panels and ruled lists, so type, data, and the folder-with-arrow motif carry the identity. Gold is the institution's color and is used generously wherever the page needs to say \"this matters\" or \"act here\". The matchmaker playfulness lives in the motif (the arrow and the spreading network), never in the layout or the controls.\n\nIt must never look like a hacker or cyberpunk aesthetic, corporate SaaS, the stock university web template, or an alarm siren. Urgency comes from sourced facts set plainly, not from styling.",
     "keyCharacteristics": [
       "Near-black stepped surfaces, 1px hairlines, no decorative gradients.",
       "Two-family type system: Public Sans 700–900 for claims, IBM Plex Mono for everything operational.",
