@@ -1,6 +1,6 @@
 ---
 layout: detail
-permalink: /get-involved/help/patterns/
+permalink: /get-involved/help/test/
 nav: getinvolved
 title: "“Is this a pattern or a coincidence?”"
 summary: "We test whether a disparity or trend in the data is real, and tell you how strong the evidence is."

@@ -1,6 +1,6 @@
 ---
 layout: detail
-permalink: /get-involved/help/website-data/
+permalink: /get-involved/help/scrape/
 nav: getinvolved
 title: "“Get the data off a website”"
 summary: "We collect data from websites, watch them for changes, and recover public data that was removed or quietly altered."

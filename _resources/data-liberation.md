@@ -17,4 +17,4 @@ The project template now lives inside the liberation skill, data-project ships P
 
 ## When to reach for it
 
-The toolkit powers the help desk's everyday requests: ["get the data off a website"](/get-involved/help/website-data/), ["I have a bunch of PDFs"](/get-involved/help/documents-to-data/), and ["combine data from different sources"](/get-involved/help/combine-data/). Each repository's README covers installation and usage. See also our [tooling & code](/resources/tooling-code/) and [tutorials & how-tos](/resources/tutorials-howtos/), or [bring a dataset to the help desk](/get-involved/#contact).
+The toolkit powers the help desk's everyday requests: ["get the data off a website"](/get-involved/help/scrape/), ["I have a bunch of PDFs"](/get-involved/help/extract/), and ["combine data from different sources"](/get-involved/help/combine/). Each repository's README covers installation and usage. See also our [tooling & code](/resources/tooling-code/) and [tutorials & how-tos](/resources/tutorials-howtos/), or [bring a dataset to the help desk](/get-involved/#contact).

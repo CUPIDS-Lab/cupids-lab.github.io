@@ -1,6 +1,6 @@
 ---
 layout: detail
-permalink: /get-involved/help/fact-check/
+permalink: /get-involved/help/audit/
 nav: getinvolved
 title: "“Fact-check an analysis or algorithm”"
 summary: "We reproduce the numbers, stress-test the methods, and audit automated decision systems before you publish or file."
