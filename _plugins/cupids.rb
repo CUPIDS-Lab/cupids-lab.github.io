@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+require "erb"
 #
 # CUPIDS Lab — custom Liquid filters ("converters").
 #
@@ -167,6 +168,12 @@ module CupidsFilters
             "bullets"   => d.data["bullets"],
           }
         end
+  end
+
+  # Percent-encode text for a mailto: subject or body. Unlike url_encode, spaces
+  # become %20 (mail apps show a literal "+" otherwise) and newlines %0A.
+  def mailto_encode(text)
+    ERB::Util.url_encode(text.to_s)
   end
 
   # Prefix internal links with baseurl; leave absolute / mailto / anchor links alone.
