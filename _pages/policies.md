@@ -17,10 +17,10 @@ This website is deliberately minimal and auditable:
 
 - **Static, server-less.** It's a static [Jekyll](https://jekyllrb.com) build served by GitHub Pages — no application server, database, or session store collecting visitor data.
 - **No third-party tracking.** No analytics, advertising, social, or A/B-testing scripts; no tracking cookies or fingerprinting.
-- **No third-party requests on page load.** Fonts are self-hosted and all JavaScript is first-party, so simply visiting the site doesn't call out to Google Fonts, CDNs, analytics, or other third parties that would see your IP address. (Even the forms don't: they open your own email app, as described below.)
+- **No third-party requests on page load.** Fonts are self-hosted and all JavaScript is first-party, so simply visiting the site doesn't call out to Google Fonts, CDNs, analytics, or other third parties that would see your IP address. (Even requests don't: you email us from your own account, as described below.)
 - **Open source.** The full source is public at [github.com/CUPIDS-Lab](https://github.com/CUPIDS-Lab), so anyone can verify these claims.
 - **Encrypted transport.** Served over HTTPS.
-- **Our forms are email, and email is not a secure channel.** The help-desk, join, and newsletter forms don't send anything themselves and use no third-party form service: submitting opens your own email app with your message filled in, addressed to our university inbox, and nothing goes out until you press Send. That makes it an ordinary, unencrypted email between your provider and ours, fine for routine, non-sensitive requests and explicitly **not** for confidential sources, privileged material, or anything you need kept off institutional servers. For those, use **Secure contact** on the [Get Involved](/get-involved/) page.
+- **We take requests by email, and email is not a secure channel.** The help desk and the join-the-lab page simply give our address, and the newsletter signup only opens your own email app with the request filled in. Nothing goes through a third-party form service; your message is an ordinary, unencrypted email from your provider to our university inbox. That's fine for routine, non-sensitive requests and explicitly **not** for confidential sources, privileged material, or anything you need kept off institutional servers. For those, use **Secure contact** on the [Get Involved](/get-involved/) page.
 
 ## Built with AI — and accountable for it
 
@@ -43,7 +43,7 @@ The goal is simple: people who help us hold power to account should not have the
 ## Protecting sources & whistleblowers
 
 - **Data minimization.** We ask for only what we need and encourage you to share only what's necessary. Don't send identifying details you don't have to.
-- **Use protected channels.** For sensitive material, reach us via Signal or our secure file drop rather than email or web forms. Consider using Tor and a device or account not tied to your identity or employer.
+- **Use protected channels.** For sensitive material, reach us via Signal or our secure file drop rather than ordinary email. Consider using Tor and a device or account not tied to your identity or employer.
 - **We don't unmask sources.** We will not voluntarily disclose the identity of a source or the existence of a confidential contact, and we will resist improper or overbroad demands to the fullest extent we are able.
 - **Retention.** Sensitive materials are stored encrypted, access is limited to the people doing the work, and we delete what we no longer need.
 

@@ -94,9 +94,9 @@ LANG=C.UTF-8 bundle exec htmlproofer ./_site \
 
 No external CDN / font / API requests — everything is same-origin. Fonts are self-hosted (IBM Plex Mono + Public Sans, OFL, latin `woff2`) via `@font-face` with `font-display: swap`. The hero color-folder network (an SI "spread" simulation, where Cupid's gold "opens" the folders) and the folder-burst easter egg are hand-written vanilla JS in `assets/js/cupids.js`, and all animation is disabled under `prefers-reduced-motion`.
 
-## Forms
+## Requests and forms
 
-The help-desk, join-interest, and newsletter forms use no form service. Submitting writes the fields into an email and opens the visitor's own email app, addressed to `form_email` in `_config.yml`; nothing is sent until they press Send, and the confirmation offers the address to copy if no app opened.
+There is no form service. The help desk and join-the-lab blocks on Get Involved show the lab's address with a copy button, a "Start an email" link pre-filled with a subject and an outline, and a checklist of what to include; their copy lives in `_data/requests.yml`. The Arrow subscribe form opens the visitor's own email app with the request filled in. All of them go to `form_email` in `_config.yml`:
 
 ```yaml
 form_email: "brian.keegan+cupids@colorado.edu"

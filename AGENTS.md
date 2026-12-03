@@ -41,7 +41,7 @@ _layouts/              default · home · page (section dispatcher) · dispatch 
                        detail (collection item)
 _includes/components/  card, card_grid, placeholder_grid, placeholder_panel,
                        chips, cta, director, archive_table, hero, steps
-_includes/forms/       subscribe · helpdesk · interest
+_includes/forms/       subscribe (+ handoff_done confirmation)
 _plugins/cupids.rb     Custom Liquid filters (run because we build via Actions)
 assets/                self-hosted fonts, css/style.css, js/cupids.js
 vendor/impeccable/     Impeccable design skill (git submodule; dev tooling only)
@@ -148,7 +148,7 @@ Items in `_projects`, `_people`, `_resources` (and `_arrow`) are individual Mark
 - **Project / person / resource:** add a file to the matching collection with `title`, `summary`, `category` (+ for people `sort_name`, `status`, `photo`, and a one-sentence `blurb`). It gets a child page and a linked card on the parent automatically. For `_people`, `category` must be a group in `_data/people.yml`; a person's contact (`email`, `github`, `link`/`link_label`) renders from front matter on their profile page.
 - **Partner (organization):** add `_partners/<slug>.md` with `title`, `summary`, and optional `link`/`link_label`. It gets a `/partners/<slug>/` page and a card on the People page; link that URL from a project to cross-reference it.
 - **Datasets (archive table):** add rows under `datasets:` in `_data/archive.yml` — the placeholder panel becomes a table.
-- **Forms:** there is no form service. The help-desk, join, and subscribe forms are an email handoff: `wireForm` in `cupids.js` writes the fields into an email to `form_email` in `_config.yml` and opens the visitor's own email app (plain `action="mailto:"` without JS). Change the inbox there; give each form a `data-subject`.
+- **Requests and forms:** there is no form service. The help desk and join-the-lab blocks on Get Involved are not forms: `components/email_request.html` shows `form_email` (from `_config.yml`) with a copy button, a "Start an email" link pre-filled with a subject and outline, and a "What to include" checklist, all from `_data/requests.yml`. The only form left, the Arrow subscribe, is an email handoff (`wireForm` in `cupids.js` opens the visitor's mail app). Change the inbox in `form_email`.
 
 ## CI / deployment
 

@@ -242,7 +242,7 @@ A night-terminal neutral ramp carrying one institutional gold, a magenta-pink ma
 - **Body** (400, 17px, line-height 1.75, max 36em, about 70–75 characters): Arrow articles and long reading; 15.5–16px for bios and feature copy.
 - **Lead** (Mono 400, 15px, line-height 1.85, max 680px): the hero lead, set in the gold highlighter.
 - **Body Mono** (Mono 400, 13–14px, line-height 1.6–1.7): card bodies, page prose, CTA and form copy, table rows, nav links, buttons.
-- **Label** (Mono 400, 12px, tracking 0.1–0.14em, uppercase): card tags, the help-desk form title, and secure-contact group subheads. Card meta is 12px without tracking; nothing on the site is set below 12px. Form labels sit above their field in sentence case (12.5px, ink-muted), with "(optional)" in ink-dim.
+- **Label** (Mono 400, 12px, tracking 0.1–0.14em, uppercase): card tags and secure-contact group subheads. Card meta is 12px without tracking; nothing on the site is set below 12px. Form labels sit above their field in sentence case (12.5px, ink-muted), with "(optional)" in ink-dim.
 - **Wordmark** (Mono 600, 21px, tracking 0.01em): `cupids-lab`, lowercase with a hyphen, beside the mark.
 
 ### Named Rules
@@ -292,7 +292,10 @@ Utilitarian and nearly invisible: the controls are flat, ruled, and quiet so the
 - **Style:** night background inside panels (panel background on the canvas), `field-edge` border, 7px radius, bone mono text at 13px (16px on phones, so iOS doesn't zoom), ink-faint placeholder.
 - **Labels:** every field has a visible label above it; the placeholder is only an example, never the label. A form note states "All fields are required unless marked optional."
 - **Focus:** border turns gold, plus the 2px gold focus ring for keyboard users.
-- **Error / Success:** a field turns its border red only after the visitor has interacted with it (`:user-invalid`). Forms are an email handoff, so the success state never claims the message was sent: it replaces the form with the mark, says the email app should be open and nothing goes out until they press Send, offers the address with a ghost "Copy address" button, and takes focus so it is announced.
+- **Error / Success:** a field turns its border red only after the visitor has interacted with it (`:user-invalid`). The one remaining form (Arrow subscribe) is an email handoff, so its success line never claims the message was sent: it says the email app should open, gives the address, and offers a ghost "Copy address" button.
+
+### Email Request
+On Get Involved, requests are email, not forms: a panel (form-card) with a Public Sans h2, a mono lead, the address in gold mono with a ghost "Copy address" button, a gold "Start an email →" button that opens a pre-filled subject and outline, and a mono "What to include" checklist with bold lead-ins. A caution line in ink-dim points sensitive material to the secure channels.
 
 ### Navigation
 - **Style:** sticky, translucent night bar with a hairline bottom border; mark plus `cupids-lab` wordmark on the left; lowercase path links in 13px mono on the right, then the gold "Get Involved" button.
@@ -315,7 +318,7 @@ The "What's disappearing" ledger on About sets dataset names in 18px mono with r
 Roster members other than the director: a half-width card with a 112px square headshot (12px radius, hairline border; 80px under 640px) beside the Public Sans name, a mono role line in ink-dim, and a one-sentence mono `blurb` about what the person does with the lab. Without a photo, the folder-with-arrow mark sits in the same square, never a hatched placeholder.
 
 ### Secure Contact Panel
-A 14px panel holding ruled lists of channel rows (label, value, note) in mono; rows for key channels carry a 2px gold left rule. It always sits visually apart from the web forms.
+A 14px panel holding ruled lists of channel rows (label, value, note) in mono; rows for key channels carry a 2px gold left rule. It always sits visually apart from the help-desk email block.
 
 ## Do's and Don'ts
 

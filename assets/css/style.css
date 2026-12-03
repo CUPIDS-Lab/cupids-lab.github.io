@@ -106,7 +106,7 @@ p, li, .card__body, .faq__a { text-wrap: pretty; }
 
 /* One focus language everywhere: a 2px CU-gold ring, keyboard-only. */
 :where(a, button, summary, select, [tabindex]):focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-.form-done:focus, .form-success:focus { outline: none; }
+.form-success:focus { outline: none; }
 
 @keyframes cupid-rise {
   0%   { transform: translate(-50%, 0)     scale(0.8); opacity: 1; }
@@ -423,29 +423,29 @@ a.card:hover, .card--link:hover { border-color: var(--line-3); transform: transl
 .field-group { display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; min-width: 0; }
 .field-group .field { width: 100%; min-width: 0; }
 .field-label { font-family: var(--mono); font-size: 12.5px; line-height: 1.4; color: var(--ink-muted); }
-.field-label__opt { color: var(--ink-dim); }
-.form-note { font-family: var(--mono); font-size: 12px; line-height: 1.5; color: var(--ink-dim); margin: -8px 0 16px; }
-.form-stack > .form-note { margin: 0 0 2px; }
 
 .form-success { font-family: var(--mono); font-size: 14px; color: var(--green); padding: 14px 0; }
 
 /* form cards */
 .form-card { background: var(--bg-card); border: 1px solid var(--line); border-radius: 14px; padding: 32px; }
-.form-card .field { background: var(--bg); }
-.form-label { font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; color: var(--ink-dim); text-transform: uppercase; margin-bottom: 20px; }
-.form-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
-select.field { color: var(--ink-muted); }
-textarea.field { resize: vertical; }
 .btn--submit { padding: 13px 20px; font-size: 13px; }
 
-.form-done { text-align: center; padding: 28px 8px; }
-.form-done__mark { width: 52px; height: 52px; margin: 0 auto 14px; display: block; }
-.form-done h3 { font-weight: 800; font-size: 22px; margin: 0 0 10px; }
-.form-done p { font-family: var(--mono); font-size: 13px; line-height: 1.6; color: var(--ink-muted); margin: 0; }
-.form-done p.form-done__fallback { margin-top: 14px; color: var(--ink-dim); }
-.form-done__fallback a, .form-success a { color: var(--gold); text-decoration: underline; text-underline-offset: 2px; }
+.form-success a { color: var(--gold); text-decoration: underline; text-underline-offset: 2px; }
 .btn--copy { font-size: 12px; padding: 8px 14px; margin-top: 14px; }
 .form-success .btn--copy { margin: 0 0 0 8px; vertical-align: baseline; }
+
+/* ---------- Email request (replaces the web forms on Get Involved) ---------- */
+.request__h { font-weight: 800; font-size: 24px; letter-spacing: -0.01em; margin: 0 0 10px; }
+.request__lead { font-family: var(--mono); font-size: 13.5px; line-height: 1.65; color: var(--ink-muted); margin: 0 0 20px; }
+.request__address { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 0 0 18px; }
+.request__email { font-family: var(--mono); font-size: 15px; color: var(--gold); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.request__address .btn--copy { margin-top: 0; }
+.request__start { display: inline-block; text-decoration: none; }
+.request__subhead { font-weight: 700; font-size: 16px; margin: 28px 0 10px; }
+.request__list { font-family: var(--mono); font-size: 13px; line-height: 1.65; color: var(--ink-muted); margin: 0; padding-left: 20px; }
+.request__list li { margin: 0 0 8px; }
+.request__list strong { color: var(--ink); font-weight: 600; }
+.request__caution { font-family: var(--mono); font-size: 12.5px; line-height: 1.6; color: var(--ink-dim); margin: 16px 0 0; }
 
 /* ---------- Help desk steps ---------- */
 .steps__h { font-weight: 800; font-size: 24px; letter-spacing: -0.01em; margin: 0 0 22px; }
@@ -461,8 +461,6 @@ textarea.field { resize: vertical; }
 
 /* ---------- Interest (centered) ---------- */
 .interest { max-width: 720px; margin: 0 auto; }
-.interest h2 { font-weight: 800; font-size: 28px; letter-spacing: -0.01em; margin: 0 0 8px; text-align: center; }
-.interest__sub { font-family: var(--mono); font-size: 13px; color: var(--ink-dim); margin: 0 0 28px; text-align: center; }
 
 /* ============================================================
    ARTICLE (Arrow issue body)
@@ -581,6 +579,7 @@ textarea.field { resize: vertical; }
   .headshot--profile { float: none; width: 160px; height: 160px; margin: 0 0 20px; }
   .person { grid-template-columns: 80px minmax(0, 1fr); gap: 16px; padding: 20px; }
   .person__photo { width: 80px; height: 80px; }
+  .request__email { font-size: 14px; }
 
   /* collapsible nav */
   .nav__toggle { display: inline-block; }
