@@ -1,5 +1,4 @@
 # frozen_string_literal: true
-require "erb"
 #
 # CUPIDS Lab — custom Liquid filters ("converters").
 #
@@ -170,12 +169,6 @@ module CupidsFilters
         end
   end
 
-  # Percent-encode text for a mailto: subject or body. Unlike url_encode, spaces
-  # become %20 (mail apps show a literal "+" otherwise) and newlines %0A.
-  def mailto_encode(text)
-    ERB::Util.url_encode(text.to_s)
-  end
-
   # Prefix internal links with baseurl; leave absolute / mailto / anchor links alone.
   def smart_url(url)
     u = url.to_s
@@ -329,6 +322,17 @@ Jekyll::Hooks.register :site, :post_read do |site|
     site.collections.each_value do |coll|
       coll.docs.each { |doc| Array(doc.data[field]).each { |r| CupidsPeople.find!(site, r) } }
     end
+  end
+
+  # Arrow issues list `authors:` as slugs. jekyll-seo-tag and jekyll-feed read
+  # `author` as display text, so give them the person's name (the byline keeps
+  # using the linked slugs) instead of a raw "brian-keegan".
+  arrow = site.collections["arrow"]
+  arrow&.docs&.each do |doc|
+    refs = Array(doc.data["authors"] || doc.data["author"])
+    next if refs.empty?
+    names = refs.map { |r| CupidsPeople.find!(site, r).data["title"].to_s }
+    doc.data["author"] = names.size == 1 ? names.first : names[0..-2].join(", ") + " and " + names.last
   end
 
   groups = (site.data.dig("people", "groups") || []).map { |g| g["key"] }

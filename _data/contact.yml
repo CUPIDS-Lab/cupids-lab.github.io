@@ -5,7 +5,7 @@
 # Flip `live` (or delete the key) once a real handle or link exists.
 # A group flagged `secure: true` gets the accent treatment.
 heading: "Working on something sensitive? Don't use regular email."
-lead: "The help-desk address below takes ordinary, unencrypted email to our university inbox. That's fine for routine project requests and wrong for confidential sources, privileged legal work, or anything that needs to stay off the record. For those, reach a person directly on a channel you trust: no form, no tracking, no middle-man, and you're always talking to someone who does the work."
+lead: "Our help-desk address takes ordinary, unencrypted email to our university inbox. That's fine for routine project requests and wrong for confidential sources, privileged legal work, or anything that needs to stay off the record. For those, reach a person directly on a channel you trust: no form, no tracking, no middle-man, and you're always talking to someone who does the work."
 
 groups:
   - label: "Reach a person directly"
@@ -13,9 +13,8 @@ groups:
     pending_note: "Ask us by email or Signal for current, verified details before sending anything sensitive."
     channels:
       - label: "Email + PGP"
-        value: "brian.keegan@colorado.edu"
+        site_email: true          # address comes from `email` in _config.yml
         note: "Encrypt to our PGP key — fingerprint and public key available on request."
-        href: "mailto:brian.keegan@colorado.edu"
       - label: "Secure file drop"
         value: "link on request"
         note: "For documents or datasets you can't send in the clear."
@@ -35,9 +34,8 @@ groups:
         note: "Announcements and professional contact."
         live: false
       - label: "Bluesky"
-        value: "@cupids-lab.bsky.social"
+        site_link: bluesky        # handle + url come from `bluesky:` in _config.yml
         note: "Updates and less-sensitive contact."
-        live: false
       - label: "Mastodon"
         value: "@cupids@fosstodon.org"
         note: "Updates on the fediverse."

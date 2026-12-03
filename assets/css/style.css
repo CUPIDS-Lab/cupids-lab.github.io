@@ -8,23 +8,23 @@
         Latin subset only; woff2; font-display: swap. ---- */
 @font-face {
   font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 400;
-  font-display: swap; src: local('IBM Plex Mono'), url('../fonts/ibm-plex-mono-400.woff2') format('woff2');
+  font-display: swap; src: url('../fonts/ibm-plex-mono-400.woff2') format('woff2');
 }
 @font-face {
   font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 500;
-  font-display: swap; src: local('IBM Plex Mono Medium'), url('../fonts/ibm-plex-mono-500.woff2') format('woff2');
+  font-display: swap; src: url('../fonts/ibm-plex-mono-500.woff2') format('woff2');
 }
 @font-face {
   font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 600;
-  font-display: swap; src: local('IBM Plex Mono SemiBold'), url('../fonts/ibm-plex-mono-600.woff2') format('woff2');
+  font-display: swap; src: url('../fonts/ibm-plex-mono-600.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Public Sans'; font-style: normal; font-weight: 400;
-  font-display: swap; src: local('Public Sans'), url('../fonts/public-sans-400.woff2') format('woff2');
+  font-display: swap; src: url('../fonts/public-sans-400.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Public Sans'; font-style: italic; font-weight: 400;
-  font-display: swap; src: local('Public Sans Italic'), url('../fonts/public-sans-400-italic.woff2') format('woff2');
+  font-display: swap; src: url('../fonts/public-sans-400-italic.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Public Sans'; font-style: normal; font-weight: 500;
@@ -221,7 +221,7 @@ p, li, .card__body, .faq__a { text-wrap: pretty; }
 
 .hero__lead {
   font-family: var(--mono); font-size: 15px; line-height: 1.85;
-  max-width: 680px; margin: 0 0 30px;
+  max-width: none; margin: 0 0 30px; /* full content column, like .band__inner */
 }
 /* The lead reads as text run through a CU-gold highlighter: gold background,
    black text, hugging each line (box-decoration-break clones it per line). */
@@ -231,7 +231,7 @@ p, li, .card__body, .faq__a { text-wrap: pretty; }
   padding: 0.12em 0.3em; border-radius: 1px;
 }
 .hero__lead p a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
-.hero--child .hero__lead { max-width: 660px; margin-bottom: 0; }
+.hero--child .hero__lead { margin-bottom: 0; }
 
 .hero__actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
 
@@ -355,7 +355,6 @@ a.card:hover, .card--link:hover { border-color: var(--line-3); transform: transl
 .split--feature  { grid-template-columns: 1.4fr 1fr; }
 .split--even     { grid-template-columns: 1fr 1fr; }
 .split--director { grid-template-columns: 0.8fr 1.6fr; align-items: start; }
-.split--desk     { grid-template-columns: 0.9fr 1.1fr; align-items: start; gap: 48px; }
 
 .feature h2 { font-weight: 800; font-size: 38px; line-height: 1.06; letter-spacing: -0.02em; margin: 0 0 16px; }
 .feature p { font-size: 16px; line-height: 1.65; color: var(--ink-muted); margin: 0 0 20px; max-width: 540px; }
@@ -435,32 +434,20 @@ a.card:hover, .card--link:hover { border-color: var(--line-3); transform: transl
 .form-success .btn--copy { margin: 0 0 0 8px; vertical-align: baseline; }
 
 /* ---------- Email request (replaces the web forms on Get Involved) ---------- */
+.request-wrap { max-width: 760px; margin: 0 auto; }
+.request-wrap--detail { max-width: 36em; margin: 40px 0 0; } /* matches the article column */
 .request__h { font-weight: 800; font-size: 24px; letter-spacing: -0.01em; margin: 0 0 10px; }
 .request__lead { font-family: var(--mono); font-size: 13.5px; line-height: 1.65; color: var(--ink-muted); margin: 0 0 20px; }
 .request__address { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 0 0 18px; }
 .request__email { font-family: var(--mono); font-size: 15px; color: var(--gold); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
 .request__address .btn--copy { margin-top: 0; }
-.request__start { display: inline-block; text-decoration: none; }
 .request__subhead { font-weight: 700; font-size: 16px; margin: 28px 0 10px; }
 .request__list { font-family: var(--mono); font-size: 13px; line-height: 1.65; color: var(--ink-muted); margin: 0; padding-left: 20px; }
 .request__list li { margin: 0 0 8px; }
 .request__list strong { color: var(--ink); font-weight: 600; }
 .request__caution { font-family: var(--mono); font-size: 12.5px; line-height: 1.6; color: var(--ink-dim); margin: 16px 0 0; }
+.request__caution a { color: var(--gold); text-decoration: underline; text-underline-offset: 2px; }
 
-/* ---------- Help desk steps ---------- */
-.steps__h { font-weight: 800; font-size: 24px; letter-spacing: -0.01em; margin: 0 0 22px; }
-.step { display: flex; gap: 16px; margin-bottom: 22px; }
-.step:last-child { margin-bottom: 0; }
-.step__n {
-  font-family: var(--mono); font-size: 14px; font-weight: 600; color: var(--bg);
-  background: var(--gold); width: 30px; height: 30px; border-radius: 50%;
-  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-}
-.step__t { font-weight: 700; font-size: 16px; margin-bottom: 4px; }
-.step p { font-family: var(--mono); font-size: 13px; line-height: 1.6; color: var(--ink-muted); margin: 0; }
-
-/* ---------- Interest (centered) ---------- */
-.interest { max-width: 720px; margin: 0 auto; }
 
 /* ============================================================
    ARTICLE (Arrow issue body)
@@ -515,6 +502,12 @@ a.card:hover, .card--link:hover { border-color: var(--line-3); transform: transl
 .secure__value a { color: var(--gold); }
 .secure__value a:hover { text-decoration: underline; }
 .secure__note { color: var(--ink-dim); }
+/* Inside an article column (Policies) the three-column rows are too narrow:
+   label and value share a line, the note runs underneath. */
+.article .secure { margin: 8px 0 28px; }
+.article .secure__row { grid-template-columns: 9em minmax(0, 1fr); row-gap: 4px; }
+.article .secure__note { grid-column: 2; font-size: 12.5px; line-height: 1.55; }
+.article .secure__value { overflow-wrap: anywhere; }
 .secure__pending { font-family: var(--mono); font-size: 12.5px; line-height: 1.6; color: var(--ink-dim); margin: -12px 0 24px; }
 .secure__pending:last-child { margin-bottom: 0; }
 
@@ -559,7 +552,7 @@ a.card:hover, .card--link:hover { border-color: var(--line-3); transform: transl
   .hero--child h1 { font-size: 40px; }
   .feature h2 { font-size: 30px; }
   .grid--3, .grid--4 { grid-template-columns: repeat(2, 1fr); }
-  .split--feature, .split--even, .split--director, .split--desk { grid-template-columns: 1fr; gap: 28px; }
+  .split--feature, .split--even, .split--director { grid-template-columns: 1fr; gap: 28px; }
   .footer__grid { grid-template-columns: 1fr 1fr; }
 }
 

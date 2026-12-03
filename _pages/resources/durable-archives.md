@@ -16,4 +16,4 @@ When a dataset disappears, the public loses a way to hold power to account, so w
 
 We build on and contribute to the data-rescue ecosystem, including the [Internet Archive](https://web.archive.org/), the [Environmental Data & Governance Initiative](https://envirodatagov.org/) (EDGI), and [DataLumos](https://www.datalumos.org/), ICPSR's archive for government data. Each dataset in our [At-Risk Federal Data Archive](/projects/at-risk-archive/) comes with a [documentation guide](/resources/data-documentation-guides/) and, where possible, the [reproducible pipeline](/resources/reproducible-pipelines/) that captured it, often built with our [data liberation toolkit](/resources/data-liberation/).
 
-Know of a dataset at risk? [Tell the help desk](/get-involved/#desk).
+Know of a dataset at risk? [Tell the help desk](/get-involved/#contact).

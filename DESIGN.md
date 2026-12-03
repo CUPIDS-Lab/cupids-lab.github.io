@@ -165,11 +165,6 @@ components:
   nav-link-active:
     textColor: "{colors.cu-gold}"
     typography: "{typography.body-mono}"
-  step-number:
-    backgroundColor: "{colors.cu-gold}"
-    textColor: "{colors.night}"
-    size: "30px"
-    rounded: "50%"
 ---
 
 # Design System: CUPIDS Lab
@@ -196,7 +191,7 @@ It must never look like a hacker or cyberpunk aesthetic, corporate SaaS, the sto
 A night-terminal neutral ramp carrying one institutional gold, a magenta-pink mark, a nine-hue color-folder palette for variety, and three status colors that mean something.
 
 ### Primary
-- **CU Gold** (`cu-gold`): the university color and the site's voice of emphasis. Primary buttons and the nav call to action, the active nav item, links and "more" arrows, the hero-lead highlighter, help-desk step numbers, active filter pills, the left rule on key rows and bullets, focus borders, and text selection. Use it generously for anything that marks importance or action, including larger fills such as the hero lead and filled controls.
+- **CU Gold** (`cu-gold`): the university color and the site's voice of emphasis. Primary buttons and the nav call to action, the active nav item, links and "more" arrows, the hero-lead highlighter, active filter pills, the left rule on key rows and bullets, focus borders, and text selection. Use it generously for anything that marks importance or action, including larger fills such as the hero lead and filled controls.
 - **On-Gold** (`on-gold`): the near-black ink for text set on gold (about 9.4:1). Text on a gold fill is always this or `night`, never a grey.
 
 ### Secondary
@@ -238,9 +233,9 @@ A night-terminal neutral ramp carrying one institutional gold, a magenta-pink ma
 - **Display** (900, 68px home / 54px child pages, line-height 1.0, tracking -0.03em): the hero headline only, set word by word in redaction boxes. Steps down to 48/40px under 900px wide and 38/33px under 640px.
 - **Statement** (700, 34px, line-height 1.25, tracking -0.02em, balanced): the mission line. 26px on phones.
 - **Headline** (800, 24–38px, tracking -0.01em to -0.02em): section headings (30px), feature heading (38px), CTA, form, and step headings (22–28px).
-- **Title** (700, 20–21px, line-height 1.22): card titles; 16px for help-desk step titles.
+- **Title** (700, 20–21px, line-height 1.22): card titles; 16px for the "What to include" subhead on email cards.
 - **Body** (400, 17px, line-height 1.75, max 36em, about 70–75 characters): Arrow articles and long reading; 15.5–16px for bios and feature copy.
-- **Lead** (Mono 400, 15px, line-height 1.85, max 680px): the hero lead, set in the gold highlighter.
+- **Lead** (Mono 400, 15px, line-height 1.85, full content width): the hero lead, set in the gold highlighter. Leads are one sentence, so the wide measure stays short.
 - **Body Mono** (Mono 400, 13–14px, line-height 1.6–1.7): card bodies, page prose, CTA and form copy, table rows, nav links, buttons.
 - **Label** (Mono 400, 12px, tracking 0.1–0.14em, uppercase): card tags and secure-contact group subheads. Card meta is 12px without tracking; nothing on the site is set below 12px. Form labels sit above their field in sentence case (12.5px, ink-muted), with "(optional)" in ink-dim.
 - **Wordmark** (Mono 600, 21px, tracking 0.01em): `cupids-lab`, lowercase with a hyphen, beside the mark.
@@ -265,7 +260,7 @@ Flat by default. There are no box-shadows today: depth comes from stepped near-b
 
 ## Shapes
 
-Gently rounded rectangles throughout, with the radius growing with the size of the container: 2px for redaction boxes and the highlighter, 6px for buttons and the nav toggle, 7px for fields, 8px for chips, 10px for tables, stat strips, and secure lists, 12px for cards, placeholders, and headshots, 14px for form and secure panels, and 20px full pills for filters. Circles appear only for help-desk step numbers. Borders are 1px hairlines; the only heavier strokes are the 2px gold left rule on bullets and key secure rows and the 3px gold rule on blockquotes. Placeholders use a 135° diagonal hatch of panel and panel-raised stripes (12px). The folder silhouette from the mark is the recurring shape in the artwork; it is not used as a UI container.
+Gently rounded rectangles throughout, with the radius growing with the size of the container: 2px for redaction boxes and the highlighter, 6px for buttons and the nav toggle, 7px for fields, 8px for chips, 10px for tables and secure lists, 12px for cards, placeholders, and headshots, 14px for form and secure panels, and 20px full pills for filters. Borders are 1px hairlines; the only heavier strokes are the 2px gold left rule on bullets and key secure rows and the 3px gold rule on blockquotes. Placeholders use a 135° diagonal hatch of panel and panel-raised stripes (12px). The folder silhouette from the mark is the recurring shape in the artwork; it is not used as a UI container.
 
 ## Components
 
@@ -295,7 +290,7 @@ Utilitarian and nearly invisible: the controls are flat, ruled, and quiet so the
 - **Error / Success:** a field turns its border red only after the visitor has interacted with it (`:user-invalid`). The one remaining form (Arrow subscribe) is an email handoff, so its success line never claims the message was sent: it says the email app should open, gives the address, and offers a ghost "Copy address" button.
 
 ### Email Request
-On Get Involved, requests are email, not forms: a panel (form-card) with a Public Sans h2, a mono lead, the address in gold mono with a ghost "Copy address" button, a gold "Start an email →" button that opens a pre-filled subject and outline, and a mono "What to include" checklist with bold lead-ins. A caution line in ink-dim points sensitive material to the secure channels.
+Requests are email, not forms. Each Get Involved child page ends with this card under its article, matching the article column; Get Involved itself ends with a general one. A panel (form-card) with a Public Sans h2, an optional mono lead, the address in gold mono with a ghost "Copy address" button, and a mono "What to include" checklist with bold lead-ins. A caution line in ink-dim points sensitive material to the secure channels on Policies.
 
 ### Navigation
 - **Style:** sticky, translucent night bar with a hairline bottom border; mark plus `cupids-lab` wordmark on the left; lowercase path links in 13px mono on the right, then the gold "Get Involved" button.
@@ -318,7 +313,7 @@ The "What's disappearing" ledger on About sets dataset names in 18px mono with r
 Roster members other than the director: a half-width card with a 112px square headshot (12px radius, hairline border; 80px under 640px) beside the Public Sans name, a mono role line in ink-dim, and a one-sentence mono `blurb` about what the person does with the lab. Without a photo, the folder-with-arrow mark sits in the same square, never a hatched placeholder.
 
 ### Secure Contact Panel
-A 14px panel holding ruled lists of channel rows (label, value, note) in mono; rows for key channels carry a 2px gold left rule. It always sits visually apart from the help-desk email block.
+A 14px panel holding ruled lists of channel rows (label, value, note) in mono; rows for key channels carry a 2px gold left rule. It lives on the Policies page, apart from the ordinary email cards.
 
 ## Do's and Don'ts
 

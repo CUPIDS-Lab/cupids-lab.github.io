@@ -1,45 +1,13 @@
-# Email requests on Get Involved, rendered by components/email_request.html.
-# There are no forms here: each block shows the lab's address (`form_email` in
-# _config.yml), a "Start an email" link that opens the visitor's mail app with
-# the subject and an outline (`template`) filled in, and a checklist of what to
-# include. Edit the copy here, not in HTML.
-helpdesk:
-  heading: "Email the help desk"
-  lead: "Write to us directly. A good first email helps us match you with the right team quickly."
-  subject: "Help desk request: "
-  button: "Start an email"
-  include_heading: "What to include"
+# The general email card at the bottom of Get Involved, rendered by
+# components/email_request.html. Each child page (help scenarios, researcher
+# roles, partners, funders) carries its own `request:` block in front matter
+# with a checklist specific to that ask. There are no forms: every card shows
+# `email` from _config.yml. Edit the copy here, not in HTML.
+general:
+  heading: "Email us"
+  lead: "Not sure where your question fits? Write to us and we'll point you to the right person."
   include:
-    - "**Who you are:** your name, organization, and role (journalist, lawyer, nonprofit, or researcher)."
-    - "**The project:** what you're working on and the question you're trying to answer."
-    - "**The data:** what you have or need (files, links, agencies, time span) and roughly how much."
-    - "**The help:** for example, getting data out of PDFs, recovering removed data, combining sources, checking an analysis, a chart, or sorting many records."
-    - "**Timing:** your deadline or planned publication date."
-  caution: "Don't put confidential material or source identities in this email; use the secure channels above."
-  template: |
-    Name and organization:
-    Role:
-    What I'm working on:
-    The data I have or need:
-    The help I'm looking for:
-    Deadline:
-
-interest:
-  heading: "Join or support the lab"
-  lead: "Students, researchers, partner organizations, and funders: email us and we'll point you to the right door."
-  subject: "Joining CUPIDS: "
-  button: "Start an email"
-  include_heading: "What to include"
-  include:
-    - "**Who you are:** your name and your program and year, or your organization."
-    - "**How you'd like to be involved:** undergraduate, graduate, or visiting researcher; partner organization; or funder."
-    - "**Your skills and interests:** the kinds of data, methods, or beats you want to work on."
-    - "**Availability:** when you could start and roughly how much time you have."
-    - "**A link (optional):** a CV, portfolio, LinkedIn, or GitHub profile."
-  template: |
-    Name:
-    Program and year, or organization:
-    How I'd like to be involved:
-    Skills and interests:
-    Availability:
-    Link (optional):
+    - "**Who you are:** your name, your organization or program, and how to reach you."
+    - "**What it's about:** help with data, joining the lab, our tools, or supporting the work."
+    - "**The details that matter:** links, files, deadlines, or anything else we need to answer you well."
+  caution: "Don't email confidential material or source identities; use our [secure channels](/policies/#secure-contact)."

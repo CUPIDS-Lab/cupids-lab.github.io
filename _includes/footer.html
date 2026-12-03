@@ -17,12 +17,14 @@
     </nav>
     <div class="footer__col">
       <a href="{{ site.github_url }}" rel="noopener">github.com/{{ site.github_org }}</a>
+      {%- if site.bluesky.url %}
+      <a href="{{ site.bluesky.url }}" rel="noopener">Bluesky {{ site.bluesky.handle }}</a>
+      {%- endif %}
       <a href="mailto:{{ site.email }}">{{ site.email }}</a>
       <span>{{ site.location }}</span>
     </div>
   </div>
   <div class="footer__bar">
     <span>&copy; {{ 'now' | date: "%Y" }} CUPIDS Lab &middot; University of Colorado Boulder</span>
-    <span>Matchmaking data &amp; democracy — made with <img class="mark-accent spark" src="{{ '/assets/brand/mark.svg' | relative_url }}" alt="" role="button" tabindex="0" aria-label="folder with arrow"> in Boulder</span>
   </div>
 </footer>

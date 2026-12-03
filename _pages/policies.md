@@ -20,7 +20,7 @@ This website is deliberately minimal and auditable:
 - **No third-party requests on page load.** Fonts are self-hosted and all JavaScript is first-party, so simply visiting the site doesn't call out to Google Fonts, CDNs, analytics, or other third parties that would see your IP address. (Even requests don't: you email us from your own account, as described below.)
 - **Open source.** The full source is public at [github.com/CUPIDS-Lab](https://github.com/CUPIDS-Lab), so anyone can verify these claims.
 - **Encrypted transport.** Served over HTTPS.
-- **We take requests by email, and email is not a secure channel.** The help desk and the join-the-lab page simply give our address, and the newsletter signup only opens your own email app with the request filled in. Nothing goes through a third-party form service; your message is an ordinary, unencrypted email from your provider to our university inbox. That's fine for routine, non-sensitive requests and explicitly **not** for confidential sources, privileged material, or anything you need kept off institutional servers. For those, use **Secure contact** on the [Get Involved](/get-involved/) page.
+- **We take requests by email, and email is not a secure channel.** Get Involved simply gives our address, with a list of what to include, and the newsletter signup only opens your own email app with the request filled in. Nothing goes through a third-party form service; your message is an ordinary, unencrypted email from your provider to our university inbox. That's fine for routine, non-sensitive requests and explicitly **not** for confidential sources, privileged material, or anything you need kept off institutional servers. For those, use the [secure channels](#secure-contact) below.
 
 ## Built with AI — and accountable for it
 
@@ -47,6 +47,10 @@ The goal is simple: people who help us hold power to account should not have the
 - **We don't unmask sources.** We will not voluntarily disclose the identity of a source or the existence of a confidential contact, and we will resist improper or overbroad demands to the fullest extent we are able.
 - **Retention.** Sensitive materials are stored encrypted, access is limited to the people doing the work, and we delete what we no longer need.
 
+## Secure contact
+
+{% include components/secure_contact.html %}
+
 ## What we can — and can't — promise
 
 We're a public interest research lab, not a law firm, and this infrastructure is actively being built out. We'd rather be honest about the limits:
@@ -66,6 +70,6 @@ Preserving and analyzing public records increasingly means using AI — to read 
 
 ## Responsible disclosure
 
-Found a security problem with this site or our infrastructure? Please tell us privately first via a secure channel on the [Get Involved](/get-involved/) page, and give us a reasonable window to fix it before disclosing publicly. We're grateful for the help.
+Found a security problem with this site or our infrastructure? Please tell us privately first via one of our [secure channels](#secure-contact), and give us a reasonable window to fix it before disclosing publicly. We're grateful for the help.
 
 *This is an initial draft policy and will evolve as the lab's infrastructure matures. Last reviewed: 2026-06.*

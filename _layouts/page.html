@@ -124,17 +124,10 @@ layout: default
       <div>{% include forms/subscribe.html %}</div>
     </div>
 
-  {%- when 'secure' -%}
-    {% include components/secure_contact.html data=s.data %}
-
-  {%- when 'helpdesk' -%}
-    <div class="split split--desk">
-      <div>{% include components/steps.html steps=site.data.helpdesk_steps %}</div>
-      <div>{% include components/email_request.html request=site.data.requests.helpdesk %}</div>
-    </div>
-
-  {%- when 'interest' -%}
-    <div class="interest">{% include components/email_request.html request=site.data.requests.interest %}</div>
+  {%- when 'request' -%}
+    {%- assign rq = s.request -%}
+    {%- if s.data %}{% assign rq = s.data | site_data %}{% endif -%}
+    <div class="request-wrap">{% include components/email_request.html request=rq %}</div>
 
   {%- endcase -%}
   </div>

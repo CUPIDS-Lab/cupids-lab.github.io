@@ -7,7 +7,10 @@
   {% seo %}
 
   {%- comment -%} Preload the two primary font weights to avoid FOUT. {%- endcomment -%}
-  <link rel="preload" href="{{ '/assets/fonts/public-sans-400.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  {%- comment -%} Preload only what every page draws first: the hero headline
+    (Public Sans 900) and the nav + hero lead (Plex Mono 400). @font-face has
+    no local() source, so these files are always the ones used. {%- endcomment %}
+  <link rel="preload" href="{{ '/assets/fonts/public-sans-900.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ '/assets/fonts/ibm-plex-mono-400.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
