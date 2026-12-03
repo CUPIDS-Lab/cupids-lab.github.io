@@ -4,7 +4,7 @@ layout: default
 {%- comment -%}
   Generic page: hero + a list of `sections` (front matter), each dispatched to
   a component. A section's data can be inline (`items`/`rows`/`person`) or
-  pulled from _data via `data:` (dotted path, e.g. "people.advisors"). When a
+  pulled from _data via `data:` (dotted path, e.g. "requests.general"). When a
   data-backed list is empty and `placeholder: true`, a placeholder renders.
   The page's Markdown body (if any) becomes the hero lead.
 {%- endcomment -%}
@@ -62,13 +62,13 @@ layout: default
 
   {%- when 'roster' -%}
     {%- comment -%} People roster: the director block (the collection's director
-      doc) followed by one card grid per group in _data/people.yml, in each
+      doc) followed by one card grid per group in _data/people_groups.yml, in each
       group's `order`. Add a group there and tag a person's `category:` to
       extend the page — no edit needed here. {%- endcomment -%}
     {%- assign director_doc = site.people | where: "category", "director" | first -%}
     {%- if director_doc %}{% include components/director.html person=director_doc %}{% endif -%}
     {%- assign roster_cards = "people" | collection_cards -%}
-    {%- assign groups = site.data.people.groups | sort: "order" -%}
+    {%- assign groups = site.data.people_groups.groups | sort: "order" -%}
     {%- for g in groups -%}
       {%- if g.key == "director" %}{% continue %}{% endif -%}
       {%- assign members = roster_cards | where: "category", g.key -%}
@@ -124,7 +124,7 @@ layout: default
         <h2>Get the Arrow in your inbox</h2>
         <p>A regular newsletter from our team. No spam, just the work.</p>
       </div>
-      <div>{% include forms/subscribe.html %}</div>
+      <div>{% include components/subscribe.html %}</div>
     </div>
 
   {%- when 'request' -%}

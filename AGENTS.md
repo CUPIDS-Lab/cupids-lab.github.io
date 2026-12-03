@@ -19,45 +19,50 @@ The website for **CUPIDS Lab** (University of Colorado Public Interest Data Scie
 ## Layout of the repo
 
 ```
-_pages/                Site pages (Markdown), each with an explicit `permalink`
-                       (URLs are decoupled from file paths). Grouped into
-                       subdirectories that mirror the URL tree — `get-involved/`
-                       (+ `help/`) and `resources/`, each with an `index.md`
-                       landing; standalone pages (home, about, projects, people,
-                       arrow, policies) sit at the top level. Rendered via
-                       `home`, `page`, or `detail` layouts.
-_arrow/                Arrow collection — one Markdown file per issue.
-_projects/ _people/ _resources/ _partners/
+content/               All site content. Jekyll's `collections_dir`, so each
+                       collection keeps the underscore Jekyll requires inside it.
+  _pages/              Site pages (Markdown), each with an explicit `permalink`
+                       (URLs are decoupled from file paths). A section with child
+                       pages is a folder with an `index.md` landing
+                       (`get-involved/`, + `help/`); a single-page section is a
+                       flat file (home, about, projects, people, resources,
+                       arrow, policies). Rendered via `home`, `page`, or
+                       `detail` layouts.
+  _arrow/              Arrow collection — one Markdown file per issue.
+  _projects/ _people/ _resources/ _partners/
                        Collections — one file per item; each gets a child page
                        and is listed (as a card) on its parent page. `_people`
                        is the single source of truth for everyone (partitioned
                        by `category`); `_partners` holds organizations,
                        cross-referenced by slug from projects and the People page.
 _data/*.yml            Reference data & controlled vocabularies: people group
-                       taxonomy (`people.yml`), Arrow issue kinds (`arrow.yml`),
-                       datasets (archive), pillars, focus areas, nav, contact,
-                       brand, requests (email cards).
-_layouts/              default · home · page (section dispatcher) · dispatch ·
+                       taxonomy (`people_groups.yml`), Arrow issue kinds
+                       (`arrow_kinds.yml`), datasets (archive), pillars, focus
+                       areas, nav, contact, brand, requests (email cards), style.
+_layouts/              default · home · page (section dispatcher) · arrow ·
                        detail (collection item)
 _includes/components/  card, card_grid, placeholder_grid, placeholder_panel,
-                       chips, cta, director, archive_table, hero,
-                       email_request, secure_contact, person_card
-_includes/forms/       subscribe (+ handoff_done confirmation)
+                       chips, cta, director, archive_table, hero, index_list,
+                       email_request, secure_contact, person_card, faq, moment,
+                       subscribe (+ handoff_done confirmation)
 _plugins/cupids.rb     Custom Liquid filters (run because we build via Actions)
-assets/                self-hosted fonts, css/style.css, js/cupids.js
+assets/                self-hosted fonts, css/style.css, js/cupids.js, img/,
+                       brand/ (generated; seed/ holds the source artwork)
+docs/                  PRODUCT.md and DESIGN.md (Impeccable's records; not built)
+script/                brand generator, PNG rasterizer, style lint (not built)
 vendor/impeccable/     Impeccable design skill (git submodule; dev tooling only)
 .claude/skills/        Agent skills — `impeccable` is a symlink into the submodule
 ```
 
-Loose files in the repo root are intentionally minimal: `README.md`, `LICENSE`, `AGENTS.md`, `PRODUCT.md` and `DESIGN.md` (Impeccable's product record and visual-system record; excluded from the build), `robots.txt`, plus Jekyll infra (`_config.yml`, `Gemfile`, `Gemfile.lock`) which **must** stay at the root.
+The repo root holds only build machinery: underscore folders are Jekyll's own (`_config.yml`, `_data`, `_includes`, `_layouts`, `_plugins`), and content sits under `content/`. Loose files are intentionally minimal: `README.md`, `LICENSE`, `AGENTS.md` (where GitHub and agents look for them), `robots.txt` (served from the site root), plus Jekyll infra (`_config.yml`, `Gemfile`, `Gemfile.lock`) which **must** stay at the root.
 
 ## Design tooling: Impeccable
 
 [Impeccable](https://impeccable.style) (design critique, audit, polish) is vendored as a git submodule at `vendor/impeccable`, and its Claude Code skill is linked into `.claude/skills/impeccable` with a relative symlink — the same layout `npx impeccable link --source=vendor/impeccable --providers=claude` produces. Only the skill is linked; Impeccable's design hooks are not installed. It is development tooling, never part of the site: `vendor` is excluded from the Jekyll build and the CI checkout doesn't fetch submodules.
 
 - **Clone/setup:** run `git submodule update --init --recursive`, or the symlink dangles and `/impeccable` won't load. Start a new agent session after initializing — skills are read at session start.
-- **Use:** `PRODUCT.md` is the product record (users, purpose, constraints, evidence, principles) written by `/impeccable init` — read it before design work and update it when product facts change; `/impeccable document` records the design system in `DESIGN.md`. Then `/impeccable critique|audit|polish <page>`. Whatever it proposes must still obey the golden rules above (no external requests, content as data, existing tokens and components).
-- **Design record:** `DESIGN.md` (plus its sidecar `.impeccable/design.json`) documents the visual system for agents — North Star "The Declassified Terminal", token roles, components, and do's and don'ts. Its tokens *mirror* `assets/css/style.css` and `_data/brand.yml`, which stay the source of truth: change a value there first, then re-run `/impeccable document` to refresh the record. Never edit a token only in `DESIGN.md`.
+- **Use:** `docs/PRODUCT.md` is the product record (users, purpose, constraints, evidence, principles) written by `/impeccable init` — read it before design work and update it when product facts change; `/impeccable document` records the design system in `docs/DESIGN.md` (Impeccable looks in `docs/` on its own). Then `/impeccable critique|audit|polish <page>`. Whatever it proposes must still obey the golden rules above (no external requests, content as data, existing tokens and components).
+- **Design record:** `docs/DESIGN.md` (plus its sidecar `.impeccable/design.json`) documents the visual system for agents — North Star "The Declassified Terminal", token roles, components, and do's and don'ts. Its tokens *mirror* `assets/css/style.css` and `_data/brand.yml`, which stay the source of truth: change a value there first, then re-run `/impeccable document` to refresh the record. Never edit a token only in `DESIGN.md`.
 - **Update:** `git submodule update --remote vendor/impeccable`, check that `.claude/skills/impeccable` still resolves, and commit the new submodule pointer.
 
 ## Brand identity
@@ -80,7 +85,7 @@ The brand is a dark, data-forward identity built on the **"folder with arrow"** 
 | white | `#e8e6e0` |
 | pink | `#f06fa0` |
 
-The mark is the **folder-with-arrow** artwork — the cleaned seed at `assets/brand/parent-elements/folder-arrow-seed.svg` (a magenta-pink open file folder with a CU-gold arrow through it), embedded as-is. It's emitted as `favicon.svg`, `avatar.svg`, and a transparent **`mark.svg`** rendered inline across the site chrome (header, footer, heading accents `.mark-accent`). Edit the seed to change the artwork. Core UI colors mirror the CSS tokens in `assets/css/style.css`.
+The mark is the **folder-with-arrow** artwork — the cleaned seed at `assets/brand/seed/folder-arrow-seed.svg` (a magenta-pink open file folder with a CU-gold arrow through it), embedded as-is. It's emitted as `favicon.svg`, `avatar.svg`, and a transparent **`mark.svg`** rendered inline across the site chrome (header, footer, heading accents `.mark-accent`). Edit the seed to change the artwork. Core UI colors mirror the CSS tokens in `assets/css/style.css`.
 
 **Generation harness:** `script/generate-brand.rb` digests `_data/brand.yml` and emits deterministic SVGs into `assets/brand/`:
 
@@ -126,14 +131,14 @@ Items in `_projects`, `_people`, `_resources` (and `_arrow`) are individual Mark
 - `summary` — one-line description (used as the card body + hero lead)
 - `order` — **pin rank** (integer, ascending); reserve it for the few items that must lead (e.g. the director). Unpinned items fall back to alphabetical, so a large roster needs no manual numbering.
 - `sort_name` — alphabetical sort key when unpinned (e.g. a surname, `Keegan`); defaults to `title`
-- `category` — **machine-friendly group tag**; for `_people` it must be a group key in `_data/people.yml` (`director`, `faculty`, `student`, `advisor`, `alumni`). Drives grouping/filtering.
+- `category` — **machine-friendly group tag**; for `_people` it must be a group key in `_data/people_groups.yml` (`director`, `faculty`, `student`, `advisor`, `alumni`). Drives grouping/filtering.
 - `status` — people lifecycle (`active`, `alumni`, `emeritus`); a transition (student → alumni) is a one-field edit, not a moved file
-- tags are never typed by hand: a project or resource card's tag (label + folder-hue color) is derived from its `category` via the fixed list in `_data/tags.yml`; Arrow issues use `kind` from `_data/arrow.yml`. Pages have no eyebrow or kicker labels above headings (see DESIGN.md).
+- tags are never typed by hand: a project or resource card's tag (label + folder-hue color) is derived from its `category` via the fixed list in `_data/tags.yml`; Arrow issues use `kind` from `_data/arrow_kinds.yml`. Pages have no eyebrow or kicker labels above headings (see DESIGN.md).
 - `blurb` — people only: one sentence on what the person does with the lab, shown on their roster card beside their `photo`
 - `featured: true` — flagship item; rendered by the parent's bespoke block (featured card / director) and **omitted** from the grid
 - `published: false` — keep as an unpublished draft/template
 
-`collection_cards` (in `_plugins/cupids.rb`) sorts by `[order, sort_name || title]` and exposes `order`, `category`, `status` on each card. The `collection` section accepts an optional `category:` to filter the grid to one category. The **People page** (`roster` section) renders one card grid per group by iterating `_data/people.yml` — to add a group, add a vocabulary entry there and tag a person's `category`; no template change.
+`collection_cards` (in `_plugins/cupids.rb`) sorts by `[order, sort_name || title]` and exposes `order`, `category`, `status` on each card. The `collection` section accepts an optional `category:` to filter the grid to one category. The **People page** (`roster` section) renders one card grid per group by iterating `_data/people_groups.yml` — to add a group, add a vocabulary entry there and tag a person's `category`; no template change.
 
 ## Custom Liquid filters (`_plugins/cupids.rb`)
 
@@ -145,9 +150,9 @@ Items in `_projects`, `_people`, `_resources` (and `_arrow`) are individual Mark
 
 ## Adding content (no template changes needed)
 
-- **Arrow issue:** add `_arrow/<date>-<slug>.md` (set `published: true`). Set `kind:` to a key from the controlled vocabulary in `_data/arrow.yml` (+ optional `issue:` number) — the tag (`ISSUE 01 · ANNOUNCEMENT`) and its accent are composed from there, not hand-written. List `authors:` as `_people` **slugs** so the byline links them (an unknown slug fails the build); mention people in the body with `{% person <slug> %}`. Reading time is estimated from the body length automatically (no field).
-- **Project / person / resource:** add a file to the matching collection with `title`, `summary`, `category` (+ for people `sort_name`, `status`, `photo`, and a one-sentence `blurb`). It gets a child page and a linked card on the parent automatically. For `_people`, `category` must be a group in `_data/people.yml`; a person's contact (`email`, `github`, `link`/`link_label`) renders from front matter on their profile page.
-- **Partner (organization):** add `_partners/<slug>.md` with `title`, `summary`, and optional `link`/`link_label`. It gets a `/partners/<slug>/` page and a card on the People page; link that URL from a project to cross-reference it.
+- **Arrow issue:** add `content/_arrow/<date>-<slug>.md` (set `published: true`). Set `kind:` to a key from the controlled vocabulary in `_data/arrow_kinds.yml` (+ optional `issue:` number) — the tag (`ISSUE 01 · ANNOUNCEMENT`) and its accent are composed from there, not hand-written. List `authors:` as `_people` **slugs** so the byline links them (an unknown slug fails the build); mention people in the body with `{% person <slug> %}`. Reading time is estimated from the body length automatically (no field).
+- **Project / person / resource:** add a file to the matching collection with `title`, `summary`, `category` (+ for people `sort_name`, `status`, `photo`, and a one-sentence `blurb`). It gets a child page and a linked card on the parent automatically. For `_people`, `category` must be a group in `_data/people_groups.yml`; a person's contact (`email`, `github`, `link`/`link_label`) renders from front matter on their profile page.
+- **Partner (organization):** add `content/_partners/<slug>.md` with `title`, `summary`, and optional `link`/`link_label`. It gets a `/partners/<slug>/` page and a card on the People page; link that URL from a project to cross-reference it.
 - **Datasets (archive table):** add rows under `datasets:` in `_data/archive.yml` — the placeholder panel becomes a table.
 - **Requests and forms:** there is no form service and no request form. Each Get Involved child page (the help scenarios, researcher roles, partners, funders) sets a `request:` block in front matter (`heading`, `include` checklist, optional `caution`); the `detail` layout renders it as `components/email_request.html`: the `email` address from `_config.yml` with a copy button and a "What to include" list. Help-scenario pages also carry a "What an engagement looks like" numbered list in their body (tailored steps, no promised timelines). Get Involved ends with a general card from `_data/requests.yml`. The secure channels live on Policies (`#secure-contact`, data in `_data/contact.yml`). The only form left, the Arrow subscribe, is an email handoff (`wireForm` in `cupids.js`).
 

@@ -13,7 +13,7 @@ prompt: 'A brand and graphic identity for an academic public interest data lab. 
 
 # The central motif is the "folder with arrow" — CUPID's golden arrow piercing
 # open a file folder (see `mark:` + the seed at
-# assets/brand/parent-elements/folder-arrow-seed.svg). The decorative art draws
+# assets/brand/seed/folder-arrow-seed.svg). The decorative art draws
 # from a palette of color folders — the same hues used as CSS accents.
 motif:
   primary: "folder-with-arrow"   # the data, in folders, pierced + opened by the arrow
@@ -47,7 +47,7 @@ fonts:
   mono: "IBM Plex Mono"
 
 # The logo mark: a CU-gold arrow piercing a magenta-pink open file folder. The
-# artwork is the cleaned seed at assets/brand/parent-elements/folder-arrow-seed.svg,
+# artwork is the cleaned seed at assets/brand/seed/folder-arrow-seed.svg,
 # embedded as-is by script/generate-brand.rb — edit the seed to change it. Colors
 # are recorded here for reference only (they live in the seed):
 mark:

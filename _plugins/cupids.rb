@@ -62,7 +62,7 @@ module CupidsFilters
     end
   end
 
-  # Resolve a dotted path into site.data, e.g. "people.advisors".
+  # Resolve a dotted path into site.data, e.g. "requests.general".
   # Returns nil if any segment is missing.
   def site_data(path)
     site = @context.registers[:site]
@@ -102,7 +102,7 @@ module CupidsFilters
   end
 
   # Composed display tag for an Arrow doc, from the controlled vocabulary in
-  # _data/arrow.yml: "ISSUE 01 · ANNOUNCEMENT" (or just the label when no
+  # _data/arrow_kinds.yml: "ISSUE 01 · ANNOUNCEMENT" (or just the label when no
   # `issue:` is set). An explicit `tag:` in front matter overrides composition.
   def arrow_tag(doc)
     explicit = doc["tag"].to_s
@@ -201,16 +201,16 @@ module CupidsFilters
 
   private
 
-  # A vocabulary entry ({label, accent}) for a kind key, from _data/arrow.yml.
+  # A vocabulary entry ({label, accent}) for a kind key, from _data/arrow_kinds.yml.
   # Returns {} for a blank kind; warns once for an unknown (off-vocabulary) one.
   def arrow_kind(key)
     key = key.to_s
     return {} if key.empty?
-    vocab = site_data("arrow.kinds") || {}
+    vocab = site_data("arrow_kinds.kinds") || {}
     return vocab[key] if vocab.key?(key)
     @warned_kinds ||= {}
     unless @warned_kinds[key]
-      Jekyll.logger.warn "Arrow:", "unknown kind '#{key}' (not in _data/arrow.yml)"
+      Jekyll.logger.warn "Arrow:", "unknown kind '#{key}' (not in _data/arrow_kinds.yml)"
       @warned_kinds[key] = true
     end
     {}
@@ -314,7 +314,7 @@ Liquid::Template.register_tag("person", PersonTag)
 #      checked across all collections' published docs before rendering, so a
 #      typo or a deleted person fails CI rather than shipping. (Inline
 #      {% person %} references are enforced at render time, the same way.)
-#   2. Every _people `category` should be a group declared in _data/people.yml;
+#   2. Every _people `category` should be a group declared in _data/people_groups.yml;
 #      an off-vocabulary category still renders but logs a warning (mirrors the
 #      Arrow `kinds:` vocabulary).
 Jekyll::Hooks.register :site, :post_read do |site|
@@ -335,10 +335,10 @@ Jekyll::Hooks.register :site, :post_read do |site|
     doc.data["author"] = names.size == 1 ? names.first : names[0..-2].join(", ") + " and " + names.last
   end
 
-  groups = (site.data.dig("people", "groups") || []).map { |g| g["key"] }
+  groups = (site.data.dig("people_groups", "groups") || []).map { |g| g["key"] }
   CupidsPeople.docs(site).each do |doc|
     cat = doc.data["category"].to_s
     next if cat.empty? || groups.include?(cat)
-    Jekyll.logger.warn "People:", "unknown category '#{cat}' in #{doc.relative_path} (add it to _data/people.yml)"
+    Jekyll.logger.warn "People:", "unknown category '#{cat}' in #{doc.relative_path} (add it to _data/people_groups.yml)"
   end
 end

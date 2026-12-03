@@ -52,9 +52,11 @@ plugins:
 
 # Collections — one Markdown file per item; each gets its own child page
 # under the parent section.
+# All content collections live under content/ (content/_pages, content/_arrow,
+# ...), so the repo root holds only build machinery.
+collections_dir: content
 collections:
-  # Top-level pages live in _pages to keep the repo root tidy; each sets its
-  # own `permalink` so URLs are unchanged.
+  # Site pages; each sets its own `permalink`, so URLs don't follow file paths.
   pages:
     output: true
   arrow:
@@ -91,8 +93,7 @@ exclude:
   - README.md
   - LICENSE
   - AGENTS.md
-  - PRODUCT.md
-  - DESIGN.md
+  - docs
   - vendor
   - .github
   - script
