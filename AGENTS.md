@@ -9,12 +9,12 @@ The website for **CUPIDS Lab** (University of Colorado Public Interest Data Scie
 ## Golden rules
 
 1. **No external requests.** Everything is same-origin: fonts are self-hosted in `assets/fonts/` (`@font-face`), and JS is hand-written in `assets/js/cupids.js`. Do **not** add Google Fonts, CDNs, analytics, or third-party scripts/libraries.
-2. **Content is data, not markup.** Author content in Markdown + YAML; keep presentation in `_layouts`, `_includes/components`, and the Liquid filters in `_plugins/`. Don't hand-write page HTML.
+2. **Content is data, not markup.** Author content in Markdown + YAML; keep presentation in `_layouts`, `_includes/components`, and the Liquid filters in `tools/plugins/`. Don't hand-write page HTML.
 3. **Reuse the components and filters** rather than duplicating markup/inline styles. Match the existing dark theme tokens (CSS vars in `assets/css/style.css`).
 4. **Don't repeat content.** Shared values have one home: site identity (title, tagline, description, mission, location) in `_config.yml`; per-item content in `_data/*.yml` or the collections. Pages and layouts *retrieve* these — never hard-code a copy that can drift. **People are single-source in `_people`** (one file per person — name, role, photo, links, bio); the director block, cards, and bylines are all projections of it, and other content references a person by **slug** (see `{% person %}` below), never by re-typing their name.
 5. **One line per paragraph.** Write each paragraph on a single line (no hard wraps); blank lines separate paragraphs. Only break a line where HTML rendering needs it — e.g. an explicit `<br>`, or a `white-space: pre-line` block like the director bio.
 6. **Keep CI green.** Build + link-check before pushing (see below).
-7. **House style is linted.** Write "public interest" as two words, never hyphenated, even as a modifier ("public interest data science", "a public interest lab"). Rules live in `_data/style.yml` and `ruby script/lint-style.rb` enforces them on the sources and on the built site; CI and the deploy both fail on a violation. To add a rule, add an entry there; fix the text, never the rule.
+7. **House style is linted.** Write "public interest" as two words, never hyphenated, even as a modifier ("public interest data science", "a public interest lab"). Rules live in `_data/style.yml` and `ruby tools/lint-style.rb` enforces them on the sources and on the built site; CI and the deploy both fail on a violation. To add a rule, add an entry there; fix the text, never the rule.
 
 ## Layout of the repo
 
@@ -45,16 +45,18 @@ _includes/components/  card, card_grid, placeholder_grid, placeholder_panel,
                        chips, cta, director, archive_table, hero, index_list,
                        email_request, secure_contact, person_card, faq, moment,
                        subscribe (+ handoff_done confirmation)
-_plugins/cupids.rb     Custom Liquid filters (run because we build via Actions)
+tools/                 Not built. `plugins/cupids.rb` (Jekyll's `plugins_dir`: custom
+                       Liquid filters, run because we build via Actions), the
+                       brand generator, PNG rasterizer, style lint, and the npm
+                       files for the rasterizer.
 assets/                self-hosted fonts, css/style.css, js/cupids.js, img/,
                        brand/ (generated; seed/ holds the source artwork)
 docs/                  PRODUCT.md and DESIGN.md (Impeccable's records; not built)
-script/                brand generator, PNG rasterizer, style lint (not built)
 vendor/impeccable/     Impeccable design skill (git submodule; dev tooling only)
 .claude/skills/        Agent skills — `impeccable` is a symlink into the submodule
 ```
 
-The repo root holds only build machinery: underscore folders are Jekyll's own (`_config.yml`, `_data`, `_includes`, `_layouts`, `_plugins`), and content sits under `content/`. Loose files are intentionally minimal: `README.md`, `LICENSE`, `AGENTS.md` (where GitHub and agents look for them), `robots.txt` (served from the site root), plus Jekyll infra (`_config.yml`, `Gemfile`, `Gemfile.lock`) which **must** stay at the root.
+The repo root holds only build machinery: underscore folders are Jekyll's own (`_config.yml`, `_data`, `_includes`, `_layouts`), content sits under `content/`, and code that isn't a template (plugins, scripts, npm) sits under `tools/`. Loose files are intentionally minimal: `README.md`, `LICENSE`, `AGENTS.md` (where GitHub and agents look for them), `robots.txt` (served from the site root), plus Jekyll infra (`_config.yml`, `Gemfile`, `Gemfile.lock`) which **must** stay at the root.
 
 ## Design tooling: Impeccable
 
@@ -87,12 +89,12 @@ The brand is a dark, data-forward identity built on the **"folder with arrow"** 
 
 The mark is the **folder-with-arrow** artwork — the cleaned seed at `assets/brand/seed/folder-arrow-seed.svg` (a magenta-pink open file folder with a CU-gold arrow through it), embedded as-is. It's emitted as `favicon.svg`, `avatar.svg`, and a transparent **`mark.svg`** rendered inline across the site chrome (header, footer, heading accents `.mark-accent`). Edit the seed to change the artwork. Core UI colors mirror the CSS tokens in `assets/css/style.css`.
 
-**Generation harness:** `script/generate-brand.rb` digests `_data/brand.yml` and emits deterministic SVGs into `assets/brand/`:
+**Generation harness:** `tools/generate-brand.rb` digests `_data/brand.yml` and emits deterministic SVGs into `assets/brand/`:
 
 ```bash
-ruby script/generate-brand.rb     # SVGs
-node script/rasterize.mjs          # PNG previews (needs `npm install` first)
-# or both:  npm run brand:all
+ruby tools/generate-brand.rb     # SVGs
+node tools/rasterize.mjs           # PNG previews (needs `npm --prefix tools install` first)
+# or both:  npm --prefix tools run brand:all
 ```
 
 `generate-brand.rb` emits SVGs: `favicon.svg`, **`mark.svg`** (transparent mark for inline chrome), `avatar.svg` (profile lockup: folder-with-arrow + wordmark), **`avatar-circle.svg`** (profile picture for round crops), `og.svg` (1200×630 social card), `banner.svg`, **`banner-network.svg`** (1500×500 header), `pattern.svg` (tiling), `background.svg` (1600×900 "folder map"), and a **`folders/`** collection — one recolored file folder per palette hue (e.g. `folders/green.svg`) for list bullets, scatter art, or icons.
@@ -102,15 +104,15 @@ Two of those are shaped by where they get used, not by the page:
 - **`avatar-circle.svg`** — GitHub, Slack and X mask a profile picture to a circle, which clips the corners of the square `avatar.svg` lockup (wordmark included) and nicks the arrow's point and fletching. This one drops the wordmark and pads the mark so the whole folder-arrow sits inside the circle: `folder_arrow_in_circle` places it by the artwork's *measured* enclosing circle (`ART_CX/ART_CY/ART_R` — a fraction of the seed's frame, measured off the rendered seed; re-measure if the seed art changes), with `MARK_FILL` setting how much of the disc it fills.
 - **`banner-network.svg`** — a still frame of the hero's particle-link network, replayed deterministically in Ruby from the same rules as `cupids.js` (folder count, link distance, prevent-overlap separation, the SI spread) with a seeded RNG, then snapshotted once `NET_INFECTED` of the folders are opened. The `NET_*` constants say where it departs from the hero and why: nothing is layered over a banner, so it undims the network, runs the folders a little larger, and bounces them off an inset margin so none is cropped. Change `NET_SEED` to draw a different network.
 
-`rasterize.mjs` exports PNG previews next to the SVGs via **headless Chrome** and embeds the self-hosted wordmark fonts. All artwork is our own vectors (folders + arrow), so no emoji fonts are needed. `og.png` is wired as the site's `og:image` (`image:` in `_config.yml`). `cupids.js` renders the same color folders on the hero canvas (a `Path2D` folder filled per node) with an SI "spread" where CUPID's gold opens them. Commit regenerated assets; `script/`, `node_modules/`, and `package*.json` are excluded from the Jekyll build.
+`rasterize.mjs` exports PNG previews next to the SVGs via **headless Chrome** and embeds the self-hosted wordmark fonts. All artwork is our own vectors (folders + arrow), so no emoji fonts are needed. `og.png` is wired as the site's `og:image` (`image:` in `_config.yml`). `cupids.js` renders the same color folders on the hero canvas (a `Path2D` folder filled per node) with an SI "spread" where CUPID's gold opens them. Commit regenerated assets; `tools/` (with its `node_modules/`) is excluded from the Jekyll build.
 
 ## Build & test
 
 ```bash
 bundle install
-ruby script/lint-style.rb            # house style (sources)
+ruby tools/lint-style.rb            # house style (sources)
 bundle exec jekyll build
-ruby script/lint-style.rb _site      # house style (built site)
+ruby tools/lint-style.rb _site      # house style (built site)
 LANG=C.UTF-8 bundle exec htmlproofer ./_site \
   --disable-external --allow-hash-href --ignore-empty-alt --no-enforce-https
 ```
@@ -138,15 +140,15 @@ Items in `_projects`, `_people`, `_resources` (and `_arrow`) are individual Mark
 - `featured: true` — flagship item; rendered by the parent's bespoke block (featured card / director) and **omitted** from the grid
 - `published: false` — keep as an unpublished draft/template
 
-`collection_cards` (in `_plugins/cupids.rb`) sorts by `[order, sort_name || title]` and exposes `order`, `category`, `status` on each card. The `collection` section accepts an optional `category:` to filter the grid to one category. The **People page** (`roster` section) renders one card grid per group by iterating `_data/people_groups.yml` — to add a group, add a vocabulary entry there and tag a person's `category`; no template change.
+`collection_cards` (in `tools/plugins/cupids.rb`) sorts by `[order, sort_name || title]` and exposes `order`, `category`, `status` on each card. The `collection` section accepts an optional `category:` to filter the grid to one category. The **People page** (`roster` section) renders one card grid per group by iterating `_data/people_groups.yml` — to add a group, add a vocabulary entry there and tag a person's `category`; no template change.
 
-## Custom Liquid filters (`_plugins/cupids.rb`)
+## Custom Liquid filters (`tools/plugins/cupids.rb`)
 
 `accent_color` · `bullet_color` (both read the accent hexes from `colors:` in `_data/brand.yml`) · `tone_class` · `site_data` (dotted-path data lookup) · `smart_url` · `static_exists` (true when a referenced static asset is present) · `arrow_cards` · `collection_cards` · `people_links` (slug list → linked names) · the `{% person %}` tag.
 
 **Linking people.** Reference a person by their `_people` **slug** (the filename), never by display name — slugs are unique (no ambiguity) and the link text is read from the person's `title` (so a rename can't drift it). Inline in prose: `{% person brian-keegan %}` → a link to their profile. In front matter (`authors:`, `team:`, …): use slug lists, rendered via `people_links` or the byline. **It's enforced:** an unknown slug *fails the build* — a `post_read` hook validates every reference, and the `{% person %}` tag raises at render — while an off-vocabulary `_people` `category` logs a warning.
 
-> These run only because the site is built with `bundle exec jekyll build` in the GitHub Actions workflow — **not** the legacy `github-pages` gem (which runs in safe mode and ignores `_plugins/`). Keep deploying through Actions.
+> These run only because the site is built with `bundle exec jekyll build` in the GitHub Actions workflow — **not** the legacy `github-pages` gem (which runs in safe mode and ignores custom plugins). Keep deploying through Actions.
 
 ## Adding content (no template changes needed)
 

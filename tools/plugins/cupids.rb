@@ -4,7 +4,7 @@
 #
 # These abstract the design system's computed rules out of the templates so
 # the layouts/components stay declarative. They run during `jekyll build`
-# (the site deploys via GitHub Actions, which loads _plugins/).
+# (the site deploys via GitHub Actions, which loads tools/plugins/, the `plugins_dir`).
 module CupidsFilters
   # Fallback accent palette, used only if _data/brand.yml is missing. The live
   # values are read from brand.yml `colors:` (one source of truth, mirrored by

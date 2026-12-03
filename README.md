@@ -28,10 +28,11 @@ _layouts/              default · home · page (section dispatcher) · arrow ·
 _includes/components/  card, card_grid, placeholder_grid/panel, chips, cta,
                        director, archive_table, hero, index_list, email_request,
                        secure_contact, person_card, faq, moment, subscribe
-_plugins/cupids.rb     custom Liquid filters ("converters")
 assets/                self-hosted fonts, CSS, JS, generated brand assets
 docs/                  PRODUCT.md and DESIGN.md (design records, not built)
-script/                brand generator, PNG rasterizer, style lint
+tools/                 not built: plugins/cupids.rb (custom Liquid filters,
+                       Jekyll's plugins_dir), brand generator, PNG rasterizer,
+                       style lint, npm files
 ```
 
 ### Pages are data, not markup
@@ -42,7 +43,7 @@ Section `type`s: `cards`, `collection`, `chips`, `archive`, `director`, `roster`
 
 The **home** page is special: its hero (`tagline` + `hero_lead`) and `mission` come from `_config.yml` (with `description` as the separate SEO description), and its featured block is inherited from the `_projects` doc marked `featured: true` — so none of that is duplicated in `index.md`.
 
-### Liquid filters ("converters") — `_plugins/cupids.rb`
+### Liquid filters ("converters") — `tools/plugins/cupids.rb`
 
 Computed design rules are abstracted into filters so templates stay declarative: `accent_color` (tag → accent), `bullet_color`, `tone_class`, `site_data` (dotted path into `_data`), `smart_url`, `static_exists` (true when a referenced static asset is present), `arrow_cards`, `collection_cards`.
 
@@ -78,8 +79,8 @@ The **projects grid**, **Arrow list**, and **public data archive** render on-bra
 `_data/brand.yml` is the single source of truth for the brand (the "folder with arrow" motif + the color-folder palette). Regenerate the SVG/PNG assets in `assets/brand/` with:
 
 ```bash
-npm install          # once, for the PNG rasterizer (headless Chrome)
-npm run brand:all    # ruby script/generate-brand.rb && node script/rasterize.mjs
+npm --prefix tools install         # once, for the PNG rasterizer (headless Chrome)
+npm --prefix tools run brand:all   # ruby tools/generate-brand.rb && node tools/rasterize.mjs
 ```
 
 See `AGENTS.md` for the full brand spec. We render emoji via open-licensed fonts (Noto Color Emoji for PNGs) and never bundle proprietary artwork.

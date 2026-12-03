@@ -1,4 +1,4 @@
-# Site-wide style rules, enforced by `ruby script/lint-style.rb` (run in CI on
+# Site-wide style rules, enforced by `ruby tools/lint-style.rb` (run in CI on
 # the sources and again on the built site). Each `banned` entry is a
 # case-insensitive regular expression plus the required replacement.
 # Matching text fails the lint; fix the text, never the rule.

@@ -31,13 +31,13 @@ jobs:
           bundler-cache: true   # bundle install + cache gems
 
       - name: Style lint (sources)
-        run: ruby script/lint-style.rb   # house style rules in _data/style.yml
+        run: ruby tools/lint-style.rb   # house style rules in _data/style.yml
 
       - name: Build site
         run: bundle exec jekyll build --trace
 
       - name: Style lint (built site)
-        run: ruby script/lint-style.rb _site
+        run: ruby tools/lint-style.rb _site
 
       - name: Validate HTML & internal links
         run: |

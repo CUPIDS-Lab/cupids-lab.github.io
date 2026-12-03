@@ -3,7 +3,7 @@
 #
 # Ecosystems in this repo:
 #   • bundler        — Jekyll 4 + plugins   (Gemfile, Gemfile.lock)
-#   • npm            — brand-asset tooling   (package.json, package-lock.json)
+#   • npm            — brand-asset tooling   (tools/package.json, tools/package-lock.json)
 #   • github-actions — CI + Pages workflows  (.github/workflows/)
 version: 2
 updates:
@@ -19,7 +19,7 @@ updates:
 
   # --- npm (brand-asset tooling, e.g. puppeteer) ------------------------
   - package-ecosystem: "npm"
-    directory: "/"
+    directory: "/tools"
     schedule:
       interval: "weekly"
     groups:

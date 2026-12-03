@@ -5,7 +5,7 @@
 // where SVGs don't (social cards, slides, chat, READMEs). Open-licensed fonts
 // only — we do not bundle proprietary emoji artwork.
 //
-// Usage:  node script/rasterize.mjs        (needs `npm install` first)
+// Usage:  node tools/rasterize.mjs        (needs `npm --prefix tools install` first)
 import { readFileSync, writeFileSync, readdirSync, existsSync } from "fs";
 import { fileURLToPath } from "url";
 import { dirname, join } from "path";

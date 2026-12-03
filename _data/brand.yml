@@ -1,7 +1,7 @@
 # ============================================================
 #  Brand identity — single source of truth.
 #  Human spec + prompt live in AGENTS.md ("## Brand identity").
-#  Regenerate assets:  ruby script/generate-brand.rb
+#  Regenerate assets:  ruby tools/generate-brand.rb
 # ============================================================
 name: "CUPIDS Lab"
 wordmark: "cupids-lab"
@@ -31,7 +31,7 @@ motif:
 
 # Core colors (mirror of the CSS tokens in assets/css/style.css). The tag and
 # status accents (gold, red, green, amber) are read from here at build time by
-# _plugins/cupids.rb, so changing one updates every accent the filters render.
+# tools/plugins/cupids.rb, so changing one updates every accent the filters render.
 colors:
   bg: "#0e0f12"
   panel: "#16181d"
@@ -48,7 +48,7 @@ fonts:
 
 # The logo mark: a CU-gold arrow piercing a magenta-pink open file folder. The
 # artwork is the cleaned seed at assets/brand/seed/folder-arrow-seed.svg,
-# embedded as-is by script/generate-brand.rb — edit the seed to change it. Colors
+# embedded as-is by tools/generate-brand.rb — edit the seed to change it. Colors
 # are recorded here for reference only (they live in the seed):
 mark:
   style: "svg-seed"
@@ -62,7 +62,7 @@ variants:
   dir: folders
 
 # Assets the harness emits into assets/brand/ (SVG, deterministic).
-# `ruby script/generate-brand.rb` writes the SVGs; `node script/rasterize.mjs`
+# `ruby tools/generate-brand.rb` writes the SVGs; `node tools/rasterize.mjs`
 # exports PNG previews next to them (headless Chrome + Noto Color Emoji).
 assets:
   - { file: favicon.svg,    w: 64,   h: 64,  kind: mark }

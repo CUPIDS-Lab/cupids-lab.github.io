@@ -10,7 +10,7 @@
 # The logo mark is the cleaned seed SVG; the decorative art is drawn from a
 # palette of recolored file folders. All artwork is our own vectors.
 #
-# Usage:  ruby script/generate-brand.rb
+# Usage:  ruby tools/generate-brand.rb
 require "yaml"
 require "fileutils"
 
