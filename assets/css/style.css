@@ -108,17 +108,11 @@ p, li, .card__body, .faq__a { text-wrap: pretty; }
 :where(a, button, summary, select, [tabindex]):focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .form-success:focus { outline: none; }
 
-@keyframes cupid-rise {
-  0%   { transform: translate(-50%, 0)     scale(0.8); opacity: 1; }
-  100% { transform: translate(-50%, -90px) scale(1.7); opacity: 0; }
-}
-
 .wrap { max-width: var(--maxw); margin: 0 auto; padding-left: 32px; padding-right: 32px; }
 
 .mono { font-family: var(--mono); }
 /* The folder-with-arrow mark used as a small inline accent next to headings. */
 .mark-accent { display: inline-block; height: 0.82em; width: auto; vertical-align: -0.1em; }
-.spark { cursor: pointer; }
 .gold  { color: var(--gold); }
 .green { color: var(--green); }
 .amber { color: var(--amber); }

@@ -80,7 +80,7 @@ The brand is a dark, data-forward identity built on the **"folder with arrow"** 
 | white | `#e8e6e0` |
 | pink | `#f06fa0` |
 
-The mark is the **folder-with-arrow** artwork — the cleaned seed at `assets/brand/parent-elements/folder-arrow-seed.svg` (a magenta-pink open file folder with a CU-gold arrow through it), embedded as-is. It's emitted as `favicon.svg`, `avatar.svg`, and a transparent **`mark.svg`** rendered inline across the site chrome (header, footer, heading accents `.mark-accent`, form-success) — the interactive ones (`.spark`) trigger the folder-burst easter egg. Edit the seed to change the artwork. Core UI colors mirror the CSS tokens in `assets/css/style.css`.
+The mark is the **folder-with-arrow** artwork — the cleaned seed at `assets/brand/parent-elements/folder-arrow-seed.svg` (a magenta-pink open file folder with a CU-gold arrow through it), embedded as-is. It's emitted as `favicon.svg`, `avatar.svg`, and a transparent **`mark.svg`** rendered inline across the site chrome (header, footer, heading accents `.mark-accent`). Edit the seed to change the artwork. Core UI colors mirror the CSS tokens in `assets/css/style.css`.
 
 **Generation harness:** `script/generate-brand.rb` digests `_data/brand.yml` and emits deterministic SVGs into `assets/brand/`:
 

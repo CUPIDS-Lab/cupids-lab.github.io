@@ -1,7 +1,6 @@
 /* ============================================================
    cupids-lab  — all behavior is local, no external libraries.
      · color-folder particle network with a half-second SI spread
-     · folder-burst easter egg
      · matchmaker console note
      · mobile nav toggle
      · email-handoff forms (open the visitor's mail app; no form service)
@@ -19,29 +18,6 @@
       'color:#cfb87c;font-size:13px;'
     );
   } catch (e) {}
-
-  /* ---------- folder burst ---------- */
-  function burst(e) {
-    if (reduceMotion) return;
-    try {
-      if (e && e.stopPropagation) e.stopPropagation();
-      var x = (e && e.clientX) || (window.innerWidth / 2);
-      var y = (e && e.clientY) || 80;
-      var colors = ['#cfb87c', '#d63384', '#6fcf97'];
-      for (var i = 0; i < 7; i++) {
-        var s = document.createElement('span');
-        s.textContent = '📂';
-        s.style.cssText =
-          'position:fixed;left:' + (x + (Math.random() * 44 - 22)) +
-          'px;top:' + y + 'px;z-index:9999;pointer-events:none;font-size:' +
-          (12 + Math.random() * 16) + 'px;color:' + colors[i % 3] +
-          ';animation:cupid-rise ' + (700 + Math.random() * 600) +
-          'ms ease-out forwards;';
-        document.body.appendChild(s);
-        (function (node) { setTimeout(function () { node.remove(); }, 1400); })(s);
-      }
-    } catch (err) {}
-  }
 
   /* ---------- particle-links background ----------
      Robust against first-load reflow on mobile: the hero grows after the
@@ -364,14 +340,6 @@
 
   /* ---------- boot ---------- */
   function boot() {
-    // folder-burst triggers
-    Array.prototype.forEach.call(document.querySelectorAll('.spark'), function (el) {
-      el.addEventListener('click', burst);
-      el.addEventListener('keydown', function (ev) {
-        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); burst(ev); }
-      });
-    });
-
     // particles
     var canvases = [];
     if (!reduceMotion) {

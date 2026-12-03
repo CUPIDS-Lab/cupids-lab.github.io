@@ -92,7 +92,7 @@ LANG=C.UTF-8 bundle exec htmlproofer ./_site \
 
 ## Performance & privacy
 
-No external CDN / font / API requests — everything is same-origin. Fonts are self-hosted (IBM Plex Mono + Public Sans, OFL, latin `woff2`) via `@font-face` with `font-display: swap`. The hero color-folder network (an SI "spread" simulation, where Cupid's gold "opens" the folders) and the folder-burst easter egg are hand-written vanilla JS in `assets/js/cupids.js`, and all animation is disabled under `prefers-reduced-motion`.
+No external CDN / font / API requests — everything is same-origin. Fonts are self-hosted (IBM Plex Mono + Public Sans, OFL, latin `woff2`) via `@font-face` with `font-display: swap`. The hero color-folder network (an SI "spread" simulation, where Cupid's gold "opens" the folders) is hand-written vanilla JS in `assets/js/cupids.js`, and all animation is disabled under `prefers-reduced-motion`.
 
 ## Requests and forms
 
