@@ -10,7 +10,7 @@
 # The logo mark is the cleaned seed SVG; the decorative art is drawn from a
 # palette of recolored file folders. All artwork is our own vectors.
 #
-# Usage:  ruby script/generate-brand.rb
+# Usage:  ruby tools/generate-brand.rb
 require "yaml"
 require "fileutils"
 
@@ -25,10 +25,10 @@ PALETTE    = BRAND["motif"]["palette"]   # color-folder palette ({ name, color }
 MONO = "'#{BRAND['fonts']['mono']}', ui-monospace, monospace"
 
 # ---- Mark: a golden arrow piercing a magenta-pink open file folder -----------
-# Embedded straight from the cleaned seed at assets/brand/parent-elements/
+# Embedded straight from the cleaned seed at assets/brand/seed/
 # folder-arrow-seed.svg (magenta-pink open file folder + CU-gold arrow). Edit
 # that seed to change the artwork — its colors and framing live there.
-PARENTS    = File.join(ROOT, "assets", "brand", "parent-elements")
+PARENTS    = File.join(ROOT, "assets", "brand", "seed")
 SEED       = File.read(File.join(PARENTS, "folder-arrow-seed.svg"))
 SEED_VB    = SEED[/viewBox="([^"]+)"/, 1].split.map(&:to_f)           # [x, y, w, h] (square)
 SEED_INNER = SEED.sub(/\A.*?<svg[^>]*>/m, "").sub(%r{</svg>\s*\z}m, "")

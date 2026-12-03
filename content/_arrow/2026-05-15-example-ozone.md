@@ -3,7 +3,7 @@
 # `published: true` to publish. While unpublished, the Arrow page shows
 # placeholder tiles. Each file here is one issue.
 title: "What the ozone data still shows — before it's gone"
-# `kind` must be one of the controlled vocabulary keys in _data/arrow.yml;
+# `kind` must be one of the controlled vocabulary keys in _data/arrow_kinds.yml;
 # `issue` is the optional issue number. Together they render the tag, e.g.
 # "ISSUE 03 · INVESTIGATION" — don't hand-write a `tag:` string.
 kind: investigation

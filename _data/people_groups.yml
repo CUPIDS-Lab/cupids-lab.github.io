@@ -4,7 +4,7 @@
 # `roster` section in _layouts/page.html): add a group here, then tag a person's
 # `category:` with its key — no template change. An off-vocabulary category
 # still renders but logs a build warning (mirrors the Arrow `kinds:`
-# vocabulary in _data/arrow.yml).
+# vocabulary in _data/arrow_kinds.yml).
 #
 # This file holds NO per-person content: every person is a single Markdown file
 # in the _people collection (the one source of truth for their name, role,

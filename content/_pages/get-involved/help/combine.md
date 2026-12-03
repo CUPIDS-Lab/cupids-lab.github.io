@@ -1,6 +1,6 @@
 ---
 layout: detail
-permalink: /get-involved/help/combine-data/
+permalink: /get-involved/help/combine/
 nav: getinvolved
 title: "“Combine data from different sources”"
 summary: "We merge, reconcile, and de-duplicate messy files, and add census or demographic context, in one analysis-ready dataset."

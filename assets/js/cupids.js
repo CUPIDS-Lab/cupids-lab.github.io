@@ -44,7 +44,7 @@
   // (susceptible -> infected) spread: every node starts as a palette-colored
   // folder and CUPID's gold "opens" them — the gold spreads along the links to
   // its neighbors. Node + edge colors interpolate between these hues.
-  // Full open file folder (after parent-elements/open-file-folder.svg): a back
+  // Full open file folder (after seed/open-file-folder.svg): a back
   // tab/panel, a soft mid shadow, and the front pocket — three paths, so it
   // reads as a complete *open* folder rather than a bare silhouette.
   var FOLDER_BACK  = new Path2D('M2.81964 7.79683C2.81964 6.80271 3.62553 5.99683 4.61964 5.99683H12.4297C12.9467 5.99683 13.4435 6.197 13.8161 6.55536L16.6732 9.30336C17.0924 9.70651 17.6514 9.9317 18.233 9.9317H25.9713C26.9654 9.9317 27.7713 10.7376 27.7713 11.7317V19.9078L24.2068 29.8838H6.81964C4.6105 29.8838 2.81964 28.0929 2.81964 25.8838V7.79683Z');

@@ -1,6 +1,6 @@
 ---
 layout: detail
-permalink: /get-involved/help/records-at-scale/
+permalink: /get-involved/help/classify/
 nav: getinvolved
 title: "“Make sense of thousands of records”"
 summary: "We classify, summarize, and search documents at scale, with responsible-AI caveats up front."

@@ -1,6 +1,6 @@
 ---
 layout: detail
-permalink: /get-involved/help/documents-to-data/
+permalink: /get-involved/help/extract/
 nav: getinvolved
 title: "“I have a bunch of PDFs”"
 summary: "We pull the tables and text out of documents and scans into data you can analyze."

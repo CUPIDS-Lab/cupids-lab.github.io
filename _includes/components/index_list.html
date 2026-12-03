@@ -1,6 +1,6 @@
 {%- comment -%}
-  File-index grid: ruled rows instead of boxed cards, each led by the mono
-  path it links to (the site's /path convention). Params: heading, body, items
+  File-index grid: ruled rows instead of boxed cards, each a linked title
+  and one-line description. Params: heading, body, items
   (list of { title, body, url }), cols (1 or 2, default 2).
 {%- endcomment -%}
 {%- if include.heading %}<h2 class="h-section h-section--sm">{{ include.heading }}</h2>{% endif -%}
@@ -8,7 +8,6 @@
 <div class="index-list index-list--{{ include.cols | default: 2 }}">
   {%- for it in include.items %}
   <a class="index-list__item" href="{{ it.url | smart_url }}">
-    <span class="index-list__path">{{ it.url | remove_first: '/get-involved' }}</span>
     <span class="index-list__title">{{ it.title }}</span>
     {%- if it.body %}<span class="index-list__body">{{ it.body }}</span>{% endif %}
   </a>

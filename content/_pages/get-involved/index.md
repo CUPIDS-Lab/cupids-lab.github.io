@@ -16,13 +16,13 @@ sections:
     cols: 2
     body: "Pro-bono technical help for Colorado's journalists, lawyers, activists, nonprofits, and independent researchers. Find your problem below, or just describe it."
     items:
-      - { title: "“I have a bunch of PDFs”", body: "Pull the tables and text out of documents and scans into data you can actually analyze.", url: "/get-involved/help/documents-to-data/" }
-      - { title: "“Get the data off a website”", body: "Collect data from a site, watch it for changes, or recover what was quietly removed.", url: "/get-involved/help/website-data/" }
-      - { title: "“Combine data from different sources”", body: "Merge messy files, or add census and demographic data, into one analysis-ready dataset.", url: "/get-involved/help/combine-data/" }
-      - { title: "“Who's connected to whom?”", body: "Map the relationships among people, companies, donors, and board seats.", url: "/get-involved/help/connections/" }
-      - { title: "“Make sense of thousands of records”", body: "Classify, summarize, and search documents at scale, with responsible-AI caveats up front.", url: "/get-involved/help/records-at-scale/" }
-      - { title: "“Is this a pattern or a coincidence?”", body: "Test whether a disparity or trend is real, with the right comparisons and honest caveats.", url: "/get-involved/help/patterns/" }
-      - { title: "“Fact-check an analysis or algorithm”", body: "Reproduce the numbers, stress-test the methods, or audit an automated decision system.", url: "/get-involved/help/fact-check/" }
+      - { title: "“I have a bunch of PDFs”", body: "Pull the tables and text out of documents and scans into data you can actually analyze.", url: "/get-involved/help/extract/" }
+      - { title: "“Get the data off a website”", body: "Collect data from a site, watch it for changes, or recover what was quietly removed.", url: "/get-involved/help/scrape/" }
+      - { title: "“Combine data from different sources”", body: "Merge messy files, or add census and demographic data, into one analysis-ready dataset.", url: "/get-involved/help/combine/" }
+      - { title: "“Who's connected to whom?”", body: "Map the relationships among people, companies, donors, and board seats.", url: "/get-involved/help/connect/" }
+      - { title: "“Make sense of thousands of records”", body: "Classify, summarize, and search documents at scale, with responsible-AI caveats up front.", url: "/get-involved/help/classify/" }
+      - { title: "“Is this a pattern or a coincidence?”", body: "Test whether a disparity or trend is real, with the right comparisons and honest caveats.", url: "/get-involved/help/test/" }
+      - { title: "“Fact-check an analysis or algorithm”", body: "Reproduce the numbers, stress-test the methods, or audit an automated decision system.", url: "/get-involved/help/audit/" }
       - { title: "“Make a chart or map people can read”", body: "Turn findings into clear charts and maps a general audience understands at a glance.", url: "/get-involved/help/visualize/" }
   - type: cards
     id: join-the-lab

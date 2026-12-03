@@ -3,8 +3,8 @@
 #
 # Site-wide style lint. Rules live in _data/style.yml (single source).
 #
-#   ruby script/lint-style.rb          # lint every tracked text file in the repo
-#   ruby script/lint-style.rb _site    # lint the built site (HTML, XML, feeds)
+#   ruby tools/lint-style.rb          # lint every tracked text file in the repo
+#   ruby tools/lint-style.rb _site    # lint the built site (HTML, XML, feeds)
 #
 # Exits 1 and prints file:line for every match, so CI fails on a violation.
 require "yaml"
@@ -15,7 +15,7 @@ RULES = YAML.safe_load(File.read(File.join(ROOT, "_data", "style.yml"), encoding
 end
 
 TEXT    = /\.(md|markdown|html|yml|yaml|rb|js|mjs|css|json|xml|txt|svg)\z/i
-SKIP    = %r{\A(vendor/|node_modules/|\.impeccable/audit/|_site/|\.jekyll-cache/)}
+SKIP    = %r{\A(vendor/|(?:tools/)?node_modules/|\.impeccable/audit/|_site/|\.jekyll-cache/)}
 EXEMPT  = ["_data/style.yml"].freeze # the rule's own definition
 
 files =

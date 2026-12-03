@@ -2,7 +2,7 @@
 layout: default
 ---
 {%- comment -%} A single Arrow issue. Tag, byline (authors linked to their
-  _people pages), and reading time are all derived — see _plugins/cupids.rb. {%- endcomment -%}
+  _people pages), and reading time are all derived — see tools/plugins/cupids.rb. {%- endcomment -%}
 {%- assign authors = page.authors | default: page.author -%}
 {%- assign issue_tag = page | arrow_tag -%}
 {%- capture byline -%}

@@ -17,7 +17,7 @@ location: "Boulder, Colorado"
 url: "https://www.cupids-lab.org"
 baseurl: ""
 
-# Social-share image (generated PNG preview; see script/rasterize.mjs).
+# Social-share image (generated PNG preview; see tools/rasterize.mjs).
 image: /assets/brand/og.png
 # No twitter: block: with no handle, jekyll-seo-tag printed an empty "@"
 # site tag. The share card is still summary_large_image because pages set an image.
@@ -52,9 +52,13 @@ plugins:
 
 # Collections — one Markdown file per item; each gets its own child page
 # under the parent section.
+# All content collections live under content/ (content/_pages, content/_arrow,
+# ...), so the repo root holds only build machinery.
+collections_dir: content
+# Custom Liquid filters and hooks live with the rest of the tooling.
+plugins_dir: tools/plugins
 collections:
-  # Top-level pages live in _pages to keep the repo root tidy; each sets its
-  # own `permalink` so URLs are unchanged.
+  # Site pages; each sets its own `permalink`, so URLs don't follow file paths.
   pages:
     output: true
   arrow:
@@ -91,14 +95,10 @@ exclude:
   - README.md
   - LICENSE
   - AGENTS.md
-  - PRODUCT.md
-  - DESIGN.md
+  - docs
   - vendor
   - .github
-  - script
-  - node_modules
-  - package.json
-  - package-lock.json
+  - tools
   - "*.gem"
 
 # Default front matter --------------------------------------

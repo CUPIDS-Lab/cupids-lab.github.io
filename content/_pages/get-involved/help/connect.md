@@ -1,6 +1,6 @@
 ---
 layout: detail
-permalink: /get-involved/help/connections/
+permalink: /get-involved/help/connect/
 nav: getinvolved
 title: "“Who's connected to whom?”"
 summary: "We map the relationships among people, companies, donors, and boards, and show which connections matter."

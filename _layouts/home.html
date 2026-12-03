@@ -19,7 +19,7 @@ layout: default
 <section class="band">
   <div class="band__inner">
     <h2 class="h-section">{{ h.pillars_heading }}</h2>
-    <p class="sub">{{ h.pillars_sub }}</p>
+    {%- if h.pillars_sub %}<p class="sub">{{ h.pillars_sub }}</p>{% endif %}
     <div class="grid grid--3">
       {%- for p in site.data.pillars %}
       <a class="card card--pad card--link" href="{{ p.url | relative_url }}">
@@ -71,6 +71,6 @@ layout: default
       <h2>The Arrow <img class="mark-accent" src="{{ '/assets/brand/mark.svg' | relative_url }}" alt="" aria-hidden="true"></h2>
       <p>A regular newsletter on data and the public interest, written by our team. No spam, just the work.</p>
     </div>
-    {% include forms/subscribe.html %}
+    {% include components/subscribe.html %}
   </div>
 </section>
