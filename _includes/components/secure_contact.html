@@ -20,9 +20,10 @@
   {%- if g.label %}<div class="secure__subhead">{{ g.label }}</div>{% endif %}
   <div class="secure__list">
     {%- for ch in live %}
+    {%- if ch.site_link %}{% assign sl = site[ch.site_link] %}{% assign ch_value = sl.handle %}{% assign ch_href = sl.url %}{% else %}{% assign ch_value = ch.value %}{% assign ch_href = ch.href %}{% endif %}
     <div class="secure__row{% if g.secure %} secure__row--key{% endif %}">
       <span class="secure__label{% if g.secure %} gold{% endif %}">{{ ch.label }}</span>
-      <span class="secure__value">{% if ch.href %}<a href="{{ ch.href }}"{% if ch.href contains '://' %} rel="noopener"{% endif %}>{{ ch.value }}</a>{% else %}{{ ch.value }}{% endif %}</span>
+      <span class="secure__value">{% if ch_href %}<a href="{{ ch_href }}"{% if ch_href contains '://' %} rel="noopener"{% endif %}>{{ ch_value }}</a>{% else %}{{ ch_value }}{% endif %}</span>
       <span class="secure__note">{{ ch.note }}</span>
     </div>
     {%- endfor %}

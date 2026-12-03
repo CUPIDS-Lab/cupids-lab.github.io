@@ -33,6 +33,9 @@ logo: /assets/brand/avatar.png
 email: brian.keegan@colorado.edu
 github_org: CUPIDS-Lab
 github_url: https://github.com/CUPIDS-Lab
+bluesky:
+  handle: "@cupids-lab.org"
+  url: https://bsky.app/profile/cupids-lab.org
 
 # Where the help-desk, join, and subscribe forms send. There is no form
 # service: submitting opens the visitor's own email app with the message

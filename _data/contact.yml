@@ -35,9 +35,8 @@ groups:
         note: "Announcements and professional contact."
         live: false
       - label: "Bluesky"
-        value: "@cupids-lab.bsky.social"
+        site_link: bluesky        # handle + url come from `bluesky:` in _config.yml
         note: "Updates and less-sensitive contact."
-        live: false
       - label: "Mastodon"
         value: "@cupids@fosstodon.org"
         note: "Updates on the fediverse."
