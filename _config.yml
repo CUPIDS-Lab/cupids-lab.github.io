@@ -19,11 +19,17 @@ baseurl: ""
 
 # Social-share image (generated PNG preview; see script/rasterize.mjs).
 image: /assets/brand/og.png
-twitter:
-  card: summary_large_image
+# No twitter: block: with no handle, jekyll-seo-tag printed an empty "@"
+# site tag. The share card is still summary_large_image because pages set an image.
 
 lang: en
-author: CUPIDS Lab
+# The lab is an organization, not a post author: name it for search engines
+# via `social`, and let only Arrow issues carry authors.
+social:
+  name: CUPIDS Lab
+  links:
+    - https://github.com/CUPIDS-Lab
+logo: /assets/brand/avatar.png
 email: brian.keegan@colorado.edu
 github_org: CUPIDS-Lab
 github_url: https://github.com/CUPIDS-Lab
@@ -101,11 +107,15 @@ defaults:
     values:
       layout: page
       image: /assets/brand/og.png   # default social-share image (jekyll-seo-tag)
+      seo:
+        type: WebPage               # pages are not blog posts (Arrow issues override below)
   - scope:
       path: ""
       type: arrow
     values:
       layout: arrow
+      seo:
+        type: BlogPosting
   - scope:
       path: ""
       type: projects

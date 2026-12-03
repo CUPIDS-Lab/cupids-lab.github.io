@@ -324,6 +324,17 @@ Jekyll::Hooks.register :site, :post_read do |site|
     end
   end
 
+  # Arrow issues list `authors:` as slugs. jekyll-seo-tag and jekyll-feed read
+  # `author` as display text, so give them the person's name (the byline keeps
+  # using the linked slugs) instead of a raw "brian-keegan".
+  arrow = site.collections["arrow"]
+  arrow&.docs&.each do |doc|
+    refs = Array(doc.data["authors"] || doc.data["author"])
+    next if refs.empty?
+    names = refs.map { |r| CupidsPeople.find!(site, r).data["title"].to_s }
+    doc.data["author"] = names.size == 1 ? names.first : names[0..-2].join(", ") + " and " + names.last
+  end
+
   groups = (site.data.dig("people", "groups") || []).map { |g| g["key"] }
   CupidsPeople.docs(site).each do |doc|
     cat = doc.data["category"].to_s

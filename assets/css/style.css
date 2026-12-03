@@ -8,23 +8,23 @@
         Latin subset only; woff2; font-display: swap. ---- */
 @font-face {
   font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 400;
-  font-display: swap; src: local('IBM Plex Mono'), url('../fonts/ibm-plex-mono-400.woff2') format('woff2');
+  font-display: swap; src: url('../fonts/ibm-plex-mono-400.woff2') format('woff2');
 }
 @font-face {
   font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 500;
-  font-display: swap; src: local('IBM Plex Mono Medium'), url('../fonts/ibm-plex-mono-500.woff2') format('woff2');
+  font-display: swap; src: url('../fonts/ibm-plex-mono-500.woff2') format('woff2');
 }
 @font-face {
   font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 600;
-  font-display: swap; src: local('IBM Plex Mono SemiBold'), url('../fonts/ibm-plex-mono-600.woff2') format('woff2');
+  font-display: swap; src: url('../fonts/ibm-plex-mono-600.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Public Sans'; font-style: normal; font-weight: 400;
-  font-display: swap; src: local('Public Sans'), url('../fonts/public-sans-400.woff2') format('woff2');
+  font-display: swap; src: url('../fonts/public-sans-400.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Public Sans'; font-style: italic; font-weight: 400;
-  font-display: swap; src: local('Public Sans Italic'), url('../fonts/public-sans-400-italic.woff2') format('woff2');
+  font-display: swap; src: url('../fonts/public-sans-400-italic.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Public Sans'; font-style: normal; font-weight: 500;
