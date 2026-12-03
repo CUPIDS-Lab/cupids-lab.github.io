@@ -310,7 +310,7 @@ The hero canvas draws a fixed number of color folders linked by thin edges; ever
 The "What's disappearing" ledger on About sets dataset names in 18px mono with redacted spans (transparent text on a redaction box) and status words in the status colors. Figures belong in the prose with their source, not in big-number tiles.
 
 ### File Index
-Ruled rows instead of boxed cards, used for "What we build" on Resources: a two-column grid (one column on phones) of hairline-separated links, each led by the mono `/path` it points to in ink-dim, then a Public Sans title and a one-line mono description. On hover the path turns gold and the title gains a gold underline. Use it when the list is a set of records or destinations rather than things to compare.
+Ruled rows instead of boxed cards, used for "What we build" on Resources: a two-column grid (one column on phones) of hairline-separated links, each a Public Sans title and a one-line mono description. On hover the title gains a gold underline. Use it when the list is a set of records or destinations rather than things to compare.
 
 ### Person Card
 Roster members other than the director: a half-width card with a 112px square headshot (12px radius, hairline border; 80px under 640px) beside the Public Sans name, a mono role line in ink-dim, and a one-sentence mono `blurb` about what the person does with the lab. Without a photo, the folder-with-arrow mark sits in the same square, never a hatched placeholder.
