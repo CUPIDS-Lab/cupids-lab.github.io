@@ -292,7 +292,7 @@ Utilitarian and nearly invisible: the controls are flat, ruled, and quiet so the
 - **Style:** night background inside panels (panel background on the canvas), `field-edge` border, 7px radius, bone mono text at 13px (16px on phones, so iOS doesn't zoom), ink-faint placeholder.
 - **Labels:** every field has a visible label above it; the placeholder is only an example, never the label. A form note states "All fields are required unless marked optional."
 - **Focus:** border turns gold, plus the 2px gold focus ring for keyboard users.
-- **Error / Success:** a field turns its border red only after the visitor has interacted with it (`:user-invalid`); submission errors appear in mono below the form as an alert, in red. The success state replaces the form with the mark and a short confirmation and takes focus so it is announced.
+- **Error / Success:** a field turns its border red only after the visitor has interacted with it (`:user-invalid`). Forms are an email handoff, so the success state never claims the message was sent: it replaces the form with the mark, says the email app should be open and nothing goes out until they press Send, offers the address with a ghost "Copy address" button, and takes focus so it is announced.
 
 ### Navigation
 - **Style:** sticky, translucent night bar with a hairline bottom border; mark plus `cupids-lab` wordmark on the left; lowercase path links in 13px mono on the right, then the gold "Get Involved" button.

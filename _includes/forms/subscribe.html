@@ -1,11 +1,8 @@
 <div>
-  <form class="js-form subscribe-form"{% if site.form_endpoint != "" %} action="{{ site.form_endpoint }}" method="post" data-endpoint="{{ site.form_endpoint }}"{% endif %}>
-    <input type="hidden" name="_form" value="Newsletter signup">
-    <input type="hidden" name="_subject" value="New CUPIDS Arrow subscriber">
-    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+  <form class="js-form subscribe-form" action="mailto:{{ site.form_email }}" method="post" enctype="text/plain" data-mailto="{{ site.form_email }}" data-subject="Subscribe me to the Arrow">
     <label class="field-group subscribe-form__field"><span class="field-label">Email address</span>
       <input class="field" type="email" name="email" autocomplete="email" placeholder="you@email.com" required></label>
-    <button class="btn btn--gold btn--submit" type="submit">Subscribe</button>
+    <button class="btn btn--gold btn--submit" type="submit">Subscribe by email</button>
   </form>
-  <div class="js-form-success form-success" hidden>&#10003; You're subscribed. Filed with care.</div>
+  {% include forms/handoff_done.html compact=true %}
 </div>

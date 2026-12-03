@@ -428,7 +428,6 @@ a.card:hover, .card--link:hover { border-color: var(--line-3); transform: transl
 .form-stack > .form-note { margin: 0 0 2px; }
 
 .form-success { font-family: var(--mono); font-size: 14px; color: var(--green); padding: 14px 0; }
-.form-error { font-family: var(--mono); font-size: 13px; line-height: 1.5; color: var(--red); margin-top: 12px; }
 
 /* form cards */
 .form-card { background: var(--bg-card); border: 1px solid var(--line); border-radius: 14px; padding: 32px; }
@@ -443,6 +442,10 @@ textarea.field { resize: vertical; }
 .form-done__mark { width: 52px; height: 52px; margin: 0 auto 14px; display: block; }
 .form-done h3 { font-weight: 800; font-size: 22px; margin: 0 0 10px; }
 .form-done p { font-family: var(--mono); font-size: 13px; line-height: 1.6; color: var(--ink-muted); margin: 0; }
+.form-done p.form-done__fallback { margin-top: 14px; color: var(--ink-dim); }
+.form-done__fallback a, .form-success a { color: var(--gold); text-decoration: underline; text-underline-offset: 2px; }
+.btn--copy { font-size: 12px; padding: 8px 14px; margin-top: 14px; }
+.form-success .btn--copy { margin: 0 0 0 8px; vertical-align: baseline; }
 
 /* ---------- Help desk steps ---------- */
 .steps__h { font-weight: 800; font-size: 24px; letter-spacing: -0.01em; margin: 0 0 22px; }

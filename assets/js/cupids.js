@@ -4,7 +4,7 @@
      · folder-burst easter egg
      · matchmaker console note
      · mobile nav toggle
-     · client-side form confirmation (optional Formspree POST)
+     · email-handoff forms (open the visitor's mail app; no form service)
    ============================================================ */
 (function () {
   'use strict';
@@ -307,50 +307,58 @@
     return { el: c, sync: sync };
   }
 
-  // AJAX form submit to Formspree (or any endpoint set via data-endpoint).
-  // Shows the on-brand success state on a 2xx, surfaces validation errors
-  // otherwise, and re-enables the button. With no endpoint it just confirms
-  // (the design's client-side fallback).
+  // Email handoff. There is no form service: on submit, the form's fields are
+  // written into an email (one "Label: value" line each) addressed to
+  // data-mailto, and the visitor's own email app opens with it ready to send.
+  // Nothing is sent until they press Send, so the confirmation says so and
+  // offers the address to copy in case no email app opened. Without JS, the
+  // form's own action="mailto:" still hands off (more crudely).
+  function fieldLabel(el) {
+    if (el.getAttribute('data-label')) return el.getAttribute('data-label'); // a plain name for the email line
+    var wrap = el.closest('label');
+    var lab = wrap && wrap.querySelector('.field-label');
+    if (!lab) return el.name;
+    var t = lab.cloneNode(true);
+    Array.prototype.forEach.call(t.querySelectorAll('.field-label__opt'), function (n) { n.remove(); });
+    return t.textContent.replace(/\s+/g, ' ').trim();
+  }
+
   function wireForm(form) {
     var card = form.parentNode;
     var success = card.querySelector('.js-form-success');
-    var btn = form.querySelector('button[type="submit"]');
-    var label = btn ? btn.innerHTML : '';
-    var endpoint = form.getAttribute('data-endpoint');
+    var to = form.getAttribute('data-mailto');
+    var subject = form.getAttribute('data-subject') || 'Message from the CUPIDS Lab website';
+    if (!to) return;
 
     // Move focus to the confirmation so keyboard and screen-reader users hear it.
     function reveal() { if (success) { form.style.display = 'none'; success.hidden = false; success.setAttribute('tabindex', '-1'); success.focus(); } }
-    function resetBtn() { if (btn) { btn.disabled = false; btn.innerHTML = label; } }
-    function showError(msg) {
-      var el = card.querySelector('.js-form-error');
-      if (!el) {
-        el = document.createElement('div');
-        el.className = 'js-form-error form-error';
-        el.setAttribute('role', 'alert');
-        form.parentNode.insertBefore(el, form.nextSibling);
-      }
-      el.textContent = msg || "Sorry — that didn't send. Please try again, or reach us directly.";
-      el.hidden = false;
-    }
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      if (!endpoint) { reveal(); return; }
-      var prev = card.querySelector('.js-form-error'); if (prev) prev.hidden = true;
-      if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
-      fetch(endpoint, {
-        method: 'POST',
-        body: new FormData(form),
-        headers: { 'Accept': 'application/json' }
-      }).then(function (res) {
-        if (res.ok) { reveal(); return; }
-        return res.json().then(function (data) {
-          var msg = data && data.errors && data.errors.length
-            ? data.errors.map(function (er) { return er.message; }).join(' ')
-            : null;
-          showError(msg); resetBtn();
-        }).catch(function () { showError(); resetBtn(); });
-      }).catch(function () { showError(); resetBtn(); });
+      if (form.reportValidity && !form.reportValidity()) return;
+      var lines = [];
+      Array.prototype.forEach.call(form.elements, function (el) {
+        if (!el.name || el.type === 'submit' || el.type === 'button') return;
+        var v = (el.value || '').trim();
+        if (!v) return;
+        lines.push(el.tagName === 'TEXTAREA' ? fieldLabel(el) + ':\n' + v : fieldLabel(el) + ': ' + v);
+      });
+      lines.push('', 'Sent from the form on ' + location.href.split('#')[0]);
+      window.location.href = 'mailto:' + to +
+        '?subject=' + encodeURIComponent(subject) +
+        '&body=' + encodeURIComponent(lines.join('\n'));
+      reveal();
+    });
+  }
+
+  // "Copy address" buttons next to the fallback email address.
+  function wireCopy(btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.getAttribute('data-copy');
+      var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy address'; }, 2000); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () {});
+      }
     });
   }
 
@@ -394,6 +402,7 @@
 
     // forms
     Array.prototype.forEach.call(document.querySelectorAll('.js-form'), wireForm);
+    Array.prototype.forEach.call(document.querySelectorAll('.js-copy'), wireCopy);
   }
 
   if (document.readyState === 'loading') {

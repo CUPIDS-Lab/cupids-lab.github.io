@@ -28,10 +28,10 @@ email: brian.keegan@colorado.edu
 github_org: CUPIDS-Lab
 github_url: https://github.com/CUPIDS-Lab
 
-# Formspree form endpoint. Leave blank to keep the design's client-side
-# "thank you" confirmation (no data sent). When set, the help-desk, join, and
-# subscribe forms POST here via AJAX (see wireForm in assets/js/cupids.js).
-form_endpoint: "https://formspree.io/f/xzdqwppy"
+# Where the help-desk, join, and subscribe forms send. There is no form
+# service: submitting opens the visitor's own email app with the message
+# filled in and addressed here (see wireForm in assets/js/cupids.js).
+form_email: "brian.keegan+cupids@colorado.edu"
 
 # Build settings ---------------------------------------------
 markdown: kramdown

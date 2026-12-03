@@ -96,10 +96,10 @@ No external CDN / font / API requests — everything is same-origin. Fonts are s
 
 ## Forms
 
-The help-desk, join-interest, and newsletter forms show a client-side confirmation and send nothing by default. To wire them to a backend, set a [Formspree](https://formspree.io) endpoint in `_config.yml`:
+The help-desk, join-interest, and newsletter forms use no form service. Submitting writes the fields into an email and opens the visitor's own email app, addressed to `form_email` in `_config.yml`; nothing is sent until they press Send, and the confirmation offers the address to copy if no app opened.
 
 ```yaml
-form_endpoint: "https://formspree.io/f/xxxxxxxx"
+form_email: "brian.keegan+cupids@colorado.edu"
 ```
 
 ## Deployment (GitHub Pages)

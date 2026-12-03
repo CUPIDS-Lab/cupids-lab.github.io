@@ -2,17 +2,14 @@
   <h2>Express interest</h2>
   <p class="interest__sub">Tell us who you are — we'll point you to the right door.</p>
   <div class="form-card">
-    <form class="js-form form-stack"{% if site.form_endpoint != "" %} action="{{ site.form_endpoint }}" method="post" data-endpoint="{{ site.form_endpoint }}"{% endif %}>
-      <input type="hidden" name="_form" value="Join the lab interest">
-      <input type="hidden" name="_subject" value="CUPIDS join-the-lab interest">
-      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
-      <p class="form-note">All fields are required unless marked optional.</p>
+    <form class="js-form form-stack" action="mailto:{{ site.form_email }}" method="post" enctype="text/plain" data-mailto="{{ site.form_email }}" data-subject="CUPIDS join-the-lab interest">
+      <p class="form-note">All fields are required unless marked optional. Submitting opens your own email app with your message filled in and addressed to us; nothing passes through a third-party service.</p>
       <label class="field-group"><span class="field-label">Your name</span>
-        <input class="field" type="text" name="name" autocomplete="name" required></label>
+        <input class="field" type="text" name="name" data-label="Name" autocomplete="name" required></label>
       <label class="field-group"><span class="field-label">Email</span>
         <input class="field" type="email" name="email" autocomplete="email" required></label>
       <label class="field-group"><span class="field-label">I'm interested as a…</span>
-      <select class="field" name="interest" required>
+      <select class="field" name="interest" data-label="Interested as" required>
         <option value="">Choose one</option>
         <option>Undergraduate student</option>
         <option>Master's / graduate student</option>
@@ -20,14 +17,10 @@
         <option>Partner organization</option>
         <option>Funder / supporter</option>
       </select></label>
-      <label class="field-group"><span class="field-label">A line or two about your background and interest <span class="field-label__opt">(optional)</span></span>
-        <textarea class="field" name="message" rows="3"></textarea></label>
-      <button class="btn btn--gold btn--submit" type="submit">Submit &rarr;</button>
+      <label class="field-group"><span class="field-label">A line or two about your background and interest <span class="field-label__opt">(optional, up to 1,500 characters)</span></span>
+        <textarea class="field" name="message" data-label="Background and interest" rows="3" maxlength="1500"></textarea></label>
+      <button class="btn btn--gold btn--submit" type="submit">Write the email &rarr;</button>
     </form>
-    <div class="js-form-success form-done" hidden>
-      <img class="form-done__mark" src="{{ '/assets/brand/mark.svg' | relative_url }}" alt="" aria-hidden="true">
-      <h3>Thanks — we got it.</h3>
-      <p>We'll reach out with next steps for the inaugural cohort.</p>
-    </div>
+    {% include forms/handoff_done.html heading="Your note is ready to send." text="Your email app should be open with your interest filled in and addressed to us. Press Send there, and we'll reach out with next steps for the inaugural cohort." %}
   </div>
 </div>
