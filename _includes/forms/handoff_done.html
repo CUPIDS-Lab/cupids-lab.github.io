@@ -3,4 +3,4 @@
   visitor's own email app with the request filled in, so nothing has been sent
   yet: say so, and give the address with a copy button in case no app opened.
 {%- endcomment -%}
-<div class="js-form-success form-success" hidden>Your email app should open with the request ready; press Send there. No app? Email <a href="mailto:{{ site.form_email }}">{{ site.form_email }}</a> <button class="btn btn--ghost btn--copy js-copy" type="button" data-copy="{{ site.form_email }}">Copy address</button></div>
+<div class="js-form-success form-success" hidden>Your email app should open with the request ready; press Send there. No app? Email <a href="mailto:{{ site.email }}">{{ site.email }}</a> <button class="btn btn--ghost btn--copy js-copy" type="button" data-copy="{{ site.email }}">Copy address</button></div>

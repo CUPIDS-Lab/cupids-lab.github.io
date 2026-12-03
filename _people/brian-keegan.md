@@ -9,7 +9,7 @@ sort_name: Keegan
 photo: /assets/img/headshots/brian-keegan.jpg
 summary: "Associate Professor, Department of Information Science · CU Boulder"
 pronouns: "he/him"
-email: brian.keegan@colorado.edu
+email: brian.keegan+cupids@colorado.edu
 github: github.com/brianckeegan
 # Condensed bio for the director block on the People page; the full bio is the
 # Markdown body below (rendered on this profile page).

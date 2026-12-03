@@ -96,10 +96,10 @@ No external CDN / font / API requests — everything is same-origin. Fonts are s
 
 ## Requests and forms
 
-There is no form service and no request form. Each Get Involved child page sets a `request:` block in front matter (a heading and a "What to include" checklist), shown with the lab's address and a copy button; Get Involved ends with a general card from `_data/requests.yml`. Secure channels live on the Policies page. The Arrow subscribe form opens the visitor's own email app. Everything goes to `form_email` in `_config.yml`:
+There is no form service and no request form. Each Get Involved child page sets a `request:` block in front matter (a heading and a "What to include" checklist), shown with the lab's address and a copy button; Get Involved ends with a general card from `_data/requests.yml`. Secure channels live on the Policies page. The Arrow subscribe form opens the visitor's own email app. Everything goes to `email` in `_config.yml`:
 
 ```yaml
-form_email: "brian.keegan+cupids@colorado.edu"
+email: brian.keegan+cupids@colorado.edu
 ```
 
 ## Deployment (GitHub Pages)

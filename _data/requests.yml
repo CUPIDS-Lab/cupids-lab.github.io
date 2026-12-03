@@ -2,7 +2,7 @@
 # components/email_request.html. Each child page (help scenarios, researcher
 # roles, partners, funders) carries its own `request:` block in front matter
 # with a checklist specific to that ask. There are no forms: every card shows
-# `form_email` from _config.yml. Edit the copy here, not in HTML.
+# `email` from _config.yml. Edit the copy here, not in HTML.
 general:
   heading: "Email us"
   lead: "Not sure where your question fits? Write to us and we'll point you to the right person."

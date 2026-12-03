@@ -2,7 +2,7 @@
   Email request card (the site has no forms). Params: include.request, a map
   { heading, lead, include[], caution } from page front matter (`request:`) or
   _data/requests.yml; include.id, an optional anchor. Shows the lab's address
-  (`form_email` in _config.yml) with a copy button and a checklist of what to
+  (`email` in _config.yml) with a copy button and a checklist of what to
   put in the email. List items and the caution line accept Markdown.
 {%- endcomment -%}
 {%- assign r = include.request -%}
@@ -10,8 +10,8 @@
   <h2 class="request__h">{{ r.heading | default: "Email us" }}</h2>
   {%- if r.lead %}<p class="request__lead">{{ r.lead }}</p>{% endif %}
   <div class="request__address">
-    <a class="request__email" href="mailto:{{ site.form_email }}">{{ site.form_email | replace: "@", "@<wbr>" }}</a>
-    <button class="btn btn--ghost btn--copy js-copy" type="button" data-copy="{{ site.form_email }}">Copy address</button>
+    <a class="request__email" href="mailto:{{ site.email }}">{{ site.email | replace: "@", "@<wbr>" }}</a>
+    <button class="btn btn--ghost btn--copy js-copy" type="button" data-copy="{{ site.email }}">Copy address</button>
   </div>
   {%- if r.include and r.include != empty %}
   <h3 class="request__subhead">{{ r.include_heading | default: "What to include" }}</h3>

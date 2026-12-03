@@ -30,17 +30,15 @@ social:
   links:
     - https://github.com/CUPIDS-Lab
 logo: /assets/brand/avatar.png
-email: brian.keegan@colorado.edu
+# The lab's one inbox: footer, help-desk and request cards, the Arrow signup,
+# and the secure-contact email row all read this.
+email: brian.keegan+cupids@colorado.edu
 github_org: CUPIDS-Lab
 github_url: https://github.com/CUPIDS-Lab
 bluesky:
   handle: "@cupids-lab.org"
   url: https://bsky.app/profile/cupids-lab.org
 
-# Where the help-desk, join, and subscribe forms send. There is no form
-# service: submitting opens the visitor's own email app with the message
-# filled in and addressed here (see wireForm in assets/js/cupids.js).
-form_email: "brian.keegan+cupids@colorado.edu"
 
 # Build settings ---------------------------------------------
 markdown: kramdown

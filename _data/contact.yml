@@ -13,9 +13,8 @@ groups:
     pending_note: "Ask us by email or Signal for current, verified details before sending anything sensitive."
     channels:
       - label: "Email + PGP"
-        value: "brian.keegan@colorado.edu"
+        site_email: true          # address comes from `email` in _config.yml
         note: "Encrypt to our PGP key — fingerprint and public key available on request."
-        href: "mailto:brian.keegan@colorado.edu"
       - label: "Secure file drop"
         value: "link on request"
         note: "For documents or datasets you can't send in the clear."
