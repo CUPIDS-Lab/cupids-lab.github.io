@@ -14,11 +14,11 @@ request:
     - "**What you need from them:** categories, names and entities, themes, or a way to search."
     - "**How much error you can tolerate:** so we can say how we'll check the results."
     - "**Your deadline.**"
-  caution: "Don't email confidential material or source identities; use our [secure channels](/policies/#secure-contact)."
+  caution: "Don't email confidential material or source identities. Use our [secure channels](/policies/#secure-contact) instead."
 ---
-When the dataset is too big to read (emails, filings, transcripts, social posts, case files), we apply natural language processing to make it tractable: classifying and clustering documents, extracting names and themes, summarizing, and building search you can actually use.
+When there are too many emails, filings, or transcripts to read, we use natural language processing to make them tractable. That can mean sorting documents into categories, pulling out names and themes, or building a search tool that finds what you need.
 
-Where AI models are involved, we deploy them carefully and show our work: sampling for accuracy, measuring error rates, and putting the caveats up front so your conclusions stay defensible.
+When we use AI models, we show our work: we check a sample by hand, measure how often the model is wrong, and put those caveats up front so your conclusions stay defensible.
 
 ## What an engagement looks like
 
@@ -28,4 +28,4 @@ Where AI models are involved, we deploy them carefully and show our work: sampli
 4. **You get results with error rates.** The sorted, tagged, or searchable records, plus how often the method gets it wrong.
 5. **You spot-check.** We show you how to verify the findings your story or case depends on.
 
-Explore our [evaluated tooling](/resources/evaluated-tooling/) and [tutorials & how-tos](/resources/tutorials-howtos/), then [describe your records](#email).
+Our [tooling & code](/resources/tooling-code/) includes the open-source pieces we build on.

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-03T19:03:11+00:00",
+  "generatedAt": "2026-12-03T19:16:50+00:00",
   "title": "Design System: CUPIDS Lab",
   "extensions": {
     "colorMeta": {
@@ -663,7 +663,7 @@
       "**Do** separate topics with full-width bands and 1px hairlines inside the 1180px column.",
       "**Do** keep the folder-with-arrow mark and its artwork generated from `_data/brand.yml` and the seed SVG.",
       "**Do** keep the single gold focus ring (2px outline, 2px offset) on every interactive element, and meet WCAG 2.2 AA contrast, including 3:1 for field borders and other UI boundaries.",
-      "**Do** cap reading measure near 70–75 characters (`36em` for sans body, `70ch` for mono prose).",
+      "**Do** cap reading measure near 70–75 characters (`36em` for sans article body); section intros (`.prose`) and the hero lead span the full content column because they are one or two sentences.",
       "**Do** ship a static, reduced-motion-safe resting state for any animation, as the redaction headline and the hidden hero canvas do."
     ],
     "donts": [

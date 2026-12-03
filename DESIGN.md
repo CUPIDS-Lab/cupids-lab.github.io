@@ -247,7 +247,7 @@ A night-terminal neutral ramp carrying one institutional gold, a magenta-pink ma
 
 ## Layout
 
-A single centered column, max 1180px wide, with 32px side gutters (20px under 640px). Pages are stacks of full-width bands separated by 1px hairlines; bands alternate between the canvas and `night-alt` or `panel` to separate topics without boxes. Band padding is 56px vertical (46px tight, 52px on child pages). Within a band, content uses 1-, 2-, 3-, or 4-column card grids with an 18px gap, or asymmetric two-column splits (1.4:1 feature, 0.8:1.6 director, 0.9:1.1 help desk) with a 44–48px gap. Reading measure is capped: 720px for articles and prose, 680px for the hero lead, 1000px for the mission line.
+A single centered column, max 1180px wide, with 32px side gutters (20px under 640px). Pages are stacks of full-width bands separated by 1px hairlines; bands alternate between the canvas and `night-alt` or `panel` to separate topics without boxes. Band padding is 56px vertical (46px tight, 52px on child pages). Within a band, content uses 1-, 2-, 3-, or 4-column card grids with an 18px gap, or asymmetric two-column splits (1.4:1 feature, 0.8:1.6 director, 0.9:1.1 help desk) with a 44–48px gap. Articles cap their measure at 36em (about 70–75 characters) and the mission line at 1000px; the hero lead and section intros (`.prose`) span the full content column because they are one or two sentences.
 
 Responsive behavior has two breakpoints. At 900px, 3- and 4-column grids drop to 2 and every split stacks. At 640px, everything goes to one column, gutters shrink to 20px, person cards shrink their photo to 80px, and the nav collapses behind a mono "menu" toggle into a full-width dropdown. The sticky nav reserves 80px of scroll margin for anchor jumps.
 
@@ -273,7 +273,7 @@ Utilitarian and nearly invisible: the controls are flat, ruled, and quiet so the
 - **Ghost:** transparent with a `hairline-3` border and bone text, same sizes; used for secondary hero actions.
 
 ### Chips
-- **Style:** transparent, `hairline-2` border, ink-soft mono text at 13px, 8px radius, 9px × 16px. Used for focus-area lists; not interactive.
+- **Style:** transparent, `hairline-2` border, ink-soft mono text at 13px, 8px radius, 9px × 16px. Focus areas on Resources are linked chips (one per help request type) that turn gold on hover.
 - **Filter pills:** 20px pill, hairline border; the active pill is gold-filled with night text, weight 600. Status pills tint their text green, amber, or red.
 
 ### Cards / Containers
@@ -309,6 +309,9 @@ The hero canvas draws a fixed number of color folders linked by thin edges; ever
 ### Redaction Ledger
 The "What's disappearing" ledger on About sets dataset names in 18px mono with redacted spans (transparent text on a redaction box) and status words in the status colors. Figures belong in the prose with their source, not in big-number tiles.
 
+### File Index
+Ruled rows instead of boxed cards, used for "What we build" on Resources: a two-column grid (one column on phones) of hairline-separated links, each led by the mono `/path` it points to in ink-dim, then a Public Sans title and a one-line mono description. On hover the path turns gold and the title gains a gold underline. Use it when the list is a set of records or destinations rather than things to compare.
+
 ### Person Card
 Roster members other than the director: a half-width card with a 112px square headshot (12px radius, hairline border; 80px under 640px) beside the Public Sans name, a mono role line in ink-dim, and a one-sentence mono `blurb` about what the person does with the lab. Without a photo, the folder-with-arrow mark sits in the same square, never a hatched placeholder.
 
@@ -324,7 +327,7 @@ A 14px panel holding ruled lists of channel rows (label, value, note) in mono; r
 - **Do** separate topics with full-width bands and 1px hairlines inside the 1180px column.
 - **Do** keep the folder-with-arrow mark and its artwork generated from `_data/brand.yml` and the seed SVG.
 - **Do** keep the single gold focus ring (2px outline, 2px offset) on every interactive element, and meet WCAG 2.2 AA contrast, including 3:1 for field borders and other UI boundaries.
-- **Do** cap reading measure near 70–75 characters (`36em` for sans body, `70ch` for mono prose).
+- **Do** cap reading measure near 70–75 characters (`36em` for sans article body); section intros (`.prose`) and the hero lead span the full content column because they are one or two sentences.
 - **Do** ship a static, reduced-motion-safe resting state for any animation, as the redaction headline and the hidden hero canvas do.
 
 ### Don't:

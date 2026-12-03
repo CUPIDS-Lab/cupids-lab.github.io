@@ -15,6 +15,6 @@ request:
     - "**Timing and funding:** your timeline, and any funding in place or being sought."
     - "**The right contact:** who we should talk to."
 ---
-CUPIDS partners with Colorado's media organizations, civic groups, legal aid clinics, tribal advocates, and professional associations to build lasting data capacity for public accountability. We collaborate three ways: **sponsored projects** scoped to your reporting or advocacy, **in-kind contributions** of data, access, or expertise, and **joint funding proposals** that pair your mission with our technical capacity.
+CUPIDS works with Colorado's media organizations, civic groups, legal aid clinics, tribal advocates, and professional associations to build lasting data capacity for public accountability. A partnership can be a **sponsored project** scoped to your reporting or advocacy, an **in-kind contribution** of data, access, or expertise, or a **joint funding proposal** that pairs your mission with our technical capacity.
 
-Our [collaboration with the Center for Environmental Journalism](/projects/cej/) — backed by the [2026 de Castro Research Award](/arrow/2026-06-16-de-castro-award/) — is the model. Browse our [open resources](/resources/), see [what the help desk does](/get-involved/#request-help), then [start a conversation](#email).
+Our [collaboration with the Center for Environmental Journalism](/projects/cej/), backed by the [2026 de Castro Research Award](/arrow/2026-06-16-de-castro-award/), is the model. Our [open resources](/resources/) and [the help desk's work](/get-involved/#request-help) show what we bring.

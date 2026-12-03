@@ -14,11 +14,11 @@ request:
     - "**For missing data:** what was there, when you last saw it, and any downloads, screenshots, or Wayback Machine links you have."
     - "**How you'll use it:** the question or story the data is for."
     - "**Your deadline.**"
-  caution: "Don't email confidential material or source identities; use our [secure channels](/policies/#secure-contact)."
+  caution: "Don't email confidential material or source identities. Use our [secure channels](/policies/#secure-contact) instead."
 ---
-Public data often lives on websites that were never meant for analysis: search portals, paginated tables, dashboards, and PDFs posted one at a time. We write scrapers that collect it into a clean dataset, respecting each site's terms and rate limits, and can schedule them to run again so you have a record over time.
+Plenty of public data lives on websites that were never built for analysis, like search portals that show ten records at a time or dashboards with no download button. We write scrapers that collect it into a clean dataset within each site's terms and rate limits, and we can schedule them to run again so you have a record over time.
 
-When data has already disappeared, we work backward. Since 2025, federal and state agencies have removed, restricted, or quietly edited hundreds of public datasets. We recover data from web archives and caches, compare versions to document what was altered, and preserve a citable copy so your reporting stands. This is core to our mission; see the [At-Risk Public Data Archive](/projects/at-risk-archive/).
+When data has already disappeared, we work backward. Since 2025, federal and state agencies have removed, restricted, or quietly edited hundreds of public datasets. We recover what we can from web archives and caches, compare versions to document what changed, and preserve a citable copy so your reporting stands. That work is central to our [At-Risk Public Data Archive](/projects/at-risk-archive/).
 
 ## What an engagement looks like
 
@@ -28,4 +28,4 @@ When data has already disappeared, we work backward. Since 2025, federal and sta
 4. **You get a dataset and its history.** A clean file, a note on where every record came from, and, for removed data, a comparison of what changed and when.
 5. **We keep watching, if you need it.** A scheduled scraper can capture new data or flag changes, and we can deposit a citable copy in a durable archive.
 
-See our [durable archives](/resources/durable-archives/) and [data documentation guides](/resources/data-documentation-guides/), then [tell us about the site](#email). Working with sensitive material? Use our [secure channels](/policies/#secure-contact) instead of email.
+Our [data documentation guides](/resources/data-documentation-guides/) explain how we describe what we collect and preserve. Working with sensitive material? Use our [secure channels](/policies/#secure-contact) instead of email.
