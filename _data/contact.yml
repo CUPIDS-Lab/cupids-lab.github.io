@@ -5,7 +5,7 @@
 # Flip `live` (or delete the key) once a real handle or link exists.
 # A group flagged `secure: true` gets the accent treatment.
 heading: "Working on something sensitive? Don't use regular email."
-lead: "The help-desk address below takes ordinary, unencrypted email to our university inbox. That's fine for routine project requests and wrong for confidential sources, privileged legal work, or anything that needs to stay off the record. For those, reach a person directly on a channel you trust: no form, no tracking, no middle-man, and you're always talking to someone who does the work."
+lead: "Our help-desk address takes ordinary, unencrypted email to our university inbox. That's fine for routine project requests and wrong for confidential sources, privileged legal work, or anything that needs to stay off the record. For those, reach a person directly on a channel you trust: no form, no tracking, no middle-man, and you're always talking to someone who does the work."
 
 groups:
   - label: "Reach a person directly"

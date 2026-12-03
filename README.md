@@ -21,11 +21,11 @@ _projects/ _people/ _resources/*.md
                        collections — one file per item; each gets a child page,
                        linked from its parent
 _data/*.yml            reference data: people (director), datasets (archive),
-                       pillars, focus areas, navigation, contact, brand, steps
+                       pillars, focus areas, navigation, contact, brand, requests
 _layouts/              default · home · page (section dispatcher) · dispatch ·
                        detail (collection item)
 _includes/components/  card, card_grid, placeholder_grid/panel, chips, cta,
-                       director, archive_table, hero, steps, secure_contact
+                       director, archive_table, hero, email_request, secure_contact
 _plugins/cupids.rb     custom Liquid filters ("converters")
 assets/                self-hosted fonts, CSS, JS, generated brand assets
 ```
@@ -96,7 +96,7 @@ No external CDN / font / API requests — everything is same-origin. Fonts are s
 
 ## Requests and forms
 
-There is no form service. The help desk and join-the-lab blocks on Get Involved show the lab's address with a copy button, a "Start an email" link pre-filled with a subject and an outline, and a checklist of what to include; their copy lives in `_data/requests.yml`. The Arrow subscribe form opens the visitor's own email app with the request filled in. All of them go to `form_email` in `_config.yml`:
+There is no form service and no request form. Each Get Involved child page sets a `request:` block in front matter (a heading and a "What to include" checklist), shown with the lab's address and a copy button; Get Involved ends with a general card from `_data/requests.yml`. Secure channels live on the Policies page. The Arrow subscribe form opens the visitor's own email app. Everything goes to `form_email` in `_config.yml`:
 
 ```yaml
 form_email: "brian.keegan+cupids@colorado.edu"

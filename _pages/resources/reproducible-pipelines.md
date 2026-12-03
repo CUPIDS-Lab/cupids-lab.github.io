@@ -17,4 +17,4 @@ A finding nobody can reproduce is only an assertion. Every number we publish sho
 
 Anyone can then audit, correct, and rerun the pipeline when the source data updates, and we can hand it off without a phone call. The [data liberation toolkit](/resources/data-liberation/) packages these principles, our [tooling & code](/resources/tooling-code/) applies them, and finished outputs become [durable archives](/resources/durable-archives/).
 
-[Bring a workflow to the help desk](/get-involved/#desk).
+[Bring a workflow to the help desk](/get-involved/#contact).

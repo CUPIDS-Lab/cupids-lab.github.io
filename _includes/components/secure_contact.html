@@ -1,6 +1,7 @@
 {%- comment -%}
   Secure-contact callout, rendered entirely from metadata. Source is
-  `include.data` (a dotted _data path, default "contact"): { heading, lead,
+  `include.data` (a dotted _data path, default "contact") and an optional
+  `include.id` anchor: { heading, lead,
   groups: [ { label, secure, pending_note, channels: [ {label, value, note,
   href, live} ] } ] }. A channel with `live: false` is not listed; if a group
   sets `pending_note`, the names of its unlisted channels are shown once,
@@ -8,7 +9,7 @@
 {%- endcomment -%}
 {%- assign key = include.data | default: 'contact' -%}
 {%- assign c = key | site_data -%}
-<div class="secure">
+<div class="secure"{% if include.id %} id="{{ include.id }}"{% endif %}>
   {%- if c.heading %}<h2 class="secure__h">{{ c.heading }}</h2>{% endif -%}
   {%- if c.lead %}<p class="secure__lead">{{ c.lead }}</p>{% endif -%}
 

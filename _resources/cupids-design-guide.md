@@ -14,4 +14,4 @@ We draw on data-science clinics at the [Alan Turing Institute](https://www.turin
 
 The guide also sets a house style, so every page and handout speaks the same way. We write "public interest" as two words and never hyphenate it, even before a noun ("public interest data science," "a public interest lab"). The rule lives in the site's [style file](https://github.com/CUPIDS-Lab/cupids-lab.github.io/blob/main/_data/style.yml), and an automated check blocks any page that breaks it, which makes it easy for another lab to adopt the same rules.
 
-Read about [what we build](/resources/), explore the [data liberation toolkit](/resources/data-liberation/), or [get in touch](/get-involved/#inquire) if you're starting something similar.
+Read about [what we build](/resources/), explore the [data liberation toolkit](/resources/data-liberation/), or [get in touch](/get-involved/#contact) if you're starting something similar.

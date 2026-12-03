@@ -1,20 +1,18 @@
 {%- comment -%}
-  Email request block (replaces a web form). Param: include.request, an entry
-  from _data/requests.yml: { heading, lead, subject, button, include_heading,
-  include[], caution, template }. Shows the lab address with a copy button and
-  a "Start an email" link whose subject and body come pre-filled from the
-  entry, then a checklist of what to include.
+  Email request card (the site has no forms). Params: include.request, a map
+  { heading, lead, include[], caution } from page front matter (`request:`) or
+  _data/requests.yml; include.id, an optional anchor. Shows the lab's address
+  (`form_email` in _config.yml) with a copy button and a checklist of what to
+  put in the email. List items and the caution line accept Markdown.
 {%- endcomment -%}
 {%- assign r = include.request -%}
-{%- capture href -%}mailto:{{ site.form_email }}?subject={{ r.subject | mailto_encode }}&body={{ r.template | mailto_encode }}{%- endcapture -%}
-<div class="form-card request">
-  <h2 class="request__h">{{ r.heading }}</h2>
+<div class="form-card request"{% if include.id %} id="{{ include.id }}"{% endif %}>
+  <h2 class="request__h">{{ r.heading | default: "Email us" }}</h2>
   {%- if r.lead %}<p class="request__lead">{{ r.lead }}</p>{% endif %}
   <div class="request__address">
     <a class="request__email" href="mailto:{{ site.form_email }}">{{ site.form_email | replace: "@", "@<wbr>" }}</a>
     <button class="btn btn--ghost btn--copy js-copy" type="button" data-copy="{{ site.form_email }}">Copy address</button>
   </div>
-  <a class="btn btn--gold btn--submit request__start" href="{{ href }}">{{ r.button | default: "Start an email" }} &rarr;</a>
   {%- if r.include and r.include != empty %}
   <h3 class="request__subhead">{{ r.include_heading | default: "What to include" }}</h3>
   <ul class="request__list">
@@ -23,5 +21,5 @@
     {%- endfor %}
   </ul>
   {%- endif -%}
-  {%- if r.caution %}<p class="request__caution">{{ r.caution }}</p>{% endif -%}
+  {%- if r.caution %}<p class="request__caution">{{ r.caution | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>{% endif -%}
 </div>

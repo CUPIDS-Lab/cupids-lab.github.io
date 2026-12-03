@@ -36,11 +36,12 @@ _projects/ _people/ _resources/ _partners/
 _data/*.yml            Reference data & controlled vocabularies: people group
                        taxonomy (`people.yml`), Arrow issue kinds (`arrow.yml`),
                        datasets (archive), pillars, focus areas, nav, contact,
-                       brand, steps.
+                       brand, requests (email cards).
 _layouts/              default · home · page (section dispatcher) · dispatch ·
                        detail (collection item)
 _includes/components/  card, card_grid, placeholder_grid, placeholder_panel,
-                       chips, cta, director, archive_table, hero, steps
+                       chips, cta, director, archive_table, hero,
+                       email_request, secure_contact, person_card
 _includes/forms/       subscribe (+ handoff_done confirmation)
 _plugins/cupids.rb     Custom Liquid filters (run because we build via Actions)
 assets/                self-hosted fonts, css/style.css, js/cupids.js
@@ -113,7 +114,7 @@ LANG=C.UTF-8 bundle exec htmlproofer ./_site \
 
 ## Pages (the `page` layout)
 
-A page declares `sections:` in front matter; each is dispatched to a component. Section `type`s: `cards`, `collection`, `chips`, `archive`, `director`, `cta`, `arrow_list`, `subscribe`, `helpdesk`, `interest`. A list is inline (`items:`) or pulled from `_data` via a dotted `data:` path, or from a collection via `name:` (add `only_featured: true` to render just the flagship item, e.g. the projects featured card). The page's Markdown body becomes the hero lead.
+A page declares `sections:` in front matter; each is dispatched to a component. Section `type`s: `cards`, `collection`, `chips`, `archive`, `director`, `roster`, `cta`, `arrow_list`, `subscribe`, `request` (an email card from `data:`, e.g. `requests.general`). A list is inline (`items:`) or pulled from `_data` via a dotted `data:` path, or from a collection via `name:` (add `only_featured: true` to render just the flagship item, e.g. the projects featured card). The page's Markdown body becomes the hero lead.
 
 The **home** page (`home` layout) is special: its hero comes from `_config.yml` (`tagline` headline + `hero_lead`) and `mission`, and its featured block is inherited from the `_projects` doc marked `featured: true` — none of that is duplicated in `index.md`, which holds only the home-specific showcase (pillar headings, featured caption). (`description` is the separate SEO/meta description.)
 
@@ -148,7 +149,7 @@ Items in `_projects`, `_people`, `_resources` (and `_arrow`) are individual Mark
 - **Project / person / resource:** add a file to the matching collection with `title`, `summary`, `category` (+ for people `sort_name`, `status`, `photo`, and a one-sentence `blurb`). It gets a child page and a linked card on the parent automatically. For `_people`, `category` must be a group in `_data/people.yml`; a person's contact (`email`, `github`, `link`/`link_label`) renders from front matter on their profile page.
 - **Partner (organization):** add `_partners/<slug>.md` with `title`, `summary`, and optional `link`/`link_label`. It gets a `/partners/<slug>/` page and a card on the People page; link that URL from a project to cross-reference it.
 - **Datasets (archive table):** add rows under `datasets:` in `_data/archive.yml` — the placeholder panel becomes a table.
-- **Requests and forms:** there is no form service. The help desk and join-the-lab blocks on Get Involved are not forms: `components/email_request.html` shows `form_email` (from `_config.yml`) with a copy button, a "Start an email" link pre-filled with a subject and outline, and a "What to include" checklist, all from `_data/requests.yml`. The only form left, the Arrow subscribe, is an email handoff (`wireForm` in `cupids.js` opens the visitor's mail app). Change the inbox in `form_email`.
+- **Requests and forms:** there is no form service and no request form. Each Get Involved child page (help scenarios, researcher roles, partners, funders) sets a `request:` block in front matter (`heading`, `include` checklist, optional `caution`); the `detail` layout renders it as `components/email_request.html`: the `form_email` address from `_config.yml` with a copy button and a "What to include" list. Get Involved ends with a general card from `_data/requests.yml`. The secure channels live on Policies (`#secure-contact`, data in `_data/contact.yml`). The only form left, the Arrow subscribe, is an email handoff (`wireForm` in `cupids.js`).
 
 ## CI / deployment
 

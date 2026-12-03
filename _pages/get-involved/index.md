@@ -22,8 +22,6 @@ sections:
       - { title: "“Fact-check an analysis”", body: "Reproduce the numbers, stress-test the methods, and surface the caveats before you publish.", url: "/get-involved/help/fact-check/" }
       - { title: "“Make a chart people can read”", body: "Turn findings into clear charts and maps a general audience understands at a glance.", url: "/get-involved/help/visualize/" }
       - { title: "“Make sense of thousands of records”", body: "Classify, summarize, and search documents at scale — with responsible-AI caveats up front.", url: "/get-involved/help/records-at-scale/" }
-  - { type: secure, data: contact, id: secure }
-  - { type: helpdesk, id: desk }
   - type: cards
     id: join-the-lab
     heading: "Join the lab"
@@ -36,12 +34,11 @@ sections:
   - type: cards
     id: use-our-tools
     heading: "Use our tools"
-    cols: 3
-    body: "Everything the lab learns, we publish back — free to use, adapt, and build on. Browse the open data archive and guides, or clone one of our open-source, MIT-licensed agent skills into your AI coding agent, describe the task in plain language, and send issues or pull requests our way."
+    cols: 2
+    body: "Everything the lab learns, we publish back, free to use, adapt, and build on."
     items:
-      - { title: "Browse the resources", body: "A documented, durable archive of at-risk public datasets — plus reproducible pipelines and evaluated AI and mapping tooling, open to use and cite.", url: "/resources/" }
-      - { title: "data-liberation-skill", body: "An agent skill that turns removed web pages, PDFs, FOIA releases, and messy spreadsheets into tidy, documented, reproducible datasets — at the complexity level your project needs.", url: "https://github.com/CUPIDS-Lab/data-liberation-skill" }
-      - { title: "data-project-skill", body: "An agent skill that scaffolds an open, inclusive data collaboration: it interviews you, proposes a right-sized plan, and generates just the structure, docs, and governance a project needs.", url: "https://github.com/CUPIDS-Lab/data-project-skill" }
+      - { title: "Resources", body: "Our public data archive, guides, tutorials, and evaluated tooling, open to use and cite.", url: "/resources/" }
+      - { title: "GitHub", body: "Our open-source code, including the data-liberation and data-project agent skills, MIT-licensed and ready to fork.", url: "https://github.com/CUPIDS-Lab" }
   - type: cards
     id: support-our-work
     heading: "Support our work"
@@ -50,6 +47,6 @@ sections:
     items:
       - { title: "For partner organizations", body: "Colorado's media organizations, civic groups, and professional associations can collaborate through sponsored projects, in-kind contributions, and joint funding proposals.", url: "/get-involved/partners/" }
       - { title: "For funders", body: "Named research positions and sponsored infrastructure offer tangible, visible impact. We work with CU Advancement to align philanthropic priorities with public interest outcomes.", url: "/get-involved/funders/" }
-  - { type: interest, id: inquire }
+  - { type: request, data: requests.general, id: contact }
 ---
 Request pro-bono data help, join the lab, use our tools, or support the work.

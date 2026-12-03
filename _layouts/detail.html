@@ -20,6 +20,9 @@ layout: default
       </div>
       {%- endif -%}
     </article>
+    {%- if page.request %}
+    <div class="request-wrap request-wrap--detail">{% include components/email_request.html request=page.request id="email" %}</div>
+    {%- endif %}
     {%- if page.back %}
     <p class="back-link"><a class="card__more" href="{{ page.back | relative_url }}">&larr; Back to {{ page.back_label | default: 'overview' }}</a></p>
     {%- endif %}
