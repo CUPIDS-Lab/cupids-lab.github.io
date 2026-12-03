@@ -9,6 +9,6 @@
     "brand:all": "ruby generate-brand.rb && node rasterize.mjs"
   },
   "devDependencies": {
-    "puppeteer": "^25.5.0"
+    "puppeteer": "^25.19.0"
   }
 }
