@@ -49,6 +49,9 @@ layout: default
     {%- if s.data %}{% assign items = s.data | site_data %}{% endif -%}
     {% include components/chips.html heading=s.heading body=s.body items=items %}
 
+  {%- when 'index' -%}
+    {% include components/index_list.html heading=s.heading body=s.body items=s.items cols=s.cols %}
+
   {%- when 'cta' -%}
     {% include components/cta.html title=s.title text=s.text label=s.label to=s.to %}
 

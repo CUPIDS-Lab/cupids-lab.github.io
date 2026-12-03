@@ -3,7 +3,7 @@ layout: detail
 permalink: /get-involved/funders/
 nav: getinvolved
 title: "Support us"
-summary: "Philanthropy can fund named positions, sponsored infrastructure, and seed collaborations with visible, lasting public interest impact."
+summary: "Philanthropy can fund named research positions, data infrastructure, and the seed money that starts new collaborations."
 back: /get-involved/
 back_label: "Get involved"
 request:
@@ -14,6 +14,6 @@ request:
     - "**Scale and timing:** the size and time frame you have in mind, if you know them."
     - "**Requirements:** any reporting or recognition you need."
 ---
-Philanthropic support builds capacity that outlasts any single grant. Funders can endow **named research positions** — the graduate, visiting, and undergraduate appointments described under [Join the lab](/get-involved/#join-the-lab) — or sponsor **data-archiving infrastructure** that keeps at-risk public datasets accessible to journalists and civic groups statewide.
+Gifts to the lab build capacity that lasts beyond a single grant. Funders can endow **named research positions** for the undergraduate and graduate researchers and affiliates described under [Join the lab](/get-involved/#join-the-lab), or sponsor the **data-archiving infrastructure** that keeps at-risk public datasets available to journalists and civic groups across Colorado.
 
-Seed gifts also position the lab for competitive external funding: the [2026 de Castro Research Award](/arrow/2026-06-16-de-castro-award/) launched our [Center for Environmental Journalism collaboration](/projects/cej/) on exactly that model. We work with **CU Advancement** to align philanthropic priorities with public interest outcomes. Review our [projects](/projects/) and [resources](/resources/), then [reach out](#email).
+Seed money also helps the lab compete for larger external grants. The [2026 de Castro Research Award](/arrow/2026-06-16-de-castro-award/) launched our [collaboration with the Center for Environmental Journalism](/projects/cej/) in exactly that way. We work with **CU Advancement** to match philanthropic priorities with public interest outcomes, and our [projects](/projects/) and [resources](/resources/) show where support goes.

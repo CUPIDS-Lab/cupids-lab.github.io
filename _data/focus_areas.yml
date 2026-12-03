@@ -1,8 +1,10 @@
-# Research focus areas — rendered as chips on the Research page.
-- Data liberation from PDFs
-- Crawling and web archiving
-- Accessible visualization
-- Statistical analysis
-- Natural language processing
-- Responsible AI deployment
-- GIS & geospatial
+# Focus areas, rendered as linked chips on /resources/. One per help request
+# type on Get Involved, in the same order, each linking to its help page.
+- { label: "Document extraction and OCR", url: "/get-involved/help/documents-to-data/" }
+- { label: "Web scraping and archiving", url: "/get-involved/help/website-data/" }
+- { label: "Data integration and census data", url: "/get-involved/help/combine-data/" }
+- { label: "Network analysis", url: "/get-involved/help/connections/" }
+- { label: "Natural language processing", url: "/get-involved/help/records-at-scale/" }
+- { label: "Statistical analysis", url: "/get-involved/help/patterns/" }
+- { label: "Verification and algorithm audits", url: "/get-involved/help/fact-check/" }
+- { label: "Visualization and mapping", url: "/get-involved/help/visualize/" }

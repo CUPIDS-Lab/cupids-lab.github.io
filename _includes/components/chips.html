@@ -1,6 +1,9 @@
-{%- comment -%} Chip row. Params: heading, body, items (list of strings) {%- endcomment -%}
+{%- comment -%} Chip row. Params: heading, body, items (strings, or maps of
+  { label, url } to render linked chips). {%- endcomment -%}
 {%- if include.heading %}<h2 class="h-section h-section--sm">{{ include.heading }}</h2>{% endif -%}
 {%- if include.body %}<p class="sub">{{ include.body }}</p>{% endif -%}
 <div class="chips">
-  {%- for ch in include.items %}<span class="chip">{{ ch }}</span>{% endfor -%}
+  {%- for ch in include.items -%}
+  {%- if ch.url %}<a class="chip chip--link" href="{{ ch.url | smart_url }}">{{ ch.label }}</a>{% else %}<span class="chip">{{ ch }}</span>{% endif -%}
+  {%- endfor -%}
 </div>

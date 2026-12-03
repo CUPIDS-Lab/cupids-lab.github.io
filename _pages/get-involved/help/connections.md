@@ -14,11 +14,11 @@ request:
     - "**Sources you have:** documents, lists, or records you've already gathered."
     - "**The question:** what pattern of connections would matter for your story or case."
     - "**Your deadline.**"
-  caution: "Don't email confidential material or source identities; use our [secure channels](/policies/#secure-contact)."
+  caution: "Don't email confidential material or source identities. Use our [secure channels](/policies/#secure-contact) instead."
 ---
-Influence often runs through relationships: shared board seats, business registrations at the same address, donors who give to the same candidates, officials who move between agencies and the companies they regulated. We build those relationships into a network from public records, so you can see who sits at the center and which ties are worth reporting.
+Influence often runs through relationships, like shared board seats or officials who move between an agency and the companies it regulated. We build those relationships into a network from public records, so you can see who sits at the center and which ties are worth reporting.
 
-Network analysis is a research specialty of our lab, and we use it carefully. A link in the data is not proof of coordination, so we document where every connection comes from, separate strong ties from coincidental ones, and resolve names so one person isn't counted as three.
+Network analysis is a research specialty of our lab. But a link in the data is not proof of coordination, so we document where every connection comes from, separate strong ties from coincidental ones, and resolve names so one person isn't counted as three.
 
 ## What an engagement looks like
 
@@ -28,4 +28,4 @@ Network analysis is a research specialty of our lab, and we use it carefully. A 
 4. **We analyze and map it.** Who is most connected, which clusters stand out, and a readable map of the network.
 5. **You get the evidence.** A table of every connection with its source, so each link in your story can be checked.
 
-See our [tooling & code](/resources/tooling-code/), then [tell us who you're mapping](#email).
+Our [tooling & code](/resources/tooling-code/) includes the open-source pieces we build these networks with.

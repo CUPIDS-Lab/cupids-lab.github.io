@@ -10,6 +10,6 @@ Our tutorials are short, task-shaped walkthroughs for practitioners with a deadl
 
 **Cleaning and validating.** Hands-on guides to [OpenRefine](https://openrefine.org/), [pandas](https://pandas.pydata.org/docs/), and the [R tidyverse](https://www.tidyverse.org/), and to validating *as you go* so errors surface before they reach print.
 
-**Exploring and publishing.** Turning a clean table into a finding with [Datasette](https://datasette.io/), then into a chart a general audience can read, using the checks in [evaluated tooling](/resources/evaluated-tooling/).
+**Exploring and publishing.** Turning a clean table into a finding with [Datasette](https://datasette.io/), then into a chart a general audience can read, using the checks described in ["Make a chart or map people can read"](/get-involved/help/visualize/).
 
 We lean on the field's best open references instead of reinventing them, especially [The Turing Way](https://the-turing-way.netlify.app/) and the data-journalism community around [NICAR](https://www.ire.org/training/conferences/). Pair the tutorials with our [data documentation guides](/resources/data-documentation-guides/) and [tooling & code](/resources/tooling-code/), read [the Arrow](/arrow/) for worked examples, or [bring your dataset to the help desk](/get-involved/#contact).

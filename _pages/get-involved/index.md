@@ -28,11 +28,11 @@ sections:
     id: join-the-lab
     heading: "Join the lab"
     cols: 3
-    body: "A pipeline from undergraduate engagement through graduate study to professional practice — open across disciplines, methods, and career stages."
+    body: "A path from undergraduate research through graduate study to professional practice, plus affiliations for faculty and practitioners. Open across disciplines, methods, and career stages."
     items:
-      - { title: "Graduate Researchers", body: "Two-year appointments — open across disciplines — leading student teams, building data infrastructure, and producing original data journalism. Funding and stipend details to be confirmed.", url: "/get-involved/graduate-researchers/" }
-      - { title: "Visiting Researchers", body: "One-semester or full-year appointments for mid-career journalists, lawyers, policy researchers, and civic technologists — workspace and university access. Stipend details to be confirmed.", url: "/get-involved/visiting-researchers/" }
-      - { title: "Undergraduate Researchers", body: "Competitive, mentored positions open to every major — real skills, a public interest portfolio, and the start of the pipeline. Compensation details to be confirmed.", url: "/get-involved/undergraduate-researchers/" }
+      - { title: "Undergraduate researchers", body: "Competitive, mentored positions open to every major, with real data skills and a public interest portfolio. Compensation details to be confirmed.", url: "/get-involved/undergraduate-researchers/" }
+      - { title: "Graduate researchers", body: "Two-year appointments in any discipline, leading student teams, building data infrastructure, and publishing original data journalism. Funding and stipend details to be confirmed.", url: "/get-involved/graduate-researchers/" }
+      - { title: "Affiliates", body: "Faculty at CU and other colleges and universities, staff at watchdog and news organizations, and people at civic and technology organizations: bring questions, expertise, and projects to our student teams.", url: "/get-involved/affiliates/" }
   - type: cards
     id: use-our-tools
     heading: "Use our tools"
@@ -45,7 +45,7 @@ sections:
     id: support-our-work
     heading: "Support our work"
     cols: 2
-    body: "Organizations and philanthropy multiply what the lab can do — through collaborations, sponsored projects, and named, endowed positions."
+    body: "Organizations and philanthropy multiply what the lab can do through collaborations, sponsored projects, and named, endowed positions."
     items:
       - { title: "For partner organizations", body: "Colorado's media organizations, civic groups, and professional associations can collaborate through sponsored projects, in-kind contributions, and joint funding proposals.", url: "/get-involved/partners/" }
       - { title: "For funders", body: "Named research positions and sponsored infrastructure offer tangible, visible impact. We work with CU Advancement to align philanthropic priorities with public interest outcomes.", url: "/get-involved/funders/" }

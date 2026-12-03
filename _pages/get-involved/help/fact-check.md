@@ -15,9 +15,9 @@ request:
     - "**Your publication or filing date.**"
   caution: "Pre-publication or privileged work belongs on our [secure channels](/policies/#secure-contact), not in email."
 ---
-Before you publish a claim built on data (yours, a source's, or an official report's), we can check it. We reproduce the calculations, probe the methodology for hidden assumptions, test whether the conclusion survives reasonable alternatives, and lay out the caveats in plain language. The goal isn't to bless a number; it's to tell you how much weight it can bear, and where it might break.
+Before you publish a claim built on data, whether it is yours, a source's, or an official report's, we can check it. We reproduce the calculations, look for hidden assumptions in the method, and test whether the conclusion survives reasonable alternatives. Then we tell you in plain language how much weight the number can bear, and where it might break.
 
-The same skills apply to algorithms. Risk scores, eligibility screens, fraud flags, and hiring or tenant screening tools make decisions about people, often without explanation. With documentation, data, or test access, we can examine how a system works, measure its error rates, and check whether it treats groups differently.
+The same skills apply to algorithms like risk scores, eligibility screens, and tenant screening tools, which make decisions about people, often without explanation. Given documentation, data, or test access, we can examine how a system works, measure its error rates, and check whether it treats groups differently.
 
 ## What an engagement looks like
 
@@ -27,4 +27,4 @@ The same skills apply to algorithms. Risk scores, eligibility screens, fraud fla
 4. **We report what holds up.** Which conclusions are solid, which are fragile, and why, in plain language.
 5. **You decide what to publish or file.** We can talk through the caveats with your editors or colleagues.
 
-Browse our [evaluated tooling](/resources/evaluated-tooling/) and [tutorials & how-tos](/resources/tutorials-howtos/), or [send us the analysis](#email). For privileged or pre-publication work, use our [secure channels](/policies/#secure-contact).
+For privileged or pre-publication work, use our [secure channels](/policies/#secure-contact) instead of email.

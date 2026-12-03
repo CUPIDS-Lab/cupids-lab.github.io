@@ -6,7 +6,7 @@ summary: "Our operating model (structure, services, and curriculum) for other un
 ---
 The lab is also a **replicable model**. One lab in Boulder won't defend the data democracy depends on, so we publish our operating design for any university that wants to start a public interest data clinic. The guide has three parts:
 
-- **Structure:** how the lab is staffed and governed, from [undergraduate researchers](/get-involved/undergraduate-researchers/) through [graduate researchers](/get-involved/graduate-researchers/) to [visiting professionals](/get-involved/visiting-researchers/), modeled on the supervised, real-stakes practice of teaching hospitals and legal-aid clinics.
+- **Structure:** how the lab is staffed and governed, from [undergraduate researchers](/get-involved/undergraduate-researchers/) through [graduate researchers](/get-involved/graduate-researchers/) to [affiliates](/get-involved/affiliates/), modeled on the supervised, real-stakes practice of teaching hospitals and legal-aid clinics.
 - **Services:** how the [help desk](/get-involved/#request-help) takes in, triages, and staffs requests, and how we protect sensitive work.
 - **Curriculum:** the competencies students build, from data liberation and documentation to reproducible analysis and responsible AI, and how coursework maps onto real engagements.
 

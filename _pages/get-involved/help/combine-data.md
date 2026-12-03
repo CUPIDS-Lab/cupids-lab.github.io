@@ -14,11 +14,11 @@ request:
     - "**How the records should connect:** names, addresses, IDs, dates, or other fields they share."
     - "**Context you need:** census, demographic, or other outside data, and for which places."
     - "**The question:** what the combined dataset should let you answer, and your deadline."
-  caution: "Don't email confidential material or source identities; use our [secure channels](/policies/#secure-contact)."
+  caution: "Don't email confidential material or source identities. Use our [secure channels](/policies/#secure-contact) instead."
 ---
-Your story or case often lives across spreadsheets, exports, and agency files that don't share IDs, formats, or even spellings. We join them by matching records across sources (entity resolution), reconciling inconsistent fields, de-duplicating, and validating the result so you can trust what the combined dataset says.
+A story or a case often lives across files that don't share IDs or formats, and sometimes not even spellings. We join them by matching records across sources (entity resolution), reconciling fields that disagree, and removing duplicates, then we validate the result so you can trust what the combined dataset says.
 
-Many questions also need context: how many people live in an area, their incomes, or how a neighborhood has changed. We find the right census and demographic data, including the American Community Survey, and match it to your records at the right geography, accounting for margins of error and boundaries that don't line up, such as ZIP codes versus census tracts.
+Many questions also need context, such as how many people live in an area or how its incomes have changed. We find the right census and demographic data, including the American Community Survey, and match it to your records at the right geography. That means accounting for margins of error and for boundaries that don't line up, like ZIP codes and census tracts.
 
 ## What an engagement looks like
 
@@ -28,4 +28,4 @@ Many questions also need context: how many people live in an area, their incomes
 4. **You get the data and the assumptions.** An analysis-ready file plus a plain-language note on every join, the match rate, and the edge cases.
 5. **Rerun when sources update.** The pipeline can rebuild the dataset when a new version of any source comes out.
 
-See our [tutorials & how-tos](/resources/tutorials-howtos/) and [tooling & code](/resources/tooling-code/), then [bring us your files](#email).
+The joining methods we use are written up in our [tutorials & how-tos](/resources/tutorials-howtos/) and [tooling & code](/resources/tooling-code/).

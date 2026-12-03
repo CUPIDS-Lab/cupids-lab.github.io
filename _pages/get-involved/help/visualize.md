@@ -15,9 +15,9 @@ request:
     - "**What you need:** a finished graphic or a reusable template."
     - "**Your deadline.**"
 ---
-A finding only lands if your audience can see it. We design charts, maps, and graphics that make the point honestly and clearly: choosing the right form, labeling it plainly, and avoiding the distortions that mislead readers.
+A finding only lands if your audience can see it. We design charts and maps that make the point honestly, with the right form, plain labels, and none of the distortions that mislead readers.
 
-Maps need extra care. We turn addresses into map points, combine locations with demographic data, and avoid the classic traps, like mapping raw counts that simply track population or drawing boundaries that change the answer. We can deliver a finished, publication-ready graphic or hand you a reusable template, and we'll explain the choices so the visual stays faithful to the data.
+Maps need extra care, so we turn addresses into map points, combine locations with demographic data, and avoid the classic trap of mapping raw counts that only track population. You can have a finished graphic or a reusable template, and we explain each choice so the visual stays faithful to the data.
 
 ## What an engagement looks like
 
@@ -26,5 +26,3 @@ Maps need extra care. We turn addresses into map points, combine locations with 
 3. **We build it.** A student team makes the chart or map to your outlet's size and style, with accessible colors and labels.
 4. **You review it.** We check the details with you, from the headline numbers to the source line.
 5. **You get the files.** Publication-ready graphics, plus the data and code to update them later.
-
-See our [evaluated tooling](/resources/evaluated-tooling/) and [resources](/resources/), then [bring us your data](#email).
