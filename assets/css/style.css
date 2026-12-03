@@ -101,7 +101,7 @@ body {
 a { color: inherit; text-decoration: none; }
 
 /* Even out ragged line breaks: balanced headings, no one-word last lines in prose. */
-h1, h2, h3, .mission { text-wrap: balance; }
+h1, h2, h3 { text-wrap: balance; }
 p, li, .card__body, .faq__a { text-wrap: pretty; }
 
 /* One focus language everywhere: a 2px CU-gold ring, keyboard-only. */
@@ -245,7 +245,7 @@ p, li, .card__body, .faq__a { text-wrap: pretty; }
 /* ---------- Mission statement ---------- */
 .mission {
   font-weight: 700; font-size: 34px; line-height: 1.25; letter-spacing: -0.02em;
-  margin: 0; max-width: 1000px; text-wrap: balance;
+  margin: 0; max-width: none; text-wrap: pretty; /* fills the band (balance would shorten every line) */
 }
 
 /* ---------- The moment (redaction ledger) ---------- */
@@ -263,6 +263,7 @@ p, li, .card__body, .faq__a { text-wrap: pretty; }
 .h-section { font-weight: 800; font-size: 30px; letter-spacing: -0.01em; margin: 0 0 6px; }
 .h-section--sm { font-size: 28px; margin-bottom: 12px; }
 .h-section--spaced { margin-top: 44px; }
+.h-section + .grid { margin-top: 24px; } /* heading straight into a grid, no intro line */
 .h-section--flush { margin: 0; }
 .sub--tight { margin-top: -6px; }
 .sub { font-family: var(--mono); font-size: 13px; color: var(--ink-dim); margin: 0 0 32px; }
