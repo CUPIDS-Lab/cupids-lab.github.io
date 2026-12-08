@@ -5,8 +5,7 @@ _site/
 .sass-cache/
 
 # Dependencies
-vendor/*
-!vendor/impeccable
+vendor/
 node_modules/
 
 # OS / editor

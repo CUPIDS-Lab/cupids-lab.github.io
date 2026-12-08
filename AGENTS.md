@@ -51,21 +51,17 @@ tools/                 Not built. `plugins/cupids.rb` (Jekyll's `plugins_dir`: c
                        files for the rasterizer.
 assets/                self-hosted fonts, css/style.css, js/cupids.js, img/,
                        brand/ (generated; seed/ holds the source artwork)
-docs/                  PRODUCT.md and DESIGN.md (Impeccable's records; not built)
-vendor/impeccable/     Impeccable design skill (git submodule; dev tooling only)
-.claude/skills/        Agent skills — `impeccable` is a symlink into the submodule
+docs/                  PRODUCT.md and DESIGN.md (product and design records; not built)
 ```
 
 The repo root holds only build machinery: underscore folders are Jekyll's own (`_config.yml`, `_data`, `_includes`, `_layouts`), content sits under `content/`, and code that isn't a template (plugins, scripts, npm) sits under `tools/`. Loose files are intentionally minimal: `README.md`, `LICENSE`, `AGENTS.md` (where GitHub and agents look for them), `robots.txt` (served from the site root), plus Jekyll infra (`_config.yml`, `Gemfile`, `Gemfile.lock`) which **must** stay at the root.
 
-## Design tooling: Impeccable
+## Product and design records
 
-[Impeccable](https://impeccable.style) (design critique, audit, polish) is vendored as a git submodule at `vendor/impeccable`, and its Claude Code skill is linked into `.claude/skills/impeccable` with a relative symlink — the same layout `npx impeccable link --source=vendor/impeccable --providers=claude` produces. Only the skill is linked; Impeccable's design hooks are not installed. It is development tooling, never part of the site: `vendor` is excluded from the Jekyll build and the CI checkout doesn't fetch submodules.
+`docs/` holds two reference documents for anyone (person or agent) changing the site's content or design. Neither is built into the site.
 
-- **Clone/setup:** run `git submodule update --init --recursive`, or the symlink dangles and `/impeccable` won't load. Start a new agent session after initializing — skills are read at session start.
-- **Use:** `docs/PRODUCT.md` is the product record (users, purpose, constraints, evidence, principles) written by `/impeccable init` — read it before design work and update it when product facts change; `/impeccable document` records the design system in `docs/DESIGN.md` (Impeccable looks in `docs/` on its own). Then `/impeccable critique|audit|polish <page>`. Whatever it proposes must still obey the golden rules above (no external requests, content as data, existing tokens and components).
-- **Design record:** `docs/DESIGN.md` (plus its sidecar `.impeccable/design.json`) documents the visual system for agents — North Star "The Declassified Terminal", token roles, components, and do's and don'ts. Its tokens *mirror* `assets/css/style.css` and `_data/brand.yml`, which stay the source of truth: change a value there first, then re-run `/impeccable document` to refresh the record. Never edit a token only in `DESIGN.md`.
-- **Update:** `git submodule update --remote vendor/impeccable`, check that `.claude/skills/impeccable` still resolves, and commit the new submodule pointer.
+- **`docs/PRODUCT.md`** is the product record: who the site serves, what it's for, constraints, evidence on hand, and principles. Read it before design or content work, and update it when product facts change.
+- **`docs/DESIGN.md`** records the visual system: North Star "The Declassified Terminal", token roles, components, and do's and don'ts. Its tokens *mirror* `assets/css/style.css` and `_data/brand.yml`, which stay the source of truth: change a value there first, then update the record to match. Never edit a token only in `DESIGN.md`.
 
 ## Brand identity
 

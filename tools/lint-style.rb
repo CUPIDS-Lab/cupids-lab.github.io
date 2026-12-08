@@ -15,7 +15,7 @@ RULES = YAML.safe_load(File.read(File.join(ROOT, "_data", "style.yml"), encoding
 end
 
 TEXT    = /\.(md|markdown|html|yml|yaml|rb|js|mjs|css|json|xml|txt|svg)\z/i
-SKIP    = %r{\A(vendor/|(?:tools/)?node_modules/|\.impeccable/audit/|_site/|\.jekyll-cache/)}
+SKIP    = %r{\A(vendor/|(?:tools/)?node_modules/|_site/|\.jekyll-cache/)}
 EXEMPT  = ["_data/style.yml"].freeze # the rule's own definition
 
 files =
