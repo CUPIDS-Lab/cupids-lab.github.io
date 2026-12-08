@@ -37,7 +37,7 @@ A named, accountable university lab that gives watchdogs technical help for free
 - **No third-party requests from the site**: no form service, CDNs, analytics, external fonts, or third-party scripts. This is a privacy and source-protection commitment, not a performance preference.
 - **Requests** are plain email: Each Get Involved child page shows the lab address (`email` in `_config.yml`) with a checklist of what to include for that ask, and Get Involved ends with a general one. The Arrow subscribe form opens the visitor's own email app. Email is never the channel for sensitive material.
 - **Terminology:** "public interest" is always two words, never hyphenated, even as a modifier (linted site-wide; rules in `_data/style.yml`); "the help desk" or "the desk"; "watchdogs" for journalists, lawyers, and nonprofits; "the Arrow" for the newsletter; "agent skills" for the open-source AI tooling; "at-risk public data"; "public interest data science."
-- **Undecided or still being built:** researcher funding, stipend, and compensation details ("to be confirmed"); the three advisor seats ("to be announced"); several secure channels ("on request / to be configured"); the dataset archive (no datasets listed yet); placeholder project cards and featured-project visual.
+- **Undecided or still being built:** researcher funding, stipend, and compensation details ("to be confirmed"); the three advisor seats ("to be announced"); several secure channels ("on request / to be configured"); the dataset archive (no datasets listed yet); placeholder project cards.
 
 ## Brand Commitments
 

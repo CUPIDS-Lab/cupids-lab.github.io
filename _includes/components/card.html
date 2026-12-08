@@ -1,9 +1,21 @@
 {%- comment -%}
-  Card component. Param: include.card = { tag, accent, title, body, meta, url, bullets[] }
+  Card component. Params: include.card = { tag, accent, title, body, meta, url,
+  bullets[], cover }, include.cols (the grid's column count, to size the cover).
   Accent color uses card.accent when supplied, else is derived from the tag.
+  A `cover` photo (decorative, so alt="") runs edge to edge across the top.
 {%- endcomment -%}
 {%- assign c = include.card -%}
+{%- assign has_cover = c.cover | static_exists -%}
 {%- if c.url -%}<a class="card card--link" href="{{ c.url | smart_url }}"{% if c.url contains '://' %} rel="noopener"{% endif %}>{%- else -%}<div class="card">{%- endif -%}
+  {%- if has_cover -%}
+    {%- assign cols = include.cols | default: 3 | append: "" -%}
+    {%- case cols -%}
+      {%- when "1" -%}{%- assign sizes = "(max-width: 1180px) calc(100vw - 64px), 1116px" -%}
+      {%- when "2" -%}{%- assign sizes = "(max-width: 640px) calc(100vw - 40px), (max-width: 1180px) 50vw, 540px" -%}
+      {%- else -%}{%- assign sizes = "(max-width: 640px) calc(100vw - 40px), (max-width: 900px) 50vw, 360px" -%}
+    {%- endcase -%}
+  <img class="card__cover" src="{{ c.cover | smart_url }}" srcset="{{ c.cover | cover_srcset }}" sizes="{{ sizes }}" width="1600" height="1067" alt="" loading="lazy" decoding="async">
+  {%- endif -%}
   {%- if c.tag -%}{%- if c.accent %}{%- assign tagcolor = c.accent -%}{%- else -%}{%- assign tagcolor = c.tag | accent_color -%}{%- endif -%}<div class="card__tag" style="color: {{ tagcolor }};">{{ c.tag }}</div>{%- endif -%}
   <h3>{{ c.title }}</h3>
   {%- if c.body %}<p class="card__body">{{ c.body }}</p>{% endif -%}

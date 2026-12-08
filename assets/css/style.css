@@ -290,6 +290,17 @@ p, li, .card__body, .faq__a { text-wrap: pretty; }
 a.card, .card--link { cursor: pointer; transition: border-color 0.15s ease, transform 0.1s ease; }
 a.card:hover, .card--link:hover { border-color: var(--line-3); transform: translateY(-2px); }
 
+/* Cover photo: edge to edge across the card's top, cropped to a strip and
+   dimmed so it sits on the dark panel; it brightens a touch on hover. */
+.card__cover {
+  display: block; width: calc(100% + 56px); max-width: none; height: auto;
+  margin: -28px -28px 22px; aspect-ratio: 3 / 1; object-fit: cover; object-position: center 60%;
+  border-radius: 11px 11px 0 0; border-bottom: 1px solid var(--line);
+  filter: brightness(0.82); transition: filter 0.15s ease;
+}
+.grid--3 .card__cover, .grid--4 .card__cover { aspect-ratio: 2 / 1; }
+a.card:hover .card__cover { filter: brightness(0.92); }
+
 .card__tag { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; margin-bottom: 12px; }
 .card h3 { font-weight: 700; font-size: 20px; line-height: 1.22; margin: 0 0 10px; }
 .card--pad h3 { font-size: 21px; }
@@ -376,6 +387,10 @@ a.chip--link:hover { border-color: var(--gold); color: var(--gold); }
   display: flex; align-items: flex-end; padding: 18px;
 }
 .placeholder--4x3 { aspect-ratio: 4 / 3; }
+.feature__img {
+  display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover;
+  border: 1px solid var(--line); border-radius: 12px; filter: brightness(0.82);
+}
 .placeholder--1x1 { aspect-ratio: 1 / 1; padding: 16px; }
 .placeholder--panel { min-height: 220px; }
 .placeholder span { font-family: var(--mono); font-size: 12px; color: var(--ink-faint); }

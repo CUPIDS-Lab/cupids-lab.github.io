@@ -135,12 +135,14 @@ Items in `_projects`, `_people`, `_resources` (and `_arrow`) are individual Mark
 - `blurb` — people only: one sentence on what the person does with the lab, shown on their roster card beside their `photo`
 - `featured: true` — flagship item; rendered by the parent's bespoke block (featured card / director) and **omitted** from the grid
 - `published: false` — keep as an unpublished draft/template
+- `cover` — optional photo for a project or Arrow issue: a path to a 1600px-wide JPEG in `assets/img/photos/`, with optional `-1200` and `-800` copies beside it (same name, width suffix) that `cover_srcset` lists for smaller screens. It runs edge to edge across the top of the item's card (decorative, `alt=""`), and the home featured block shows the featured project's cover in place of its placeholder. Use only photos the lab owns or that are public domain / openly licensed, self-hosted, never hotlinked.
+- `image` — the link-preview (`og:image`) picture when the page is shared; defaults to the site card `assets/brand/og.png`. For a photo, add a 1200×630 crop (e.g. `<name>-og.jpg`) and set `image: { path, width: 1200, height: 630, alt }`.
 
 `collection_cards` (in `tools/plugins/cupids.rb`) sorts by `[order, sort_name || title]` and exposes `order`, `category`, `status` on each card. The `collection` section accepts an optional `category:` to filter the grid to one category. The **People page** (`roster` section) renders one card grid per group by iterating `_data/people_groups.yml` — to add a group, add a vocabulary entry there and tag a person's `category`; no template change.
 
 ## Custom Liquid filters (`tools/plugins/cupids.rb`)
 
-`accent_color` · `bullet_color` (both read the accent hexes from `colors:` in `_data/brand.yml`) · `tone_class` · `site_data` (dotted-path data lookup) · `smart_url` · `static_exists` (true when a referenced static asset is present) · `arrow_cards` · `collection_cards` · `people_links` (slug list → linked names) · the `{% person %}` tag.
+`accent_color` · `bullet_color` (both read the accent hexes from `colors:` in `_data/brand.yml`) · `tone_class` · `site_data` (dotted-path data lookup) · `smart_url` · `static_exists` (true when a referenced static asset is present) · `cover_srcset` (a `cover:` photo's responsive `srcset`) · `arrow_cards` · `collection_cards` · `people_links` (slug list → linked names) · the `{% person %}` tag.
 
 **Linking people.** Reference a person by their `_people` **slug** (the filename), never by display name — slugs are unique (no ambiguity) and the link text is read from the person's `title` (so a rename can't drift it). Inline in prose: `{% person brian-keegan %}` → a link to their profile. In front matter (`authors:`, `team:`, …): use slug lists, rendered via `people_links` or the byline. **It's enforced:** an unknown slug *fails the build* — a `post_read` hook validates every reference, and the `{% person %}` tag raises at render — while an off-vocabulary `_people` `category` logs a warning.
 

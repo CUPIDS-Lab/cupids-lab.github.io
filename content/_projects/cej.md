@@ -3,6 +3,12 @@ title: "Preserving environmental accountability"
 order: 1
 category: collaboration
 featured: true
+cover: /assets/img/photos/colorado-mountain-stream.jpg
+image:
+  path: /assets/img/photos/colorado-mountain-stream-og.jpg
+  width: 1200
+  height: 630
+  alt: "A mountain stream running over rocks between pine forests in Colorado"
 meta: "CUPIDS × CEJ · 2026–27 · de Castro Research Award"
 summary: "Identifying, archiving, and documenting the public environmental data Colorado journalism depends on — and putting it back in reporters' hands when sources go dark. Supported by the 2026 de Castro Research Award."
 bullets:

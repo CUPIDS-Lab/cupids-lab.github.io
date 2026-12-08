@@ -88,6 +88,7 @@ module CupidsFilters
         "body"   => (d["summary"] || d["description"]).to_s,
         "meta"   => meta.join(" · "),
         "url"    => d["url"],
+        "cover"  => d["cover"],
       }
     end
   end
@@ -165,8 +166,24 @@ module CupidsFilters
             "sort_name" => d.data["sort_name"],
             "meta"      => d.data["meta"],
             "bullets"   => d.data["bullets"],
+            "cover"     => d.data["cover"],
           }
         end
+  end
+
+  # `srcset` for a `cover:` photo. The cover file itself is 1600px wide; the
+  # same name with a width suffix ("-1200", "-800") marks smaller copies, which
+  # are listed when present so phones and small cards load less.
+  def cover_srcset(path)
+    p = path.to_s
+    return "" if p.empty?
+    ext  = File.extname(p)
+    stem = p.chomp(ext)
+    set = [800, 1200].filter_map do |w|
+      v = "#{stem}-#{w}#{ext}"
+      "#{smart_url(v)} #{w}w" if static_exists(v)
+    end
+    (set << "#{smart_url(p)} 1600w").join(", ")
   end
 
   # Prefix internal links with baseurl; leave absolute / mailto / anchor links alone.
