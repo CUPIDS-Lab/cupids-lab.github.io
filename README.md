@@ -39,6 +39,7 @@ A file's name doesn't set its address. The `permalink:` line at the top of each 
 | Change the About page FAQ or the at-risk data list | `_data/faq.yml` · `_data/moment.yml` |
 | Change the home page's three pillars | `_data/pillars.yml` |
 | Add a dataset to the archive | `_data/archive.yml` |
+| Add a photo to a project or Arrow card | resize it into `assets/img/photos/`, then add `cover:` (and `image:` for link previews) to the item's file; see AGENTS.md |
 | Change brand colors or the logo | `_data/brand.yml` and `assets/brand/seed/` (see AGENTS.md) |
 
 The easiest way to start a new item is to copy an existing file in the same folder and change its contents. The block between the `---` lines at the top holds the item's details (title, summary, category); the text below it is the body.

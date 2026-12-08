@@ -282,6 +282,7 @@ Utilitarian and nearly invisible: the controls are flat, ruled, and quiet so the
 - **Shadow Strategy:** none (see Elevation & Depth).
 - **Border:** 1px hairline; linked cards shift to `hairline-3` and lift 2px on hover.
 - **Internal Padding:** 28px (30px for padded cards). Contents: optional mono tag (12px, colored by its family in `_data/tags.yml`), a Public Sans title, a mono body in ink-muted, and mono meta in ink-faint.
+- **Cover photo (optional):** runs edge to edge across the card's top, cropped to a 3:1 strip (2:1 in 3- and 4-column grids), with the card's top corners and a hairline below it. Photos keep their natural color, dimmed to 82% brightness so they sit on the dark panel without glare, and brighten to 92% when a linked card is hovered. The home featured block uses the same treatment at 4:3 with the 12px radius and a hairline border. Photos are decorative (`alt=""`); the card's text carries the meaning.
 
 ### Inputs / Fields
 - **Style:** night background inside panels (panel background on the canvas), `field-edge` border, 7px radius, bone mono text at 13px (16px on phones, so iOS doesn't zoom), ink-faint placeholder.

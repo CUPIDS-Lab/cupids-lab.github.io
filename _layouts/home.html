@@ -59,7 +59,12 @@ layout: default
       <a class="feature__more" href="{{ feat.url | relative_url }}">{{ h.featured.link_label }}</a>
       <div class="feature__meta">{{ feat.meta }}</div>
     </div>
+    {%- assign has_cover = feat.cover | static_exists -%}
+    {%- if has_cover %}
+    <img class="feature__img" src="{{ feat.cover | relative_url }}" srcset="{{ feat.cover | cover_srcset }}" sizes="(max-width: 900px) calc(100vw - 64px), 460px" width="1600" height="1067" alt="" loading="lazy" decoding="async">
+    {%- else %}
     <div class="placeholder placeholder--4x3"><span>{{ h.featured.caption }}</span></div>
+    {%- endif %}
   </div>
 </section>
 {%- endif -%}

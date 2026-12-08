@@ -8,6 +8,12 @@ authors:
   - hong-tien-vu
 summary: "CMDI's 2026 de Castro Research and Creative Work Award seeds a CUPIDS–CEJ collaboration to archive the federal environmental datasets Colorado journalism depends on."
 published: true
+cover: /assets/img/photos/colorado-mountain-stream.jpg
+image:
+  path: /assets/img/photos/colorado-mountain-stream-og.jpg
+  width: 1200
+  height: 630
+  alt: "A mountain stream running over rocks between pine forests in Colorado"
 ---
 
 The University of Colorado Public Interest Data Science (CUPIDS) Clinic and the [Center for Environmental Journalism](https://www.colorado.edu/cej) (CEJ) have been awarded a 2026 [de Castro Research and Creative Work Award](https://www.colorado.edu/cmdi/faculty-staff/cmci-grants/de-castro-research-and-creative-work-award#accordion-e828a848fc3fda1b5ca7341209ceaea0a-1) from the College of Communication, Media, Design and Information (CMDI) as seed funding to launch a partnership defending the federal environmental data Colorado's environmental journalists and watchdogs depend on.
