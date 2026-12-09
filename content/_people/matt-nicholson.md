@@ -9,6 +9,6 @@ blurb: "Studies how people build, use, and evaluate machine learning models, esp
 website: https://mnnicholson.com/
 ---
 
-Matt Nicholson is mixed-methods researcher at in the Department of Information Science at the University of Colorado Boulder. 
+Matt Nicholson is mixed-methods researcher in the Department of Information Science at the University of Colorado Boulder. 
 
 He studies how people build, use, and evaluate machine learning models, especially in sports.
