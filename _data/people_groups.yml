@@ -19,6 +19,7 @@
 groups:
   - { key: director, label: "Director",             heading: "Director",              order: 1 }
   - { key: faculty,  label: "Faculty collaborator", heading: "Faculty collaborators", order: 2 }
-  - { key: student,  label: "Student researcher",   heading: "Student researchers",   order: 3 }
-  - { key: advisor,  label: "Advisory board",       heading: "Advisory board",        order: 4 }
-  - { key: alumni,   label: "Alumni",               heading: "Alumni",                order: 5 }
+  - { key: collaborator, label: "Research collaborator", heading: "Research collaborators", order: 3 }
+  - { key: student,  label: "Student researcher",   heading: "Student researchers",   order: 4 }
+  - { key: advisor,  label: "Advisory board",       heading: "Advisory board",        order: 5 }
+  - { key: alumni,   label: "Alumni",               heading: "Alumni",                order: 6 }
